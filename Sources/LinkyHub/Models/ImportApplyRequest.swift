@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 public struct ImportApplyRequest: Sendable, Codable, ParameterConvertible, Hashable {
 

@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 public struct EventsStatusRequest: Sendable, Codable, ParameterConvertible, Hashable {
 

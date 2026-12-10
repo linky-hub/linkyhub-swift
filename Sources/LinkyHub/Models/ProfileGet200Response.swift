@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /** The top-level fields repeat data and are deprecated. */
 public struct ProfileGet200Response: Sendable, Codable, ParameterConvertible, Hashable {

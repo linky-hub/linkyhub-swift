@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /** For a physical product; a sample US address when omitted. */
 public struct TestOrdersCreateRequestBuyerShippingAddress: Sendable, Codable, ParameterConvertible, Hashable {

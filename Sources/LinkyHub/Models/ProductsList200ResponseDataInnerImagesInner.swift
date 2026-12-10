@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 public struct ProductsList200ResponseDataInnerImagesInner: Sendable, Codable, ParameterConvertible, Hashable {
 

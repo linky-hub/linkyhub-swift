@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 // https://stackoverflow.com/a/50281094/976628
 public class OpenISO8601DateFormatter: DateFormatter, @unchecked Sendable {

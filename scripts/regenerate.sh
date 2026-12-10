@@ -14,4 +14,6 @@ npx -y @openapitools/openapi-generator-cli generate -i "$tmp/spec.json" -g swift
 for d in APIs Models Infrastructure; do rm -rf Sources/LinkyHub/$d; cp -R "$tmp/out/Sources/LinkyHub/$d" Sources/LinkyHub/; done
 rm -rf docs && cp -R "$tmp/out/docs" docs
 # The generator guards this Apple-only import with !os(macOS), which breaks Linux builds.
-perl -0pi -e 's/#if !os\\(macOS\\)\\nimport MobileCoreServices/#if canImport(MobileCoreServices)\\nimport MobileCoreServices/' Sources/LinkyHub/Infrastructure/URLSessionImplementations.swift
+perl -0pi -e 's/#if !os\(macOS\)\nimport MobileCoreServices/#if canImport(MobileCoreServices)\nimport MobileCoreServices/' Sources/LinkyHub/Infrastructure/URLSessionImplementations.swift
+# Linux: URLSession and URLRequest live in FoundationNetworking.
+find Sources -name "*.swift" -exec grep -L "canImport(FoundationNetworking)" {} + | xargs grep -l "^import Foundation$" | xargs perl -0pi -e 's/^import Foundation\n/import Foundation\n#if canImport(FoundationNetworking)\nimport FoundationNetworking\n#endif\n/m'

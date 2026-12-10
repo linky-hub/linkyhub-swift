@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 public struct AppsWebhookSetRequest: Sendable, Codable, ParameterConvertible, Hashable {
 

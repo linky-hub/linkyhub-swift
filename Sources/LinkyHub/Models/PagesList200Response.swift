@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /** The list is in data. An older key named after the resource carries the same array and is deprecated. */
 public struct PagesList200Response: Sendable, Codable, ParameterConvertible, Hashable {
