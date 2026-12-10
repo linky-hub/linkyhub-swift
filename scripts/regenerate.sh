@@ -13,3 +13,5 @@ npx -y @openapitools/openapi-generator-cli generate -i "$tmp/spec.json" -g swift
   --additional-properties=projectName=LinkyHub,useSPMFileStructure=true,responseAs=AsyncAwait,hideGenerationTimestamp=true
 for d in APIs Models Infrastructure; do rm -rf Sources/LinkyHub/$d; cp -R "$tmp/out/Sources/LinkyHub/$d" Sources/LinkyHub/; done
 rm -rf docs && cp -R "$tmp/out/docs" docs
+# The generator guards this Apple-only import with !os(macOS), which breaks Linux builds.
+perl -0pi -e 's/#if !os\\(macOS\\)\\nimport MobileCoreServices/#if canImport(MobileCoreServices)\\nimport MobileCoreServices/' Sources/LinkyHub/Infrastructure/URLSessionImplementations.swift

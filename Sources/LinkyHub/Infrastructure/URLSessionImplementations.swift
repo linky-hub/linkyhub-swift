@@ -5,7 +5,7 @@
 //
 
 import Foundation
-#if !os(macOS)
+#if canImport(MobileCoreServices)
 import MobileCoreServices
 #endif
 #if canImport(UniformTypeIdentifiers)
