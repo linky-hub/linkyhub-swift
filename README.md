@@ -1,7 +1,7 @@
 # Linky Hub Swift SDK
 
 Official Swift client for the [Linky Hub API](https://linkyhub.net/api/v3) (v3). Swift 6, async/await,
-iOS 13+, macOS 10.15+, tvOS, watchOS and Linux. No dependencies.
+iOS 13+, macOS 10.15+, tvOS and watchOS. No dependencies. (Linux servers: use the REST API directly; [linkyhub-webhooks-swift](https://github.com/linky-hub/linkyhub-webhooks-swift) runs on Linux.)
 
 The API classes and models are generated from the
 [OpenAPI spec](https://github.com/linky-hub/linkyhub-openapi). `LinkyHub` is a small hand-written
