@@ -12,11 +12,13 @@ jobs:
     container: swift:6.0
     steps:
       - uses: actions/checkout@v4
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: swift test
       - name: Add the plain semver tag SwiftPM resolves
         run: |
           git tag "${GITHUB_REF_NAME#v}" "$GITHUB_SHA"
           git push origin "${GITHUB_REF_NAME#v}"
-      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # The swift image has no gh CLI; this action calls the API directly.
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
