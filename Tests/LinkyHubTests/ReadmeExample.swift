@@ -1,5 +1,8 @@
 import Foundation
 import LinkyHub
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 // Compiled, never run: keeps the README quick start honest.
 func readmeQuickStart() async throws {
