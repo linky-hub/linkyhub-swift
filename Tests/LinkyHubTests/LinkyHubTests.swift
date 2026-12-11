@@ -1,5 +1,8 @@
 import XCTest
 @testable import LinkyHub
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 final class LinkyHubTests: XCTestCase {
     func testRetryDelayRules() {
