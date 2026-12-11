@@ -4,7 +4,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**domainsCreate**](DomainsAPI.md#domainscreate) | **POST** /domains | Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+[**domainsCreate**](DomainsAPI.md#domainscreate) | **POST** /domains | Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 [**domainsDelete**](DomainsAPI.md#domainsdelete) | **DELETE** /domains/{domainId} | Disconnect a custom domain. The page stays at its Linky Hub address.
 [**domainsList**](DomainsAPI.md#domainslist) | **GET** /domains | Custom domains, their status, and the DNS records each one needs.
 [**domainsVerify**](DomainsAPI.md#domainsverify) | **POST** /domains/{domainId}/verify | Check the domain’s TXT and CNAME records and advance its status.
@@ -12,10 +12,10 @@ Method | HTTP request | Description
 
 # **domainsCreate**
 ```swift
-    open class func domainsCreate(domainsCreateRequest: DomainsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func domainsCreate(domainsCreateRequest: DomainsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
-Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 
 ### Example
 ```swift
@@ -23,9 +23,10 @@ Connect a custom domain (Pro). Returns the TXT token to publish; then call domai
 import LinkyHub
 
 let domainsCreateRequest = domains_create_request(hostname: "hostname_example") // DomainsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
-// Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
-DomainsAPI.domainsCreate(domainsCreateRequest: domainsCreateRequest) { (response, error) in
+// Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
+DomainsAPI.domainsCreate(domainsCreateRequest: domainsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,6 +43,7 @@ DomainsAPI.domainsCreate(domainsCreateRequest: domainsCreateRequest) { (response
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainsCreateRequest** | [**DomainsCreateRequest**](DomainsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **domainsDelete**
 ```swift
-    open class func domainsDelete(domainId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func domainsDelete(domainId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Disconnect a custom domain. The page stays at its Linky Hub address.
@@ -71,9 +73,10 @@ Disconnect a custom domain. The page stays at its Linky Hub address.
 import LinkyHub
 
 let domainId = "domainId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Disconnect a custom domain. The page stays at its Linky Hub address.
-DomainsAPI.domainsDelete(domainId: domainId) { (response, error) in
+DomainsAPI.domainsDelete(domainId: domainId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ DomainsAPI.domainsDelete(domainId: domainId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -152,7 +156,7 @@ This endpoint does not need any parameter.
 
 # **domainsVerify**
 ```swift
-    open class func domainsVerify(domainId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func domainsVerify(domainId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Check the domain’s TXT and CNAME records and advance its status.
@@ -163,9 +167,10 @@ Check the domain’s TXT and CNAME records and advance its status.
 import LinkyHub
 
 let domainId = "domainId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Check the domain’s TXT and CNAME records and advance its status.
-DomainsAPI.domainsVerify(domainId: domainId) { (response, error) in
+DomainsAPI.domainsVerify(domainId: domainId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -182,6 +187,7 @@ DomainsAPI.domainsVerify(domainId: domainId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

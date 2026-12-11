@@ -16,12 +16,13 @@ open class BumpsAPI {
      Offer one of the creator’s products as a checkout add-on.
      
      - parameter bumpsCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func bumpsCreate(bumpsCreateRequest: BumpsCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await bumpsCreateWithRequestBuilder(bumpsCreateRequest: bumpsCreateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func bumpsCreate(bumpsCreateRequest: BumpsCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await bumpsCreateWithRequestBuilder(bumpsCreateRequest: bumpsCreateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -35,10 +36,11 @@ open class BumpsAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter bumpsCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func bumpsCreateWithRequestBuilder(bumpsCreateRequest: BumpsCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func bumpsCreateWithRequestBuilder(bumpsCreateRequest: BumpsCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/bumps"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bumpsCreateRequest, codableHelper: apiConfiguration.codableHelper)
@@ -47,6 +49,7 @@ open class BumpsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -60,12 +63,13 @@ open class BumpsAPI {
      Delete an order bump.
      
      - parameter bumpId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func bumpsDelete(bumpId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await bumpsDeleteWithRequestBuilder(bumpId: bumpId, apiConfiguration: apiConfiguration).execute().body
+    open class func bumpsDelete(bumpId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await bumpsDeleteWithRequestBuilder(bumpId: bumpId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -79,10 +83,11 @@ open class BumpsAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter bumpId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func bumpsDeleteWithRequestBuilder(bumpId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func bumpsDeleteWithRequestBuilder(bumpId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/bumps/{bumpId}"
         let bumpIdPreEscape = "\(APIHelper.mapValueToPathItem(bumpId))"
         let bumpIdPostEscape = bumpIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -93,7 +98,7 @@ open class BumpsAPI {
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -150,12 +155,13 @@ open class BumpsAPI {
      
      - parameter bumpId: (path)  
      - parameter discountsUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func bumpsUpdate(bumpId: String, discountsUpdateRequest: DiscountsUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await bumpsUpdateWithRequestBuilder(bumpId: bumpId, discountsUpdateRequest: discountsUpdateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func bumpsUpdate(bumpId: String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await bumpsUpdateWithRequestBuilder(bumpId: bumpId, discountsUpdateRequest: discountsUpdateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -170,10 +176,11 @@ open class BumpsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter bumpId: (path)  
      - parameter discountsUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func bumpsUpdateWithRequestBuilder(bumpId: String, discountsUpdateRequest: DiscountsUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func bumpsUpdateWithRequestBuilder(bumpId: String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/bumps/{bumpId}"
         let bumpIdPreEscape = "\(APIHelper.mapValueToPathItem(bumpId))"
         let bumpIdPostEscape = bumpIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -185,6 +192,7 @@ open class BumpsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

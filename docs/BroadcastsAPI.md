@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **broadcastsCancel**
 ```swift
-    open class func broadcastsCancel(broadcastId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func broadcastsCancel(broadcastId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Stop a broadcast that has not started going out.
@@ -26,9 +26,10 @@ Stop a broadcast that has not started going out.
 import LinkyHub
 
 let broadcastId = "broadcastId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Stop a broadcast that has not started going out.
-BroadcastsAPI.broadcastsCancel(broadcastId: broadcastId) { (response, error) in
+BroadcastsAPI.broadcastsCancel(broadcastId: broadcastId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -45,6 +46,7 @@ BroadcastsAPI.broadcastsCancel(broadcastId: broadcastId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcastId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -63,7 +65,7 @@ Name | Type | Description  | Notes
 
 # **broadcastsCreate**
 ```swift
-    open class func broadcastsCreate(broadcastsCreateRequest: BroadcastsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func broadcastsCreate(broadcastsCreateRequest: BroadcastsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
@@ -74,9 +76,10 @@ Draft an email to the creator’s subscribers. Nothing is sent until it is sched
 import LinkyHub
 
 let broadcastsCreateRequest = broadcasts_create_request(subject: "subject_example", bodyText: "bodyText_example") // BroadcastsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
-BroadcastsAPI.broadcastsCreate(broadcastsCreateRequest: broadcastsCreateRequest) { (response, error) in
+BroadcastsAPI.broadcastsCreate(broadcastsCreateRequest: broadcastsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -93,6 +96,7 @@ BroadcastsAPI.broadcastsCreate(broadcastsCreateRequest: broadcastsCreateRequest)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcastsCreateRequest** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -203,7 +207,7 @@ This endpoint does not need any parameter.
 
 # **broadcastsSchedule**
 ```swift
-    open class func broadcastsSchedule(broadcastId: String, broadcastsScheduleRequest: BroadcastsScheduleRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func broadcastsSchedule(broadcastId: String, broadcastsScheduleRequest: BroadcastsScheduleRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
@@ -215,9 +219,10 @@ import LinkyHub
 
 let broadcastId = "broadcastId_example" // String | 
 let broadcastsScheduleRequest = broadcasts_schedule_request(scheduledFor: Date()) // BroadcastsScheduleRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Send a broadcast now, or at a time. It goes to every subscribed address.
-BroadcastsAPI.broadcastsSchedule(broadcastId: broadcastId, broadcastsScheduleRequest: broadcastsScheduleRequest) { (response, error) in
+BroadcastsAPI.broadcastsSchedule(broadcastId: broadcastId, broadcastsScheduleRequest: broadcastsScheduleRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -235,6 +240,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcastId** | **String** |  | 
  **broadcastsScheduleRequest** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -253,7 +259,7 @@ Name | Type | Description  | Notes
 
 # **broadcastsTest**
 ```swift
-    open class func broadcastsTest(broadcastId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func broadcastsTest(broadcastId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Email a broadcast to the creator’s own address only, marked as a test.
@@ -264,9 +270,10 @@ Email a broadcast to the creator’s own address only, marked as a test.
 import LinkyHub
 
 let broadcastId = "broadcastId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Email a broadcast to the creator’s own address only, marked as a test.
-BroadcastsAPI.broadcastsTest(broadcastId: broadcastId) { (response, error) in
+BroadcastsAPI.broadcastsTest(broadcastId: broadcastId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -283,6 +290,7 @@ BroadcastsAPI.broadcastsTest(broadcastId: broadcastId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcastId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -301,7 +309,7 @@ Name | Type | Description  | Notes
 
 # **broadcastsUpdate**
 ```swift
-    open class func broadcastsUpdate(broadcastId: String, broadcastsUpdateRequest: BroadcastsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func broadcastsUpdate(broadcastId: String, broadcastsUpdateRequest: BroadcastsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
@@ -313,9 +321,10 @@ import LinkyHub
 
 let broadcastId = "broadcastId_example" // String | 
 let broadcastsUpdateRequest = broadcasts_update_request(subject: "subject_example", bodyText: "bodyText_example") // BroadcastsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
-BroadcastsAPI.broadcastsUpdate(broadcastId: broadcastId, broadcastsUpdateRequest: broadcastsUpdateRequest) { (response, error) in
+BroadcastsAPI.broadcastsUpdate(broadcastId: broadcastId, broadcastsUpdateRequest: broadcastsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -333,6 +342,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcastId** | **String** |  | 
  **broadcastsUpdateRequest** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

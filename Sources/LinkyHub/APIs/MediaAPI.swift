@@ -13,15 +13,71 @@ import FoundationNetworking
 open class MediaAPI {
 
     /**
-     Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+     Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
      
      - parameter file: (form)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     - parameter family: (form) Echoed back, for customFonts. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func mediaUpload(file: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await mediaUploadWithRequestBuilder(file: file, apiConfiguration: apiConfiguration).execute().body
+    open class func mediaFonts(file: String, idempotencyKey: String? = nil, family: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await mediaFontsWithRequestBuilder(file: file, idempotencyKey: idempotencyKey, family: family, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+     - POST /media/fonts
+     - Bearer Token:
+       - type: http
+       - name: personalKey
+     - OAuth:
+       - type: oauth2
+       - name: atlas
+     - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
+     - parameter file: (form)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     - parameter family: (form) Echoed back, for customFonts. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<JSONValue> 
+     */
+    open class func mediaFontsWithRequestBuilder(file: String, idempotencyKey: String? = nil, family: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+        let localVariablePath = "/media/fonts"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableFormParams: [String: (any Sendable)?] = [
+            "file": file.asParameter(codableHelper: apiConfiguration.codableHelper),
+            "family": family?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableNonNullParameters = APIHelper.rejectNil(localVariableFormParams)
+        let localVariableParameters = APIHelper.convertBoolToString(localVariableNonNullParameters)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "multipart/form-data",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<JSONValue>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+     
+     - parameter file: (form)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: JSONValue
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func mediaUpload(file: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await mediaUploadWithRequestBuilder(file: file, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -35,10 +91,11 @@ open class MediaAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter file: (form)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func mediaUploadWithRequestBuilder(file: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func mediaUploadWithRequestBuilder(file: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/media"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableFormParams: [String: (any Sendable)?] = [
@@ -52,6 +109,71 @@ open class MediaAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "multipart/form-data",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<JSONValue>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     
+     - parameter file: (form)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     - parameter width: (form) Longest side of the output in px (default 720). (optional)
+     - parameter start: (form) Seconds to skip from the start. (optional)
+     - parameter duration: (form) Seconds to keep (max 120). (optional)
+     - parameter mute: (form) Drop the audio track. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: JSONValue
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func mediaVideos(file: String, idempotencyKey: String? = nil, width: Int? = nil, start: Double? = nil, duration: Double? = nil, mute: Bool? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await mediaVideosWithRequestBuilder(file: file, idempotencyKey: idempotencyKey, width: width, start: start, duration: duration, mute: mute, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     - POST /media/videos
+     - Bearer Token:
+       - type: http
+       - name: personalKey
+     - OAuth:
+       - type: oauth2
+       - name: atlas
+     - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
+     - parameter file: (form)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     - parameter width: (form) Longest side of the output in px (default 720). (optional)
+     - parameter start: (form) Seconds to skip from the start. (optional)
+     - parameter duration: (form) Seconds to keep (max 120). (optional)
+     - parameter mute: (form) Drop the audio track. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<JSONValue> 
+     */
+    open class func mediaVideosWithRequestBuilder(file: String, idempotencyKey: String? = nil, width: Int? = nil, start: Double? = nil, duration: Double? = nil, mute: Bool? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+        let localVariablePath = "/media/videos"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableFormParams: [String: (any Sendable)?] = [
+            "file": file.asParameter(codableHelper: apiConfiguration.codableHelper),
+            "width": width?.asParameter(codableHelper: apiConfiguration.codableHelper),
+            "start": start?.asParameter(codableHelper: apiConfiguration.codableHelper),
+            "duration": duration?.asParameter(codableHelper: apiConfiguration.codableHelper),
+            "mute": mute?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableNonNullParameters = APIHelper.rejectNil(localVariableFormParams)
+        let localVariableParameters = APIHelper.convertBoolToString(localVariableNonNullParameters)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "multipart/form-data",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

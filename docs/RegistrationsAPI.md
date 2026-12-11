@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 # **registrationsAttendance**
 ```swift
-    open class func registrationsAttendance(registrationId: String, registrationsAttendanceRequest: RegistrationsAttendanceRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func registrationsAttendance(registrationId: String, registrationsAttendanceRequest: RegistrationsAttendanceRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Check someone in at the door, or undo it.
@@ -21,9 +21,10 @@ import LinkyHub
 
 let registrationId = "registrationId_example" // String | 
 let registrationsAttendanceRequest = registrations_attendance_request(attended: false) // RegistrationsAttendanceRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Check someone in at the door, or undo it.
-RegistrationsAPI.registrationsAttendance(registrationId: registrationId, registrationsAttendanceRequest: registrationsAttendanceRequest) { (response, error) in
+RegistrationsAPI.registrationsAttendance(registrationId: registrationId, registrationsAttendanceRequest: registrationsAttendanceRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -41,6 +42,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **registrationId** | **String** |  | 
  **registrationsAttendanceRequest** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **lessonsCreate**
 ```swift
-    open class func lessonsCreate(productId: String, lessonsCreateRequest: LessonsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func lessonsCreate(productId: String, lessonsCreateRequest: LessonsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Add a lesson at the end. A digital download becomes a course.
@@ -25,9 +25,10 @@ import LinkyHub
 
 let productId = "productId_example" // String | 
 let lessonsCreateRequest = lessons_create_request(title: "title_example", body: "body_example", videoUrl: "videoUrl_example", isPreview: false) // LessonsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add a lesson at the end. A digital download becomes a course.
-LessonsAPI.lessonsCreate(productId: productId, lessonsCreateRequest: lessonsCreateRequest) { (response, error) in
+LessonsAPI.lessonsCreate(productId: productId, lessonsCreateRequest: lessonsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -45,6 +46,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String** |  | 
  **lessonsCreateRequest** | [**LessonsCreateRequest**](LessonsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -63,7 +65,7 @@ Name | Type | Description  | Notes
 
 # **lessonsDelete**
 ```swift
-    open class func lessonsDelete(lessonId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func lessonsDelete(lessonId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a lesson.
@@ -74,9 +76,10 @@ Delete a lesson.
 import LinkyHub
 
 let lessonId = "lessonId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a lesson.
-LessonsAPI.lessonsDelete(lessonId: lessonId) { (response, error) in
+LessonsAPI.lessonsDelete(lessonId: lessonId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -93,6 +96,7 @@ LessonsAPI.lessonsDelete(lessonId: lessonId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lessonId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -159,7 +163,7 @@ Name | Type | Description  | Notes
 
 # **lessonsMove**
 ```swift
-    open class func lessonsMove(lessonId: String, lessonsMoveRequest: LessonsMoveRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func lessonsMove(lessonId: String, lessonsMoveRequest: LessonsMoveRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Move a lesson between two others of the same course (null for either end).
@@ -171,9 +175,10 @@ import LinkyHub
 
 let lessonId = "lessonId_example" // String | 
 let lessonsMoveRequest = lessons_move_request(beforeId: "beforeId_example", afterId: "afterId_example") // LessonsMoveRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Move a lesson between two others of the same course (null for either end).
-LessonsAPI.lessonsMove(lessonId: lessonId, lessonsMoveRequest: lessonsMoveRequest) { (response, error) in
+LessonsAPI.lessonsMove(lessonId: lessonId, lessonsMoveRequest: lessonsMoveRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -191,6 +196,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lessonId** | **String** |  | 
  **lessonsMoveRequest** | [**LessonsMoveRequest**](LessonsMoveRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -209,7 +215,7 @@ Name | Type | Description  | Notes
 
 # **lessonsUpdate**
 ```swift
-    open class func lessonsUpdate(lessonId: String, lessonsUpdateRequest: LessonsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func lessonsUpdate(lessonId: String, lessonsUpdateRequest: LessonsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change a lesson. Only the fields sent change; null clears body or video.
@@ -221,9 +227,10 @@ import LinkyHub
 
 let lessonId = "lessonId_example" // String | 
 let lessonsUpdateRequest = lessons_update_request(title: "title_example", body: "body_example", videoUrl: "videoUrl_example", isPreview: false) // LessonsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change a lesson. Only the fields sent change; null clears body or video.
-LessonsAPI.lessonsUpdate(lessonId: lessonId, lessonsUpdateRequest: lessonsUpdateRequest) { (response, error) in
+LessonsAPI.lessonsUpdate(lessonId: lessonId, lessonsUpdateRequest: lessonsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -241,6 +248,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lessonId** | **String** |  | 
  **lessonsUpdateRequest** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

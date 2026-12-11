@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **socialConnect**
 ```swift
-    open class func socialConnect(socialConnectRequest: SocialConnectRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func socialConnect(socialConnectRequest: SocialConnectRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
@@ -23,9 +23,10 @@ Connect a public profile by handle. It is synced once straight away; a handle th
 import LinkyHub
 
 let socialConnectRequest = social_connect_request(platform: "platform_example", handle: "handle_example") // SocialConnectRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
-SocialAPI.socialConnect(socialConnectRequest: socialConnectRequest) { (response, error) in
+SocialAPI.socialConnect(socialConnectRequest: socialConnectRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,6 +43,7 @@ SocialAPI.socialConnect(socialConnectRequest: socialConnectRequest) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **socialConnectRequest** | [**SocialConnectRequest**](SocialConnectRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **socialDisconnect**
 ```swift
-    open class func socialDisconnect(accountId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func socialDisconnect(accountId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove a connected account and its synced posts.
@@ -71,9 +73,10 @@ Remove a connected account and its synced posts.
 import LinkyHub
 
 let accountId = "accountId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove a connected account and its synced posts.
-SocialAPI.socialDisconnect(accountId: accountId) { (response, error) in
+SocialAPI.socialDisconnect(accountId: accountId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ SocialAPI.socialDisconnect(accountId: accountId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accountId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -152,7 +156,7 @@ This endpoint does not need any parameter.
 
 # **socialSync**
 ```swift
-    open class func socialSync(accountId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func socialSync(accountId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Refresh a connected account now. It also refreshes hourly on its own.
@@ -163,9 +167,10 @@ Refresh a connected account now. It also refreshes hourly on its own.
 import LinkyHub
 
 let accountId = "accountId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Refresh a connected account now. It also refreshes hourly on its own.
-SocialAPI.socialSync(accountId: accountId) { (response, error) in
+SocialAPI.socialSync(accountId: accountId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -182,6 +187,7 @@ SocialAPI.socialSync(accountId: accountId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accountId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

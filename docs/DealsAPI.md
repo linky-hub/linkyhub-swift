@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **dealsCreate**
 ```swift
-    open class func dealsCreate(dealsCreateRequest: DealsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func dealsCreate(dealsCreateRequest: DealsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Start tracking a brand deal.
@@ -27,9 +27,10 @@ Start tracking a brand deal.
 import LinkyHub
 
 let dealsCreateRequest = deals_create_request(brandName: "brandName_example", contactEmail: "contactEmail_example", valueCents: 123, currency: "currency_example") // DealsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Start tracking a brand deal.
-DealsAPI.dealsCreate(dealsCreateRequest: dealsCreateRequest) { (response, error) in
+DealsAPI.dealsCreate(dealsCreateRequest: dealsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -46,6 +47,7 @@ DealsAPI.dealsCreate(dealsCreateRequest: dealsCreateRequest) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealsCreateRequest** | [**DealsCreateRequest**](DealsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -64,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **dealsDelete**
 ```swift
-    open class func dealsDelete(dealId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func dealsDelete(dealId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a deal. An invoice raised from it stays.
@@ -75,9 +77,10 @@ Delete a deal. An invoice raised from it stays.
 import LinkyHub
 
 let dealId = "dealId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a deal. An invoice raised from it stays.
-DealsAPI.dealsDelete(dealId: dealId) { (response, error) in
+DealsAPI.dealsDelete(dealId: dealId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -94,6 +97,7 @@ DealsAPI.dealsDelete(dealId: dealId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -160,7 +164,7 @@ Name | Type | Description  | Notes
 
 # **dealsInvoice**
 ```swift
-    open class func dealsInvoice(dealId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func dealsInvoice(dealId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
@@ -171,9 +175,10 @@ Raise a draft invoice from a deal’s brand, contact, value and deliverables. On
 import LinkyHub
 
 let dealId = "dealId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
-DealsAPI.dealsInvoice(dealId: dealId) { (response, error) in
+DealsAPI.dealsInvoice(dealId: dealId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -190,6 +195,7 @@ DealsAPI.dealsInvoice(dealId: dealId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -252,7 +258,7 @@ This endpoint does not need any parameter.
 
 # **dealsNotesCreate**
 ```swift
-    open class func dealsNotesCreate(dealId: String, dealsNotesCreateRequest: DealsNotesCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func dealsNotesCreate(dealId: String, dealsNotesCreateRequest: DealsNotesCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Add a note to a deal.
@@ -264,9 +270,10 @@ import LinkyHub
 
 let dealId = "dealId_example" // String | 
 let dealsNotesCreateRequest = deals_notes_create_request(note: "note_example") // DealsNotesCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add a note to a deal.
-DealsAPI.dealsNotesCreate(dealId: dealId, dealsNotesCreateRequest: dealsNotesCreateRequest) { (response, error) in
+DealsAPI.dealsNotesCreate(dealId: dealId, dealsNotesCreateRequest: dealsNotesCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -284,6 +291,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealId** | **String** |  | 
  **dealsNotesCreateRequest** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -302,7 +310,7 @@ Name | Type | Description  | Notes
 
 # **dealsReplace**
 ```swift
-    open class func dealsReplace(dealId: String, dealsReplaceRequest: DealsReplaceRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func dealsReplace(dealId: String, dealsReplaceRequest: DealsReplaceRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
@@ -314,9 +322,10 @@ import LinkyHub
 
 let dealId = "dealId_example" // String | 
 let dealsReplaceRequest = deals_replace_request(brandName: "brandName_example", contactName: "contactName_example", contactEmail: "contactEmail_example", brandUrl: "brandUrl_example", valueCents: 123, currency: "currency_example", deliverables: ["deliverables_example"], dueAt: Date(), stage: "stage_example") // DealsReplaceRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
-DealsAPI.dealsReplace(dealId: dealId, dealsReplaceRequest: dealsReplaceRequest) { (response, error) in
+DealsAPI.dealsReplace(dealId: dealId, dealsReplaceRequest: dealsReplaceRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -334,6 +343,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealId** | **String** |  | 
  **dealsReplaceRequest** | [**DealsReplaceRequest**](DealsReplaceRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -352,7 +362,7 @@ Name | Type | Description  | Notes
 
 # **dealsUpdate**
 ```swift
-    open class func dealsUpdate(dealId: String, dealsUpdateRequest: DealsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func dealsUpdate(dealId: String, dealsUpdateRequest: DealsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Move a deal to another stage.
@@ -364,9 +374,10 @@ import LinkyHub
 
 let dealId = "dealId_example" // String | 
 let dealsUpdateRequest = deals_update_request(stage: "stage_example") // DealsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Move a deal to another stage.
-DealsAPI.dealsUpdate(dealId: dealId, dealsUpdateRequest: dealsUpdateRequest) { (response, error) in
+DealsAPI.dealsUpdate(dealId: dealId, dealsUpdateRequest: dealsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -384,6 +395,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealId** | **String** |  | 
  **dealsUpdateRequest** | [**DealsUpdateRequest**](DealsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

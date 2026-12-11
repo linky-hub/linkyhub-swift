@@ -14,24 +14,32 @@ public struct PagesUpdateRequest: Sendable, Codable, ParameterConvertible, Hasha
 
     public static let seoTitleRule = StringRule(minLength: nil, maxLength: 120, pattern: nil)
     public static let seoDescriptionRule = StringRule(minLength: nil, maxLength: 300, pattern: nil)
+    public static let ogImageUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     public static let customCssRule = StringRule(minLength: nil, maxLength: 20000, pattern: nil)
     public var seoTitle: String?
     public var seoDescription: String?
+    /** Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card. */
+    public var ogImageUrl: String?
     public var customCss: String?
     public var hideBranding: Bool?
+    public var linkSettings: PagesUpdateRequestLinkSettings?
 
-    public init(seoTitle: String? = nil, seoDescription: String? = nil, customCss: String? = nil, hideBranding: Bool? = nil) {
+    public init(seoTitle: String? = nil, seoDescription: String? = nil, ogImageUrl: String? = nil, customCss: String? = nil, hideBranding: Bool? = nil, linkSettings: PagesUpdateRequestLinkSettings? = nil) {
         self.seoTitle = seoTitle
         self.seoDescription = seoDescription
+        self.ogImageUrl = ogImageUrl
         self.customCss = customCss
         self.hideBranding = hideBranding
+        self.linkSettings = linkSettings
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case seoTitle
         case seoDescription
+        case ogImageUrl
         case customCss
         case hideBranding
+        case linkSettings
     }
 
     // Encodable protocol methods
@@ -40,8 +48,10 @@ public struct PagesUpdateRequest: Sendable, Codable, ParameterConvertible, Hasha
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(seoTitle, forKey: .seoTitle)
         try container.encodeIfPresent(seoDescription, forKey: .seoDescription)
+        try container.encodeIfPresent(ogImageUrl, forKey: .ogImageUrl)
         try container.encodeIfPresent(customCss, forKey: .customCss)
         try container.encodeIfPresent(hideBranding, forKey: .hideBranding)
+        try container.encodeIfPresent(linkSettings, forKey: .linkSettings)
     }
 }
 

@@ -58,12 +58,13 @@ open class AffiliatesAPI {
      Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      
      - parameter affiliateId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func affiliatesMarkPaid(affiliateId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await affiliatesMarkPaidWithRequestBuilder(affiliateId: affiliateId, apiConfiguration: apiConfiguration).execute().body
+    open class func affiliatesMarkPaid(affiliateId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await affiliatesMarkPaidWithRequestBuilder(affiliateId: affiliateId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -77,10 +78,11 @@ open class AffiliatesAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter affiliateId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func affiliatesMarkPaidWithRequestBuilder(affiliateId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func affiliatesMarkPaidWithRequestBuilder(affiliateId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/affiliates/{affiliateId}/mark-paid"
         let affiliateIdPreEscape = "\(APIHelper.mapValueToPathItem(affiliateId))"
         let affiliateIdPostEscape = affiliateIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -91,7 +93,7 @@ open class AffiliatesAPI {
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -147,12 +149,13 @@ open class AffiliatesAPI {
      Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      
      - parameter affiliatesProgramSetRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func affiliatesProgramSet(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await affiliatesProgramSetWithRequestBuilder(affiliatesProgramSetRequest: affiliatesProgramSetRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func affiliatesProgramSet(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await affiliatesProgramSetWithRequestBuilder(affiliatesProgramSetRequest: affiliatesProgramSetRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -166,10 +169,11 @@ open class AffiliatesAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter affiliatesProgramSetRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func affiliatesProgramSetWithRequestBuilder(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func affiliatesProgramSetWithRequestBuilder(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/affiliates/program"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: affiliatesProgramSetRequest, codableHelper: apiConfiguration.codableHelper)
@@ -178,6 +182,7 @@ open class AffiliatesAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -192,12 +197,13 @@ open class AffiliatesAPI {
      
      - parameter affiliateId: (path)  
      - parameter affiliatesUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func affiliatesUpdate(affiliateId: String, affiliatesUpdateRequest: AffiliatesUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await affiliatesUpdateWithRequestBuilder(affiliateId: affiliateId, affiliatesUpdateRequest: affiliatesUpdateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func affiliatesUpdate(affiliateId: String, affiliatesUpdateRequest: AffiliatesUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await affiliatesUpdateWithRequestBuilder(affiliateId: affiliateId, affiliatesUpdateRequest: affiliatesUpdateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -212,10 +218,11 @@ open class AffiliatesAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter affiliateId: (path)  
      - parameter affiliatesUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func affiliatesUpdateWithRequestBuilder(affiliateId: String, affiliatesUpdateRequest: AffiliatesUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func affiliatesUpdateWithRequestBuilder(affiliateId: String, affiliatesUpdateRequest: AffiliatesUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/affiliates/{affiliateId}"
         let affiliateIdPreEscape = "\(APIHelper.mapValueToPathItem(affiliateId))"
         let affiliateIdPostEscape = affiliateIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -227,6 +234,7 @@ open class AffiliatesAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

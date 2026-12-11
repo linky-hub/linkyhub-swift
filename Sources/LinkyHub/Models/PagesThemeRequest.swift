@@ -13,13 +13,17 @@ import FoundationNetworking
 public struct PagesThemeRequest: Sendable, Codable, ParameterConvertible, Hashable {
 
     public var theme: PagesThemeRequestTheme
+    /** Write the theme into the page’s draft instead of the live page; see drafts.publish. */
+    public var draft: Bool?
 
-    public init(theme: PagesThemeRequestTheme) {
+    public init(theme: PagesThemeRequestTheme, draft: Bool? = nil) {
         self.theme = theme
+        self.draft = draft
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case theme
+        case draft
     }
 
     // Encodable protocol methods
@@ -27,6 +31,7 @@ public struct PagesThemeRequest: Sendable, Codable, ParameterConvertible, Hashab
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(theme, forKey: .theme)
+        try container.encodeIfPresent(draft, forKey: .draft)
     }
 }
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **pixelsDelete**
 ```swift
-    open class func pixelsDelete(provider: Provider_pixelsDelete, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func pixelsDelete(provider: Provider_pixelsDelete, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove a provider’s pixel from the page.
@@ -22,9 +22,10 @@ Remove a provider’s pixel from the page.
 import LinkyHub
 
 let provider = "provider_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove a provider’s pixel from the page.
-PixelsAPI.pixelsDelete(provider: provider) { (response, error) in
+PixelsAPI.pixelsDelete(provider: provider, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -41,6 +42,7 @@ PixelsAPI.pixelsDelete(provider: provider) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **provider** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -103,7 +105,7 @@ This endpoint does not need any parameter.
 
 # **pixelsSet**
 ```swift
-    open class func pixelsSet(provider: Provider_pixelsSet, pixelsSetRequest: PixelsSetRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func pixelsSet(provider: Provider_pixelsSet, pixelsSetRequest: PixelsSetRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
@@ -115,9 +117,10 @@ import LinkyHub
 
 let provider = "provider_example" // String | 
 let pixelsSetRequest = pixels_set_request(pixelId: "pixelId_example") // PixelsSetRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add or change a provider’s pixel id (paid plans). An empty id removes it.
-PixelsAPI.pixelsSet(provider: provider, pixelsSetRequest: pixelsSetRequest) { (response, error) in
+PixelsAPI.pixelsSet(provider: provider, pixelsSetRequest: pixelsSetRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -135,6 +138,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **provider** | **String** |  | 
  **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

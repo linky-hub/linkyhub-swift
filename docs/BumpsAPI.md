@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **bumpsCreate**
 ```swift
-    open class func bumpsCreate(bumpsCreateRequest: BumpsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func bumpsCreate(bumpsCreateRequest: BumpsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Offer one of the creator’s products as a checkout add-on.
@@ -23,9 +23,10 @@ Offer one of the creator’s products as a checkout add-on.
 import LinkyHub
 
 let bumpsCreateRequest = bumps_create_request(productId: "productId_example", headline: "headline_example", description: "description_example", discountPercent: 123) // BumpsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Offer one of the creator’s products as a checkout add-on.
-BumpsAPI.bumpsCreate(bumpsCreateRequest: bumpsCreateRequest) { (response, error) in
+BumpsAPI.bumpsCreate(bumpsCreateRequest: bumpsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,6 +43,7 @@ BumpsAPI.bumpsCreate(bumpsCreateRequest: bumpsCreateRequest) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bumpsCreateRequest** | [**BumpsCreateRequest**](BumpsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **bumpsDelete**
 ```swift
-    open class func bumpsDelete(bumpId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func bumpsDelete(bumpId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete an order bump.
@@ -71,9 +73,10 @@ Delete an order bump.
 import LinkyHub
 
 let bumpId = "bumpId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete an order bump.
-BumpsAPI.bumpsDelete(bumpId: bumpId) { (response, error) in
+BumpsAPI.bumpsDelete(bumpId: bumpId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ BumpsAPI.bumpsDelete(bumpId: bumpId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bumpId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -152,7 +156,7 @@ This endpoint does not need any parameter.
 
 # **bumpsUpdate**
 ```swift
-    open class func bumpsUpdate(bumpId: String, discountsUpdateRequest: DiscountsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func bumpsUpdate(bumpId: String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Switch an order bump on or off.
@@ -164,9 +168,10 @@ import LinkyHub
 
 let bumpId = "bumpId_example" // String | 
 let discountsUpdateRequest = discounts_update_request(isActive: false) // DiscountsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Switch an order bump on or off.
-BumpsAPI.bumpsUpdate(bumpId: bumpId, discountsUpdateRequest: discountsUpdateRequest) { (response, error) in
+BumpsAPI.bumpsUpdate(bumpId: bumpId, discountsUpdateRequest: discountsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -184,6 +189,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bumpId** | **String** |  | 
  **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

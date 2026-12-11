@@ -57,7 +57,7 @@ This endpoint does not need any parameter.
 
 # **affiliatesMarkPaid**
 ```swift
-    open class func affiliatesMarkPaid(affiliateId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func affiliatesMarkPaid(affiliateId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
@@ -68,9 +68,10 @@ Record that what an affiliate is owed has been paid. A bookkeeping mark; no mone
 import LinkyHub
 
 let affiliateId = "affiliateId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
-AffiliatesAPI.affiliatesMarkPaid(affiliateId: affiliateId) { (response, error) in
+AffiliatesAPI.affiliatesMarkPaid(affiliateId: affiliateId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -87,6 +88,7 @@ AffiliatesAPI.affiliatesMarkPaid(affiliateId: affiliateId) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliateId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -149,7 +151,7 @@ This endpoint does not need any parameter.
 
 # **affiliatesProgramSet**
 ```swift
-    open class func affiliatesProgramSet(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func affiliatesProgramSet(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
@@ -160,9 +162,10 @@ Start, change or pause the affiliate programme. Past sales keep the rate they ea
 import LinkyHub
 
 let affiliatesProgramSetRequest = affiliates_program_set_request(commissionPercent: 123, cookieDays: 123, requiresApproval: false, terms: "terms_example", isActive: false) // AffiliatesProgramSetRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
-AffiliatesAPI.affiliatesProgramSet(affiliatesProgramSetRequest: affiliatesProgramSetRequest) { (response, error) in
+AffiliatesAPI.affiliatesProgramSet(affiliatesProgramSetRequest: affiliatesProgramSetRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -179,6 +182,7 @@ AffiliatesAPI.affiliatesProgramSet(affiliatesProgramSetRequest: affiliatesProgra
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliatesProgramSetRequest** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -197,7 +201,7 @@ Name | Type | Description  | Notes
 
 # **affiliatesUpdate**
 ```swift
-    open class func affiliatesUpdate(affiliateId: String, affiliatesUpdateRequest: AffiliatesUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func affiliatesUpdate(affiliateId: String, affiliatesUpdateRequest: AffiliatesUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Approve, reject or suspend an affiliate.
@@ -209,9 +213,10 @@ import LinkyHub
 
 let affiliateId = "affiliateId_example" // String | 
 let affiliatesUpdateRequest = affiliates_update_request(status: "status_example") // AffiliatesUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Approve, reject or suspend an affiliate.
-AffiliatesAPI.affiliatesUpdate(affiliateId: affiliateId, affiliatesUpdateRequest: affiliatesUpdateRequest) { (response, error) in
+AffiliatesAPI.affiliatesUpdate(affiliateId: affiliateId, affiliatesUpdateRequest: affiliatesUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -229,6 +234,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliateId** | **String** |  | 
  **affiliatesUpdateRequest** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

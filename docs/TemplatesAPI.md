@@ -100,7 +100,7 @@ This endpoint does not need any parameter.
 
 # **templatesSubmit**
 ```swift
-    open class func templatesSubmit(templatesSubmitRequest: TemplatesSubmitRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func templatesSubmit(templatesSubmitRequest: TemplatesSubmitRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
@@ -111,9 +111,10 @@ Submit the page’s layout and look to the template gallery. Links and text are 
 import LinkyHub
 
 let templatesSubmitRequest = templates_submit_request(name: "name_example", description: "description_example", category: "category_example") // TemplatesSubmitRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Submit the page’s layout and look to the template gallery. Links and text are stripped first.
-TemplatesAPI.templatesSubmit(templatesSubmitRequest: templatesSubmitRequest) { (response, error) in
+TemplatesAPI.templatesSubmit(templatesSubmitRequest: templatesSubmitRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -130,6 +131,7 @@ TemplatesAPI.templatesSubmit(templatesSubmitRequest: templatesSubmitRequest) { (
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **templatesSubmitRequest** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -148,7 +150,7 @@ Name | Type | Description  | Notes
 
 # **templatesWithdraw**
 ```swift
-    open class func templatesWithdraw(templateId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func templatesWithdraw(templateId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Withdraw a submission that is still waiting for review.
@@ -159,9 +161,10 @@ Withdraw a submission that is still waiting for review.
 import LinkyHub
 
 let templateId = "templateId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Withdraw a submission that is still waiting for review.
-TemplatesAPI.templatesWithdraw(templateId: templateId) { (response, error) in
+TemplatesAPI.templatesWithdraw(templateId: templateId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -178,6 +181,7 @@ TemplatesAPI.templatesWithdraw(templateId: templateId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **templateId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

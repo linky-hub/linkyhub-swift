@@ -15,21 +15,32 @@ public struct BlocksUpdateRequest: Sendable, Codable, ParameterConvertible, Hash
     /** The full settings; checked against the block type’s schema. */
     public var settings: JSONValue?
     public var hidden: Bool?
+    public var style: BlocksUpdateRequestStyle?
     public var visibleFrom: Date?
     public var visibleUntil: Date?
+    /** Validate the settings only; changes nothing. */
+    public var dryRun: Bool?
+    /** Allow emptying the type’s required content (see blocks.create). */
+    public var allowEmpty: Bool?
 
-    public init(settings: JSONValue? = nil, hidden: Bool? = nil, visibleFrom: Date? = nil, visibleUntil: Date? = nil) {
+    public init(settings: JSONValue? = nil, hidden: Bool? = nil, style: BlocksUpdateRequestStyle? = nil, visibleFrom: Date? = nil, visibleUntil: Date? = nil, dryRun: Bool? = nil, allowEmpty: Bool? = nil) {
         self.settings = settings
         self.hidden = hidden
+        self.style = style
         self.visibleFrom = visibleFrom
         self.visibleUntil = visibleUntil
+        self.dryRun = dryRun
+        self.allowEmpty = allowEmpty
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case settings
         case hidden
+        case style
         case visibleFrom
         case visibleUntil
+        case dryRun
+        case allowEmpty
     }
 
     // Encodable protocol methods
@@ -38,8 +49,11 @@ public struct BlocksUpdateRequest: Sendable, Codable, ParameterConvertible, Hash
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(settings, forKey: .settings)
         try container.encodeIfPresent(hidden, forKey: .hidden)
+        try container.encodeIfPresent(style, forKey: .style)
         try container.encodeIfPresent(visibleFrom, forKey: .visibleFrom)
         try container.encodeIfPresent(visibleUntil, forKey: .visibleUntil)
+        try container.encodeIfPresent(dryRun, forKey: .dryRun)
+        try container.encodeIfPresent(allowEmpty, forKey: .allowEmpty)
     }
 }
 

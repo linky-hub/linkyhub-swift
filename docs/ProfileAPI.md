@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **profileAvatarDelete**
 ```swift
-    open class func profileAvatarDelete(completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func profileAvatarDelete(idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove the avatar.
@@ -26,9 +26,10 @@ Remove the avatar.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import LinkyHub
 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove the avatar.
-ProfileAPI.profileAvatarDelete() { (response, error) in
+ProfileAPI.profileAvatarDelete(idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -41,7 +42,10 @@ ProfileAPI.profileAvatarDelete() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -60,7 +64,7 @@ This endpoint does not need any parameter.
 
 # **profileAvatarUpload**
 ```swift
-    open class func profileAvatarUpload(file: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func profileAvatarUpload(file: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Replace the avatar (multipart, part \"file\").
@@ -71,9 +75,10 @@ Replace the avatar (multipart, part \"file\").
 import LinkyHub
 
 let file = "file_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Replace the avatar (multipart, part \"file\").
-ProfileAPI.profileAvatarUpload(file: file) { (response, error) in
+ProfileAPI.profileAvatarUpload(file: file, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +95,7 @@ ProfileAPI.profileAvatarUpload(file: file) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -196,7 +202,7 @@ This endpoint does not need any parameter.
 
 # **profileSettingsUpdate**
 ```swift
-    open class func profileSettingsUpdate(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func profileSettingsUpdate(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
@@ -207,9 +213,10 @@ Change the timezone or language. Name, bio and social links are PATCH /me.
 import LinkyHub
 
 let profileSettingsUpdateRequest = profile_settings_update_request(timezone: "timezone_example", language: "language_example") // ProfileSettingsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change the timezone or language. Name, bio and social links are PATCH /me.
-ProfileAPI.profileSettingsUpdate(profileSettingsUpdateRequest: profileSettingsUpdateRequest) { (response, error) in
+ProfileAPI.profileSettingsUpdate(profileSettingsUpdateRequest: profileSettingsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -226,6 +233,7 @@ ProfileAPI.profileSettingsUpdate(profileSettingsUpdateRequest: profileSettingsUp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profileSettingsUpdateRequest** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -244,7 +252,7 @@ Name | Type | Description  | Notes
 
 # **profileUpdate**
 ```swift
-    open class func profileUpdate(profileUpdateRequest: ProfileUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func profileUpdate(profileUpdateRequest: ProfileUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change the display name, bio or social links. Social links replace the whole set.
@@ -255,9 +263,10 @@ Change the display name, bio or social links. Social links replace the whole set
 import LinkyHub
 
 let profileUpdateRequest = profile_update_request(displayName: "displayName_example", bio: "bio_example", socialLinks: [profile_update_request_socialLinks_inner(platform: "platform_example", url: "url_example")]) // ProfileUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change the display name, bio or social links. Social links replace the whole set.
-ProfileAPI.profileUpdate(profileUpdateRequest: profileUpdateRequest) { (response, error) in
+ProfileAPI.profileUpdate(profileUpdateRequest: profileUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -274,6 +283,7 @@ ProfileAPI.profileUpdate(profileUpdateRequest: profileUpdateRequest) { (response
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profileUpdateRequest** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -340,7 +350,7 @@ Name | Type | Description  | Notes
 
 # **profileUsernameUpdate**
 ```swift
-    open class func profileUsernameUpdate(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func profileUsernameUpdate(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change the username. The page moves to the new address and old links to it stop working.
@@ -351,9 +361,10 @@ Change the username. The page moves to the new address and old links to it stop 
 import LinkyHub
 
 let profileUsernameUpdateRequest = profile_username_update_request(username: "username_example") // ProfileUsernameUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change the username. The page moves to the new address and old links to it stop working.
-ProfileAPI.profileUsernameUpdate(profileUsernameUpdateRequest: profileUsernameUpdateRequest) { (response, error) in
+ProfileAPI.profileUsernameUpdate(profileUsernameUpdateRequest: profileUsernameUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -370,6 +381,7 @@ ProfileAPI.profileUsernameUpdate(profileUsernameUpdateRequest: profileUsernameUp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profileUsernameUpdateRequest** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **experimentsCreate**
 ```swift
-    open class func experimentsCreate(experimentsCreateRequest: ExperimentsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func experimentsCreate(experimentsCreateRequest: ExperimentsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
@@ -26,9 +26,10 @@ Start an A/B test on a block (stopped until started). Both variants begin as the
 import LinkyHub
 
 let experimentsCreateRequest = experiments_create_request(blockId: "blockId_example", name: "name_example") // ExperimentsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
-ExperimentsAPI.experimentsCreate(experimentsCreateRequest: experimentsCreateRequest) { (response, error) in
+ExperimentsAPI.experimentsCreate(experimentsCreateRequest: experimentsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -45,6 +46,7 @@ ExperimentsAPI.experimentsCreate(experimentsCreateRequest: experimentsCreateRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experimentsCreateRequest** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -63,7 +65,7 @@ Name | Type | Description  | Notes
 
 # **experimentsDelete**
 ```swift
-    open class func experimentsDelete(experimentId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func experimentsDelete(experimentId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a test and its numbers. The block keeps its current settings.
@@ -74,9 +76,10 @@ Delete a test and its numbers. The block keeps its current settings.
 import LinkyHub
 
 let experimentId = "experimentId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a test and its numbers. The block keeps its current settings.
-ExperimentsAPI.experimentsDelete(experimentId: experimentId) { (response, error) in
+ExperimentsAPI.experimentsDelete(experimentId: experimentId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -93,6 +96,7 @@ ExperimentsAPI.experimentsDelete(experimentId: experimentId) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experimentId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -155,7 +159,7 @@ This endpoint does not need any parameter.
 
 # **experimentsPromote**
 ```swift
-    open class func experimentsPromote(experimentId: String, experimentsPromoteRequest: ExperimentsPromoteRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func experimentsPromote(experimentId: String, experimentsPromoteRequest: ExperimentsPromoteRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Make a variant the block’s real settings and stop the test.
@@ -167,9 +171,10 @@ import LinkyHub
 
 let experimentId = "experimentId_example" // String | 
 let experimentsPromoteRequest = experiments_promote_request(variantId: "variantId_example") // ExperimentsPromoteRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Make a variant the block’s real settings and stop the test.
-ExperimentsAPI.experimentsPromote(experimentId: experimentId, experimentsPromoteRequest: experimentsPromoteRequest) { (response, error) in
+ExperimentsAPI.experimentsPromote(experimentId: experimentId, experimentsPromoteRequest: experimentsPromoteRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -187,6 +192,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experimentId** | **String** |  | 
  **experimentsPromoteRequest** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -205,7 +211,7 @@ Name | Type | Description  | Notes
 
 # **experimentsStart**
 ```swift
-    open class func experimentsStart(experimentId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func experimentsStart(experimentId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Start (or resume) showing the variants to visitors.
@@ -216,9 +222,10 @@ Start (or resume) showing the variants to visitors.
 import LinkyHub
 
 let experimentId = "experimentId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Start (or resume) showing the variants to visitors.
-ExperimentsAPI.experimentsStart(experimentId: experimentId) { (response, error) in
+ExperimentsAPI.experimentsStart(experimentId: experimentId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -235,6 +242,7 @@ ExperimentsAPI.experimentsStart(experimentId: experimentId) { (response, error) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experimentId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -253,7 +261,7 @@ Name | Type | Description  | Notes
 
 # **experimentsStop**
 ```swift
-    open class func experimentsStop(experimentId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func experimentsStop(experimentId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Stop the test; every visitor sees the block as it is.
@@ -264,9 +272,10 @@ Stop the test; every visitor sees the block as it is.
 import LinkyHub
 
 let experimentId = "experimentId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Stop the test; every visitor sees the block as it is.
-ExperimentsAPI.experimentsStop(experimentId: experimentId) { (response, error) in
+ExperimentsAPI.experimentsStop(experimentId: experimentId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -283,6 +292,7 @@ ExperimentsAPI.experimentsStop(experimentId: experimentId) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experimentId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -301,7 +311,7 @@ Name | Type | Description  | Notes
 
 # **experimentsUpdateVariant**
 ```swift
-    open class func experimentsUpdateVariant(variantId: String, experimentsUpdateVariantRequest: ExperimentsUpdateVariantRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func experimentsUpdateVariant(variantId: String, experimentsUpdateVariantRequest: ExperimentsUpdateVariantRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change a variant’s block settings and its share of traffic.
@@ -313,9 +323,10 @@ import LinkyHub
 
 let variantId = "variantId_example" // String | 
 let experimentsUpdateVariantRequest = experiments_updateVariant_request(settings: 123, weight: 123) // ExperimentsUpdateVariantRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change a variant’s block settings and its share of traffic.
-ExperimentsAPI.experimentsUpdateVariant(variantId: variantId, experimentsUpdateVariantRequest: experimentsUpdateVariantRequest) { (response, error) in
+ExperimentsAPI.experimentsUpdateVariant(variantId: variantId, experimentsUpdateVariantRequest: experimentsUpdateVariantRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -333,6 +344,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variantId** | **String** |  | 
  **experimentsUpdateVariantRequest** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
