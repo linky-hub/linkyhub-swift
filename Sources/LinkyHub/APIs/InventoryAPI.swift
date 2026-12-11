@@ -17,12 +17,13 @@ open class InventoryAPI {
      
      - parameter productId: (path)  
      - parameter inventorySetRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func inventorySet(productId: String, inventorySetRequest: InventorySetRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await inventorySetWithRequestBuilder(productId: productId, inventorySetRequest: inventorySetRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func inventorySet(productId: String, inventorySetRequest: InventorySetRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await inventorySetWithRequestBuilder(productId: productId, inventorySetRequest: inventorySetRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -37,10 +38,11 @@ open class InventoryAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter productId: (path)  
      - parameter inventorySetRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func inventorySetWithRequestBuilder(productId: String, inventorySetRequest: InventorySetRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func inventorySetWithRequestBuilder(productId: String, inventorySetRequest: InventorySetRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/products/{productId}/inventory"
         let productIdPreEscape = "\(APIHelper.mapValueToPathItem(productId))"
         let productIdPostEscape = productIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -52,6 +54,7 @@ open class InventoryAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

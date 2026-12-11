@@ -58,12 +58,13 @@ open class BookingsAPI {
      Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      
      - parameter bookingsAvailabilitySetRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func bookingsAvailabilitySet(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await bookingsAvailabilitySetWithRequestBuilder(bookingsAvailabilitySetRequest: bookingsAvailabilitySetRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func bookingsAvailabilitySet(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await bookingsAvailabilitySetWithRequestBuilder(bookingsAvailabilitySetRequest: bookingsAvailabilitySetRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -77,10 +78,11 @@ open class BookingsAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter bookingsAvailabilitySetRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func bookingsAvailabilitySetWithRequestBuilder(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func bookingsAvailabilitySetWithRequestBuilder(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/bookings/availability"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bookingsAvailabilitySetRequest, codableHelper: apiConfiguration.codableHelper)
@@ -89,6 +91,7 @@ open class BookingsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

@@ -55,7 +55,7 @@ This endpoint does not need any parameter.
 
 # **bookingsAvailabilitySet**
 ```swift
-    open class func bookingsAvailabilitySet(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func bookingsAvailabilitySet(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
@@ -66,9 +66,10 @@ Replace the weekly availability. Minutes count from midnight in each rule’s ti
 import LinkyHub
 
 let bookingsAvailabilitySetRequest = bookings_availability_set_request(rules: [bookings_availability_set_request_rules_inner(dayOfWeek: 123, startMinute: 123, endMinute: 123, slotMinutes: 123, bufferMinutes: 123, timezone: "timezone_example")]) // BookingsAvailabilitySetRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
-BookingsAPI.bookingsAvailabilitySet(bookingsAvailabilitySetRequest: bookingsAvailabilitySetRequest) { (response, error) in
+BookingsAPI.bookingsAvailabilitySet(bookingsAvailabilitySetRequest: bookingsAvailabilitySetRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -85,6 +86,7 @@ BookingsAPI.bookingsAvailabilitySet(bookingsAvailabilitySetRequest: bookingsAvai
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bookingsAvailabilitySetRequest** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -19,17 +19,28 @@ public struct BlocksCreateRequest: Sendable, Codable, ParameterConvertible, Hash
     public var afterBlockId: String?
     /** Checked against the block type’s schema. */
     public var settings: JSONValue?
+    public var style: BlocksCreateRequestStyle?
+    /** Validate only: returns the settings as they would be saved, and creates nothing. */
+    public var dryRun: Bool?
+    /** Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing. */
+    public var allowEmpty: Bool?
 
-    public init(type: String, afterBlockId: String? = nil, settings: JSONValue? = nil) {
+    public init(type: String, afterBlockId: String? = nil, settings: JSONValue? = nil, style: BlocksCreateRequestStyle? = nil, dryRun: Bool? = nil, allowEmpty: Bool? = nil) {
         self.type = type
         self.afterBlockId = afterBlockId
         self.settings = settings
+        self.style = style
+        self.dryRun = dryRun
+        self.allowEmpty = allowEmpty
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case type
         case afterBlockId
         case settings
+        case style
+        case dryRun
+        case allowEmpty
     }
 
     // Encodable protocol methods
@@ -39,6 +50,9 @@ public struct BlocksCreateRequest: Sendable, Codable, ParameterConvertible, Hash
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(afterBlockId, forKey: .afterBlockId)
         try container.encodeIfPresent(settings, forKey: .settings)
+        try container.encodeIfPresent(style, forKey: .style)
+        try container.encodeIfPresent(dryRun, forKey: .dryRun)
+        try container.encodeIfPresent(allowEmpty, forKey: .allowEmpty)
     }
 }
 

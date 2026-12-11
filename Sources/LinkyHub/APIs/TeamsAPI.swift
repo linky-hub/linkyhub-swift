@@ -64,12 +64,13 @@ open class TeamsAPI {
      
      - parameter teamId: (path)  
      - parameter teamsBrandingUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsBrandingUpdate(teamId: String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsBrandingUpdateWithRequestBuilder(teamId: teamId, teamsBrandingUpdateRequest: teamsBrandingUpdateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsBrandingUpdate(teamId: String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsBrandingUpdateWithRequestBuilder(teamId: teamId, teamsBrandingUpdateRequest: teamsBrandingUpdateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -84,10 +85,11 @@ open class TeamsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
      - parameter teamsBrandingUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsBrandingUpdateWithRequestBuilder(teamId: String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsBrandingUpdateWithRequestBuilder(teamId: String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}/branding"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -99,6 +101,7 @@ open class TeamsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -112,12 +115,13 @@ open class TeamsAPI {
      Create a team, owned by the creator (Business).
      
      - parameter teamsCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsCreate(teamsCreateRequest: TeamsCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsCreateWithRequestBuilder(teamsCreateRequest: teamsCreateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsCreate(teamsCreateRequest: TeamsCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsCreateWithRequestBuilder(teamsCreateRequest: teamsCreateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -131,10 +135,11 @@ open class TeamsAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamsCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsCreateWithRequestBuilder(teamsCreateRequest: TeamsCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsCreateWithRequestBuilder(teamsCreateRequest: TeamsCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/teams"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: teamsCreateRequest, codableHelper: apiConfiguration.codableHelper)
@@ -143,6 +148,7 @@ open class TeamsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -156,12 +162,13 @@ open class TeamsAPI {
      Delete a team. Its profiles survive, detached from it.
      
      - parameter teamId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsDelete(teamId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsDeleteWithRequestBuilder(teamId: teamId, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsDelete(teamId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsDeleteWithRequestBuilder(teamId: teamId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -175,10 +182,11 @@ open class TeamsAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsDeleteWithRequestBuilder(teamId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsDeleteWithRequestBuilder(teamId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -189,7 +197,7 @@ open class TeamsAPI {
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -251,12 +259,13 @@ open class TeamsAPI {
      
      - parameter teamId: (path)  
      - parameter teamsInvitesCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsInvitesCreate(teamId: String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsInvitesCreateWithRequestBuilder(teamId: teamId, teamsInvitesCreateRequest: teamsInvitesCreateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsInvitesCreate(teamId: String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsInvitesCreateWithRequestBuilder(teamId: teamId, teamsInvitesCreateRequest: teamsInvitesCreateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -271,10 +280,11 @@ open class TeamsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
      - parameter teamsInvitesCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsInvitesCreateWithRequestBuilder(teamId: String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsInvitesCreateWithRequestBuilder(teamId: String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}/invites"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -286,6 +296,7 @@ open class TeamsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -300,12 +311,13 @@ open class TeamsAPI {
      
      - parameter teamId: (path)  
      - parameter inviteId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsInvitesDelete(teamId: String, inviteId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsInvitesDeleteWithRequestBuilder(teamId: teamId, inviteId: inviteId, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsInvitesDelete(teamId: String, inviteId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsInvitesDeleteWithRequestBuilder(teamId: teamId, inviteId: inviteId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -320,10 +332,11 @@ open class TeamsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
      - parameter inviteId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsInvitesDeleteWithRequestBuilder(teamId: String, inviteId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsInvitesDeleteWithRequestBuilder(teamId: String, inviteId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}/invites/{inviteId}"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -337,7 +350,7 @@ open class TeamsAPI {
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -394,12 +407,13 @@ open class TeamsAPI {
      
      - parameter teamId: (path)  
      - parameter memberUserId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsMembersDelete(teamId: String, memberUserId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsMembersDeleteWithRequestBuilder(teamId: teamId, memberUserId: memberUserId, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsMembersDelete(teamId: String, memberUserId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsMembersDeleteWithRequestBuilder(teamId: teamId, memberUserId: memberUserId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -414,10 +428,11 @@ open class TeamsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
      - parameter memberUserId: (path)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsMembersDeleteWithRequestBuilder(teamId: String, memberUserId: String, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsMembersDeleteWithRequestBuilder(teamId: String, memberUserId: String, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}/members/{memberUserId}"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -431,7 +446,7 @@ open class TeamsAPI {
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -447,12 +462,13 @@ open class TeamsAPI {
      - parameter teamId: (path)  
      - parameter memberUserId: (path)  
      - parameter teamsMembersUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsMembersUpdate(teamId: String, memberUserId: String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsMembersUpdateWithRequestBuilder(teamId: teamId, memberUserId: memberUserId, teamsMembersUpdateRequest: teamsMembersUpdateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsMembersUpdate(teamId: String, memberUserId: String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsMembersUpdateWithRequestBuilder(teamId: teamId, memberUserId: memberUserId, teamsMembersUpdateRequest: teamsMembersUpdateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -468,10 +484,11 @@ open class TeamsAPI {
      - parameter teamId: (path)  
      - parameter memberUserId: (path)  
      - parameter teamsMembersUpdateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsMembersUpdateWithRequestBuilder(teamId: String, memberUserId: String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsMembersUpdateWithRequestBuilder(teamId: String, memberUserId: String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}/members/{memberUserId}"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -486,6 +503,7 @@ open class TeamsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -500,12 +518,13 @@ open class TeamsAPI {
      
      - parameter teamId: (path)  
      - parameter teamsProfilesCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsProfilesCreate(teamId: String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsProfilesCreateWithRequestBuilder(teamId: teamId, teamsProfilesCreateRequest: teamsProfilesCreateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsProfilesCreate(teamId: String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsProfilesCreateWithRequestBuilder(teamId: teamId, teamsProfilesCreateRequest: teamsProfilesCreateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -520,10 +539,11 @@ open class TeamsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
      - parameter teamsProfilesCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsProfilesCreateWithRequestBuilder(teamId: String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsProfilesCreateWithRequestBuilder(teamId: String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}/profiles"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -535,6 +555,7 @@ open class TeamsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -596,12 +617,13 @@ open class TeamsAPI {
      
      - parameter teamId: (path)  
      - parameter teamsCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func teamsUpdate(teamId: String, teamsCreateRequest: TeamsCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await teamsUpdateWithRequestBuilder(teamId: teamId, teamsCreateRequest: teamsCreateRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsUpdate(teamId: String, teamsCreateRequest: TeamsCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await teamsUpdateWithRequestBuilder(teamId: teamId, teamsCreateRequest: teamsCreateRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -616,10 +638,11 @@ open class TeamsAPI {
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter teamId: (path)  
      - parameter teamsCreateRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func teamsUpdateWithRequestBuilder(teamId: String, teamsCreateRequest: TeamsCreateRequest, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func teamsUpdateWithRequestBuilder(teamId: String, teamsCreateRequest: TeamsCreateRequest, idempotencyKey: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/teams/{teamId}"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -631,6 +654,7 @@ open class TeamsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

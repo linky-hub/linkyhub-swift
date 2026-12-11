@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **linksCreate**
 ```swift
-    open class func linksCreate(linksCreateRequest: LinksCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func linksCreate(linksCreateRequest: LinksCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Create a short link to a public URL. The slug is generated unless given.
@@ -23,9 +23,10 @@ Create a short link to a public URL. The slug is generated unless given.
 import LinkyHub
 
 let linksCreateRequest = links_create_request(destination: "destination_example", slug: "slug_example", title: "title_example", utmSource: "utmSource_example", utmMedium: "utmMedium_example", utmCampaign: "utmCampaign_example", utmTerm: "utmTerm_example", utmContent: "utmContent_example", expiresAt: Date()) // LinksCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Create a short link to a public URL. The slug is generated unless given.
-LinksAPI.linksCreate(linksCreateRequest: linksCreateRequest) { (response, error) in
+LinksAPI.linksCreate(linksCreateRequest: linksCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,6 +43,7 @@ LinksAPI.linksCreate(linksCreateRequest: linksCreateRequest) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **linksDelete**
 ```swift
-    open class func linksDelete(linkId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func linksDelete(linkId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a short link. Anyone following it afterwards gets a 404.
@@ -71,9 +73,10 @@ Delete a short link. Anyone following it afterwards gets a 404.
 import LinkyHub
 
 let linkId = "linkId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a short link. Anyone following it afterwards gets a 404.
-LinksAPI.linksDelete(linkId: linkId) { (response, error) in
+LinksAPI.linksDelete(linkId: linkId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ LinksAPI.linksDelete(linkId: linkId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **linkId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -152,7 +156,7 @@ This endpoint does not need any parameter.
 
 # **linksUpdate**
 ```swift
-    open class func linksUpdate(linkId: String, linksUpdateRequest: LinksUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func linksUpdate(linkId: String, linksUpdateRequest: LinksUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change where a short link points, its title, or switch it off.
@@ -164,9 +168,10 @@ import LinkyHub
 
 let linkId = "linkId_example" // String | 
 let linksUpdateRequest = links_update_request(destination: "destination_example", title: "title_example", isActive: false) // LinksUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change where a short link points, its title, or switch it off.
-LinksAPI.linksUpdate(linkId: linkId, linksUpdateRequest: linksUpdateRequest) { (response, error) in
+LinksAPI.linksUpdate(linkId: linkId, linksUpdateRequest: linksUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -184,6 +189,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **linkId** | **String** |  | 
  **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

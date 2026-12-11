@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **eventsCancel**
 ```swift
-    open class func eventsCancel(eventId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func eventsCancel(eventId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Mark an event cancelled. Use this instead of delete once people have registered.
@@ -27,9 +27,10 @@ Mark an event cancelled. Use this instead of delete once people have registered.
 import LinkyHub
 
 let eventId = "eventId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Mark an event cancelled. Use this instead of delete once people have registered.
-EventsAPI.eventsCancel(eventId: eventId) { (response, error) in
+EventsAPI.eventsCancel(eventId: eventId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -46,6 +47,7 @@ EventsAPI.eventsCancel(eventId: eventId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -64,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **eventsCreate**
 ```swift
-    open class func eventsCreate(eventsCreateRequest: EventsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func eventsCreate(eventsCreateRequest: EventsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Create an event. Drafts are private until published.
@@ -75,9 +77,10 @@ Create an event. Drafts are private until published.
 import LinkyHub
 
 let eventsCreateRequest = events_create_request(title: "title_example", description: "description_example", slug: "slug_example", startsAt: Date(), endsAt: Date(), timezone: "timezone_example", joinUrl: "joinUrl_example", replayUrl: "replayUrl_example", capacity: 123, priceCents: 123, currency: "currency_example", status: "status_example") // EventsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Create an event. Drafts are private until published.
-EventsAPI.eventsCreate(eventsCreateRequest: eventsCreateRequest) { (response, error) in
+EventsAPI.eventsCreate(eventsCreateRequest: eventsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -94,6 +97,7 @@ EventsAPI.eventsCreate(eventsCreateRequest: eventsCreateRequest) { (response, er
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -112,7 +116,7 @@ Name | Type | Description  | Notes
 
 # **eventsDelete**
 ```swift
-    open class func eventsDelete(eventId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func eventsDelete(eventId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete an event.
@@ -123,9 +127,10 @@ Delete an event.
 import LinkyHub
 
 let eventId = "eventId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete an event.
-EventsAPI.eventsDelete(eventId: eventId) { (response, error) in
+EventsAPI.eventsDelete(eventId: eventId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -142,6 +147,7 @@ EventsAPI.eventsDelete(eventId: eventId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -300,7 +306,7 @@ Name | Type | Description  | Notes
 
 # **eventsStatus**
 ```swift
-    open class func eventsStatus(eventId: String, eventsStatusRequest: EventsStatusRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func eventsStatus(eventId: String, eventsStatusRequest: EventsStatusRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Publish, go live, end or cancel an event, without resending its details.
@@ -312,9 +318,10 @@ import LinkyHub
 
 let eventId = "eventId_example" // String | 
 let eventsStatusRequest = events_status_request(status: "status_example") // EventsStatusRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Publish, go live, end or cancel an event, without resending its details.
-EventsAPI.eventsStatus(eventId: eventId, eventsStatusRequest: eventsStatusRequest) { (response, error) in
+EventsAPI.eventsStatus(eventId: eventId, eventsStatusRequest: eventsStatusRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -332,6 +339,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventId** | **String** |  | 
  **eventsStatusRequest** | [**EventsStatusRequest**](EventsStatusRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -350,7 +358,7 @@ Name | Type | Description  | Notes
 
 # **eventsUpdate**
 ```swift
-    open class func eventsUpdate(eventId: String, eventsCreateRequest: EventsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func eventsUpdate(eventId: String, eventsCreateRequest: EventsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Replace an event’s details. Registrants see the change immediately.
@@ -362,9 +370,10 @@ import LinkyHub
 
 let eventId = "eventId_example" // String | 
 let eventsCreateRequest = events_create_request(title: "title_example", description: "description_example", slug: "slug_example", startsAt: Date(), endsAt: Date(), timezone: "timezone_example", joinUrl: "joinUrl_example", replayUrl: "replayUrl_example", capacity: 123, priceCents: 123, currency: "currency_example", status: "status_example") // EventsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Replace an event’s details. Registrants see the change immediately.
-EventsAPI.eventsUpdate(eventId: eventId, eventsCreateRequest: eventsCreateRequest) { (response, error) in
+EventsAPI.eventsUpdate(eventId: eventId, eventsCreateRequest: eventsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -382,6 +391,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventId** | **String** |  | 
  **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

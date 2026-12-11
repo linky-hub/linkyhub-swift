@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **subscribersDelete**
 ```swift
-    open class func subscribersDelete(subscriberId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func subscribersDelete(subscriberId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove someone from the email list.
@@ -22,9 +22,10 @@ Remove someone from the email list.
 import LinkyHub
 
 let subscriberId = "subscriberId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove someone from the email list.
-SubscribersAPI.subscribersDelete(subscriberId: subscriberId) { (response, error) in
+SubscribersAPI.subscribersDelete(subscriberId: subscriberId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -41,6 +42,7 @@ SubscribersAPI.subscribersDelete(subscriberId: subscriberId) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subscriberId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

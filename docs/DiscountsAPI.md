@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **discountsCreate**
 ```swift
-    open class func discountsCreate(discountsCreateRequest: DiscountsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func discountsCreate(discountsCreateRequest: DiscountsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
@@ -23,9 +23,10 @@ Create a code buyers enter at checkout. Live immediately; it costs the creator r
 import LinkyHub
 
 let discountsCreateRequest = discounts_create_request(code: "code_example", kind: "kind_example", value: 123, currency: "currency_example", maxRedemptions: 123, maxPerBuyer: 123, minSubtotalCents: 123, startsAt: Date(), endsAt: Date(), productIds: ["productIds_example"]) // DiscountsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
-DiscountsAPI.discountsCreate(discountsCreateRequest: discountsCreateRequest) { (response, error) in
+DiscountsAPI.discountsCreate(discountsCreateRequest: discountsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,6 +43,7 @@ DiscountsAPI.discountsCreate(discountsCreateRequest: discountsCreateRequest) { (
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discountsCreateRequest** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **discountsDelete**
 ```swift
-    open class func discountsDelete(discountId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func discountsDelete(discountId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a code. Orders that used it keep their price.
@@ -71,9 +73,10 @@ Delete a code. Orders that used it keep their price.
 import LinkyHub
 
 let discountId = "discountId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a code. Orders that used it keep their price.
-DiscountsAPI.discountsDelete(discountId: discountId) { (response, error) in
+DiscountsAPI.discountsDelete(discountId: discountId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ DiscountsAPI.discountsDelete(discountId: discountId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discountId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -152,7 +156,7 @@ This endpoint does not need any parameter.
 
 # **discountsUpdate**
 ```swift
-    open class func discountsUpdate(discountId: String, discountsUpdateRequest: DiscountsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func discountsUpdate(discountId: String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Switch a code on or off.
@@ -164,9 +168,10 @@ import LinkyHub
 
 let discountId = "discountId_example" // String | 
 let discountsUpdateRequest = discounts_update_request(isActive: false) // DiscountsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Switch a code on or off.
-DiscountsAPI.discountsUpdate(discountId: discountId, discountsUpdateRequest: discountsUpdateRequest) { (response, error) in
+DiscountsAPI.discountsUpdate(discountId: discountId, discountsUpdateRequest: discountsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -184,6 +189,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discountId** | **String** |  | 
  **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

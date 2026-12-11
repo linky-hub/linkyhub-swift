@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 # **appsCreate**
 ```swift
-    open class func appsCreate(appsCreateRequest: AppsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsCreate(appsCreateRequest: AppsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
@@ -31,9 +31,10 @@ Register an OAuth app owned by this account. It starts in development. The respo
 import LinkyHub
 
 let appsCreateRequest = apps_create_request(slug: "slug_example", name: "name_example", tagline: "tagline_example", description: "description_example", homepageUrl: "homepageUrl_example", widgetUrl: "widgetUrl_example", redirectUris: ["redirectUris_example"], category: "category_example", scopes: ["scopes_example"], isPublic: false, acceptTerms: 123) // AppsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
-AppsAPI.appsCreate(appsCreateRequest: appsCreateRequest) { (response, error) in
+AppsAPI.appsCreate(appsCreateRequest: appsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -50,6 +51,7 @@ AppsAPI.appsCreate(appsCreateRequest: appsCreateRequest) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appsCreateRequest** | [**AppsCreateRequest**](AppsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -68,7 +70,7 @@ Name | Type | Description  | Notes
 
 # **appsDelete**
 ```swift
-    open class func appsDelete(appId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsDelete(appId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
@@ -79,9 +81,10 @@ Delete the app. Every token it holds stops working and every creator who connect
 import LinkyHub
 
 let appId = "appId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
-AppsAPI.appsDelete(appId: appId) { (response, error) in
+AppsAPI.appsDelete(appId: appId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -98,6 +101,7 @@ AppsAPI.appsDelete(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -208,7 +212,7 @@ This endpoint does not need any parameter.
 
 # **appsRotateSecret**
 ```swift
-    open class func appsRotateSecret(appId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsRotateSecret(appId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 A new client secret, returned once. The old one keeps working for 24 hours.
@@ -219,9 +223,10 @@ A new client secret, returned once. The old one keeps working for 24 hours.
 import LinkyHub
 
 let appId = "appId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // A new client secret, returned once. The old one keeps working for 24 hours.
-AppsAPI.appsRotateSecret(appId: appId) { (response, error) in
+AppsAPI.appsRotateSecret(appId: appId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -238,6 +243,7 @@ AppsAPI.appsRotateSecret(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -256,7 +262,7 @@ Name | Type | Description  | Notes
 
 # **appsSubmit**
 ```swift
-    open class func appsSubmit(appId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsSubmit(appId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
@@ -267,9 +273,10 @@ Ask Linky Hub to review the app. Once approved, any creator can connect it.
 import LinkyHub
 
 let appId = "appId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Ask Linky Hub to review the app. Once approved, any creator can connect it.
-AppsAPI.appsSubmit(appId: appId) { (response, error) in
+AppsAPI.appsSubmit(appId: appId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -286,6 +293,7 @@ AppsAPI.appsSubmit(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -304,7 +312,7 @@ Name | Type | Description  | Notes
 
 # **appsUpdate**
 ```swift
-    open class func appsUpdate(appId: String, appsUpdateRequest: AppsUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsUpdate(appId: String, appsUpdateRequest: AppsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
@@ -316,9 +324,10 @@ import LinkyHub
 
 let appId = "appId_example" // String | 
 let appsUpdateRequest = apps_update_request(name: "name_example", tagline: "tagline_example", description: "description_example", homepageUrl: "homepageUrl_example", widgetUrl: "widgetUrl_example", redirectUris: ["redirectUris_example"], category: "category_example", scopes: ["scopes_example"]) // AppsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
-AppsAPI.appsUpdate(appId: appId, appsUpdateRequest: appsUpdateRequest) { (response, error) in
+AppsAPI.appsUpdate(appId: appId, appsUpdateRequest: appsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -336,6 +345,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
  **appsUpdateRequest** | [**AppsUpdateRequest**](AppsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -354,7 +364,7 @@ Name | Type | Description  | Notes
 
 # **appsWebhookDelete**
 ```swift
-    open class func appsWebhookDelete(appId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsWebhookDelete(appId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove the app’s webhook. Deliveries stop.
@@ -365,9 +375,10 @@ Remove the app’s webhook. Deliveries stop.
 import LinkyHub
 
 let appId = "appId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove the app’s webhook. Deliveries stop.
-AppsAPI.appsWebhookDelete(appId: appId) { (response, error) in
+AppsAPI.appsWebhookDelete(appId: appId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -384,6 +395,7 @@ AppsAPI.appsWebhookDelete(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -450,7 +462,7 @@ Name | Type | Description  | Notes
 
 # **appsWebhookRotateSecret**
 ```swift
-    open class func appsWebhookRotateSecret(appId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsWebhookRotateSecret(appId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
@@ -461,9 +473,10 @@ A new signing secret, returned once. Deliveries are signed with both secrets unt
 import LinkyHub
 
 let appId = "appId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
-AppsAPI.appsWebhookRotateSecret(appId: appId) { (response, error) in
+AppsAPI.appsWebhookRotateSecret(appId: appId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -480,6 +493,7 @@ AppsAPI.appsWebhookRotateSecret(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -498,7 +512,7 @@ Name | Type | Description  | Notes
 
 # **appsWebhookSet**
 ```swift
-    open class func appsWebhookSet(appId: String, appsWebhookSetRequest: AppsWebhookSetRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsWebhookSet(appId: String, appsWebhookSetRequest: AppsWebhookSetRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
@@ -510,9 +524,10 @@ import LinkyHub
 
 let appId = "appId_example" // String | 
 let appsWebhookSetRequest = apps_webhook_set_request(url: "url_example", events: ["events_example"]) // AppsWebhookSetRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
-AppsAPI.appsWebhookSet(appId: appId, appsWebhookSetRequest: appsWebhookSetRequest) { (response, error) in
+AppsAPI.appsWebhookSet(appId: appId, appsWebhookSetRequest: appsWebhookSetRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -530,6 +545,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
  **appsWebhookSetRequest** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -548,7 +564,7 @@ Name | Type | Description  | Notes
 
 # **appsWebhookTest**
 ```swift
-    open class func appsWebhookTest(appId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func appsWebhookTest(appId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
@@ -559,9 +575,10 @@ Send one signed `ping` event to the webhook URL, about your own account. The ans
 import LinkyHub
 
 let appId = "appId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
-AppsAPI.appsWebhookTest(appId: appId) { (response, error) in
+AppsAPI.appsWebhookTest(appId: appId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -578,6 +595,7 @@ AppsAPI.appsWebhookTest(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

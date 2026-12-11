@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **testOrdersCreate**
 ```swift
-    open class func testOrdersCreate(testOrdersCreateRequest: TestOrdersCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func testOrdersCreate(testOrdersCreateRequest: TestOrdersCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
@@ -21,9 +21,10 @@ Test mode: create a PAID order flagged test:true on the creator’s product and 
 import LinkyHub
 
 let testOrdersCreateRequest = test_orders_create_request(productId: "productId_example", variantId: "variantId_example", buyer: test_orders_create_request_buyer(email: "email_example", name: "name_example", shippingAddress: test_orders_create_request_buyer_shippingAddress(name: "name_example", line1: "line1_example", line2: "line2_example", city: "city_example", state: "state_example", postalCode: "postalCode_example", country: "country_example", phone: "phone_example"))) // TestOrdersCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
-TestAPI.testOrdersCreate(testOrdersCreateRequest: testOrdersCreateRequest) { (response, error) in
+TestAPI.testOrdersCreate(testOrdersCreateRequest: testOrdersCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,6 +41,7 @@ TestAPI.testOrdersCreate(testOrdersCreateRequest: testOrdersCreateRequest) { (re
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **testOrdersCreateRequest** | [**TestOrdersCreateRequest**](TestOrdersCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -58,7 +60,7 @@ Name | Type | Description  | Notes
 
 # **testOrdersRefund**
 ```swift
-    open class func testOrdersRefund(orderId: String, ordersRefundRequest: OrdersRefundRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func testOrdersRefund(orderId: String, ordersRefundRequest: OrdersRefundRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
@@ -70,9 +72,10 @@ import LinkyHub
 
 let orderId = "orderId_example" // String | 
 let ordersRefundRequest = orders_refund_request(amountCents: 123, reason: "reason_example") // OrdersRefundRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
-TestAPI.testOrdersRefund(orderId: orderId, ordersRefundRequest: ordersRefundRequest) { (response, error) in
+TestAPI.testOrdersRefund(orderId: orderId, ordersRefundRequest: ordersRefundRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String** |  | 
  **ordersRefundRequest** | [**OrdersRefundRequest**](OrdersRefundRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

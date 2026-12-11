@@ -20,6 +20,7 @@ public struct AppsWebhookSetRequest: Sendable, Codable, ParameterConvertible, Ha
         case inventoryPeriodLow = "inventory.low"
         case subscriberPeriodCreated = "subscriber.created"
         case eventPeriodRegistration = "event.registration"
+        case linkPeriodClicked = "link.clicked"
         case grantPeriodRevoked = "grant.revoked"
         case userPeriodUpdated = "user.updated"
         case userPeriodDeleted = "user.deleted"

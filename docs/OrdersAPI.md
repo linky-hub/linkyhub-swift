@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **ordersFulfil**
 ```swift
-    open class func ordersFulfil(orderId: String, ordersFulfilRequest: OrdersFulfilRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func ordersFulfil(orderId: String, ordersFulfilRequest: OrdersFulfilRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
@@ -27,9 +27,10 @@ import LinkyHub
 
 let orderId = "orderId_example" // String | 
 let ordersFulfilRequest = orders_fulfil_request(trackingNumber: "trackingNumber_example", carrier: "carrier_example", trackingUrl: "trackingUrl_example", notifyBuyer: false) // OrdersFulfilRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
-OrdersAPI.ordersFulfil(orderId: orderId, ordersFulfilRequest: ordersFulfilRequest) { (response, error) in
+OrdersAPI.ordersFulfil(orderId: orderId, ordersFulfilRequest: ordersFulfilRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -47,6 +48,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String** |  | 
  **ordersFulfilRequest** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -113,7 +115,7 @@ Name | Type | Description  | Notes
 
 # **ordersGrantDownloads**
 ```swift
-    open class func ordersGrantDownloads(orderId: String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func ordersGrantDownloads(orderId: String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Give a buyer more downloads and a fresh 30-day window.
@@ -125,9 +127,10 @@ import LinkyHub
 
 let orderId = "orderId_example" // String | 
 let ordersGrantDownloadsRequest = orders_grantDownloads_request(extra: 123) // OrdersGrantDownloadsRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Give a buyer more downloads and a fresh 30-day window.
-OrdersAPI.ordersGrantDownloads(orderId: orderId, ordersGrantDownloadsRequest: ordersGrantDownloadsRequest) { (response, error) in
+OrdersAPI.ordersGrantDownloads(orderId: orderId, ordersGrantDownloadsRequest: ordersGrantDownloadsRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -145,6 +148,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String** |  | 
  **ordersGrantDownloadsRequest** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -321,7 +325,7 @@ Name | Type | Description  | Notes
 
 # **ordersResendReceipt**
 ```swift
-    open class func ordersResendReceipt(orderId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func ordersResendReceipt(orderId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Email the buyer their receipt again.
@@ -332,9 +336,10 @@ Email the buyer their receipt again.
 import LinkyHub
 
 let orderId = "orderId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Email the buyer their receipt again.
-OrdersAPI.ordersResendReceipt(orderId: orderId) { (response, error) in
+OrdersAPI.ordersResendReceipt(orderId: orderId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -351,6 +356,7 @@ OrdersAPI.ordersResendReceipt(orderId: orderId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

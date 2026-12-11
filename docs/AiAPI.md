@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **aiBio**
 ```swift
-    open class func aiBio(aiBioRequest: AiBioRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func aiBio(aiBioRequest: AiBioRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
@@ -21,9 +21,10 @@ Draft bios, calls to action and improvements. Nothing is saved; apply a bio with
 import LinkyHub
 
 let aiBioRequest = ai_bio_request(name: "name_example", industry: "industry_example", audience: "audience_example", tone: "tone_example", context: "context_example") // AiBioRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
-AiAPI.aiBio(aiBioRequest: aiBioRequest) { (response, error) in
+AiAPI.aiBio(aiBioRequest: aiBioRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,6 +41,7 @@ AiAPI.aiBio(aiBioRequest: aiBioRequest) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **aiBioRequest** | [**AiBioRequest**](AiBioRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -58,7 +60,7 @@ Name | Type | Description  | Notes
 
 # **aiOptimize**
 ```swift
-    open class func aiOptimize(completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func aiOptimize(idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Review the creator’s page and suggest improvements. Nothing is changed.
@@ -68,9 +70,10 @@ Review the creator’s page and suggest improvements. Nothing is changed.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import LinkyHub
 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Review the creator’s page and suggest improvements. Nothing is changed.
-AiAPI.aiOptimize() { (response, error) in
+AiAPI.aiOptimize(idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -83,7 +86,10 @@ AiAPI.aiOptimize() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 
 # **teamsBrandingUpdate**
 ```swift
-    open class func teamsBrandingUpdate(teamId: String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsBrandingUpdate(teamId: String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
@@ -81,9 +81,10 @@ import LinkyHub
 
 let teamId = "teamId_example" // String | 
 let teamsBrandingUpdateRequest = teams_branding_update_request(logoUrl: "logoUrl_example", brandColors: "TODO") // TeamsBrandingUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
-TeamsAPI.teamsBrandingUpdate(teamId: teamId, teamsBrandingUpdateRequest: teamsBrandingUpdateRequest) { (response, error) in
+TeamsAPI.teamsBrandingUpdate(teamId: teamId, teamsBrandingUpdateRequest: teamsBrandingUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -101,6 +102,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
  **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -119,7 +121,7 @@ Name | Type | Description  | Notes
 
 # **teamsCreate**
 ```swift
-    open class func teamsCreate(teamsCreateRequest: TeamsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsCreate(teamsCreateRequest: TeamsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Create a team, owned by the creator (Business).
@@ -130,9 +132,10 @@ Create a team, owned by the creator (Business).
 import LinkyHub
 
 let teamsCreateRequest = teams_create_request(name: "name_example") // TeamsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Create a team, owned by the creator (Business).
-TeamsAPI.teamsCreate(teamsCreateRequest: teamsCreateRequest) { (response, error) in
+TeamsAPI.teamsCreate(teamsCreateRequest: teamsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -149,6 +152,7 @@ TeamsAPI.teamsCreate(teamsCreateRequest: teamsCreateRequest) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -167,7 +171,7 @@ Name | Type | Description  | Notes
 
 # **teamsDelete**
 ```swift
-    open class func teamsDelete(teamId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsDelete(teamId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a team. Its profiles survive, detached from it.
@@ -178,9 +182,10 @@ Delete a team. Its profiles survive, detached from it.
 import LinkyHub
 
 let teamId = "teamId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a team. Its profiles survive, detached from it.
-TeamsAPI.teamsDelete(teamId: teamId) { (response, error) in
+TeamsAPI.teamsDelete(teamId: teamId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -197,6 +202,7 @@ TeamsAPI.teamsDelete(teamId: teamId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -263,7 +269,7 @@ Name | Type | Description  | Notes
 
 # **teamsInvitesCreate**
 ```swift
-    open class func teamsInvitesCreate(teamId: String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsInvitesCreate(teamId: String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Invite someone to a team.
@@ -275,9 +281,10 @@ import LinkyHub
 
 let teamId = "teamId_example" // String | 
 let teamsInvitesCreateRequest = teams_invites_create_request(email: "email_example", role: "role_example") // TeamsInvitesCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Invite someone to a team.
-TeamsAPI.teamsInvitesCreate(teamId: teamId, teamsInvitesCreateRequest: teamsInvitesCreateRequest) { (response, error) in
+TeamsAPI.teamsInvitesCreate(teamId: teamId, teamsInvitesCreateRequest: teamsInvitesCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -295,6 +302,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
  **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -313,7 +321,7 @@ Name | Type | Description  | Notes
 
 # **teamsInvitesDelete**
 ```swift
-    open class func teamsInvitesDelete(teamId: String, inviteId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsInvitesDelete(teamId: String, inviteId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Withdraw a pending invite.
@@ -325,9 +333,10 @@ import LinkyHub
 
 let teamId = "teamId_example" // String | 
 let inviteId = "inviteId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Withdraw a pending invite.
-TeamsAPI.teamsInvitesDelete(teamId: teamId, inviteId: inviteId) { (response, error) in
+TeamsAPI.teamsInvitesDelete(teamId: teamId, inviteId: inviteId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -345,6 +354,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
  **inviteId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -407,7 +417,7 @@ This endpoint does not need any parameter.
 
 # **teamsMembersDelete**
 ```swift
-    open class func teamsMembersDelete(teamId: String, memberUserId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsMembersDelete(teamId: String, memberUserId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove a member from a team.
@@ -419,9 +429,10 @@ import LinkyHub
 
 let teamId = "teamId_example" // String | 
 let memberUserId = "memberUserId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove a member from a team.
-TeamsAPI.teamsMembersDelete(teamId: teamId, memberUserId: memberUserId) { (response, error) in
+TeamsAPI.teamsMembersDelete(teamId: teamId, memberUserId: memberUserId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -439,6 +450,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
  **memberUserId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -457,7 +469,7 @@ Name | Type | Description  | Notes
 
 # **teamsMembersUpdate**
 ```swift
-    open class func teamsMembersUpdate(teamId: String, memberUserId: String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsMembersUpdate(teamId: String, memberUserId: String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Change a member’s role.
@@ -470,9 +482,10 @@ import LinkyHub
 let teamId = "teamId_example" // String | 
 let memberUserId = "memberUserId_example" // String | 
 let teamsMembersUpdateRequest = teams_members_update_request(role: "role_example") // TeamsMembersUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change a member’s role.
-TeamsAPI.teamsMembersUpdate(teamId: teamId, memberUserId: memberUserId, teamsMembersUpdateRequest: teamsMembersUpdateRequest) { (response, error) in
+TeamsAPI.teamsMembersUpdate(teamId: teamId, memberUserId: memberUserId, teamsMembersUpdateRequest: teamsMembersUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -491,6 +504,7 @@ Name | Type | Description  | Notes
  **teamId** | **String** |  | 
  **memberUserId** | **String** |  | 
  **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -509,7 +523,7 @@ Name | Type | Description  | Notes
 
 # **teamsProfilesCreate**
 ```swift
-    open class func teamsProfilesCreate(teamId: String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsProfilesCreate(teamId: String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Add a profile to a team, under a new username, as a draft page.
@@ -521,9 +535,10 @@ import LinkyHub
 
 let teamId = "teamId_example" // String | 
 let teamsProfilesCreateRequest = teams_profiles_create_request(username: "username_example") // TeamsProfilesCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add a profile to a team, under a new username, as a draft page.
-TeamsAPI.teamsProfilesCreate(teamId: teamId, teamsProfilesCreateRequest: teamsProfilesCreateRequest) { (response, error) in
+TeamsAPI.teamsProfilesCreate(teamId: teamId, teamsProfilesCreateRequest: teamsProfilesCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -541,6 +556,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
  **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -607,7 +623,7 @@ Name | Type | Description  | Notes
 
 # **teamsUpdate**
 ```swift
-    open class func teamsUpdate(teamId: String, teamsCreateRequest: TeamsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func teamsUpdate(teamId: String, teamsCreateRequest: TeamsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Rename a team.
@@ -619,9 +635,10 @@ import LinkyHub
 
 let teamId = "teamId_example" // String | 
 let teamsCreateRequest = teams_create_request(name: "name_example") // TeamsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Rename a team.
-TeamsAPI.teamsUpdate(teamId: teamId, teamsCreateRequest: teamsCreateRequest) { (response, error) in
+TeamsAPI.teamsUpdate(teamId: teamId, teamsCreateRequest: teamsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -639,6 +656,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamId** | **String** |  | 
  **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

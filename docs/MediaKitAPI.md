@@ -55,7 +55,7 @@ This endpoint does not need any parameter.
 
 # **mediaKitRotateLink**
 ```swift
-    open class func mediaKitRotateLink(completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func mediaKitRotateLink(idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Give the media kit a new private link. Links already sent stop working.
@@ -65,9 +65,10 @@ Give the media kit a new private link. Links already sent stop working.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import LinkyHub
 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Give the media kit a new private link. Links already sent stop working.
-MediaKitAPI.mediaKitRotateLink() { (response, error) in
+MediaKitAPI.mediaKitRotateLink(idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -80,7 +81,10 @@ MediaKitAPI.mediaKitRotateLink() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -99,7 +103,7 @@ This endpoint does not need any parameter.
 
 # **mediaKitUpdate**
 ```swift
-    open class func mediaKitUpdate(mediaKitUpdateRequest: MediaKitUpdateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func mediaKitUpdate(mediaKitUpdateRequest: MediaKitUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
@@ -110,9 +114,10 @@ Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 import LinkyHub
 
 let mediaKitUpdateRequest = mediaKit_update_request(headline: "headline_example", bio: "bio_example", audienceNote: "audienceNote_example", rateCard: "rateCard_example", contactEmail: "contactEmail_example", showViews: false, showClicks: false, showCountries: false, showDevices: false, showTopLinks: false, showSubscriberCount: false, isPublished: false) // MediaKitUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Replace the media kit’s copy and switches. Publishing it needs a paid plan.
-MediaKitAPI.mediaKitUpdate(mediaKitUpdateRequest: mediaKitUpdateRequest) { (response, error) in
+MediaKitAPI.mediaKitUpdate(mediaKitUpdateRequest: mediaKitUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -129,6 +134,7 @@ MediaKitAPI.mediaKitUpdate(mediaKitUpdateRequest: mediaKitUpdateRequest) { (resp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **mediaKitUpdateRequest** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

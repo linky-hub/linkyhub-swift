@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **productsDelete**
 ```swift
-    open class func productsDelete(productId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func productsDelete(productId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
@@ -77,9 +77,10 @@ Delete a product that has never sold, and its block. Sold products can only be d
 import LinkyHub
 
 let productId = "productId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a product that has never sold, and its block. Sold products can only be deactivated.
-ProductsAPI.productsDelete(productId: productId) { (response, error) in
+ProductsAPI.productsDelete(productId: productId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -96,6 +97,7 @@ ProductsAPI.productsDelete(productId: productId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -114,7 +116,7 @@ Name | Type | Description  | Notes
 
 # **productsFilesAdd**
 ```swift
-    open class func productsFilesAdd(productId: String, file: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func productsFilesAdd(productId: String, file: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Attach a file buyers receive after paying (multipart, part \"file\").
@@ -126,9 +128,10 @@ import LinkyHub
 
 let productId = "productId_example" // String | 
 let file = "file_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Attach a file buyers receive after paying (multipart, part \"file\").
-ProductsAPI.productsFilesAdd(productId: productId, file: file) { (response, error) in
+ProductsAPI.productsFilesAdd(productId: productId, file: file, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -146,6 +149,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String** |  | 
  **file** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -164,7 +168,7 @@ Name | Type | Description  | Notes
 
 # **productsFilesDelete**
 ```swift
-    open class func productsFilesDelete(productId: String, assetId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func productsFilesDelete(productId: String, assetId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
@@ -176,9 +180,10 @@ import LinkyHub
 
 let productId = "productId_example" // String | 
 let assetId = "assetId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Remove a delivered file. Buyers who already downloaded it keep their copy.
-ProductsAPI.productsFilesDelete(productId: productId, assetId: assetId) { (response, error) in
+ProductsAPI.productsFilesDelete(productId: productId, assetId: assetId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -196,6 +201,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String** |  | 
  **assetId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -316,7 +322,7 @@ Name | Type | Description  | Notes
 
 # **productsMakeCourse**
 ```swift
-    open class func productsMakeCourse(productId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func productsMakeCourse(productId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Turn a product into a course, so buyers get its lessons.
@@ -327,9 +333,10 @@ Turn a product into a course, so buyers get its lessons.
 import LinkyHub
 
 let productId = "productId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Turn a product into a course, so buyers get its lessons.
-ProductsAPI.productsMakeCourse(productId: productId) { (response, error) in
+ProductsAPI.productsMakeCourse(productId: productId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -346,6 +353,7 @@ ProductsAPI.productsMakeCourse(productId: productId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -364,7 +372,7 @@ Name | Type | Description  | Notes
 
 # **productsUpdate**
 ```swift
-    open class func productsUpdate(productId: String, productsUpdateRequest: ProductsUpdateRequest, completion: @escaping (_ data: ProductsList200ResponseDataInner?, _ error: Error?) -> Void)
+    open class func productsUpdate(productId: String, productsUpdateRequest: ProductsUpdateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: ProductsList200ResponseDataInner?, _ error: Error?) -> Void)
 ```
 
 Change a product. Only the fields sent change; images replace the whole gallery.
@@ -376,9 +384,10 @@ import LinkyHub
 
 let productId = "productId_example" // String | 
 let productsUpdateRequest = products_update_request(name: "name_example", description: "description_example", images: [products_create_request_images_inner(url: "url_example", alt: "alt_example")], priceCents: 123, compareAtCents: 123, currency: "currency_example", soldOut: false, allowCustomAmount: false, minimumCents: 123, isPhysical: false, isActive: false, externalId: "externalId_example") // ProductsUpdateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Change a product. Only the fields sent change; images replace the whole gallery.
-ProductsAPI.productsUpdate(productId: productId, productsUpdateRequest: productsUpdateRequest) { (response, error) in
+ProductsAPI.productsUpdate(productId: productId, productsUpdateRequest: productsUpdateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -396,6 +405,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String** |  | 
  **productsUpdateRequest** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

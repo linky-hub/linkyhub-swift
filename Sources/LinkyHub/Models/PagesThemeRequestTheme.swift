@@ -15,6 +15,7 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
     public enum FontSource: String, Sendable, Codable, CaseIterable {
         case system = "system"
         case google = "google"
+        case custom = "custom"
     }
     public enum Layout: String, Sendable, Codable, CaseIterable {
         case centered = "CENTERED"
@@ -48,6 +49,7 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
     public var secondaryColor: String
     public var fontFamily: String
     public var fontSource: FontSource
+    public var typography: PagesThemeRequestThemeTypography?
     public var layout: Layout
     public var buttonStyle: ButtonStyle
     public var buttonRadius: Int
@@ -55,8 +57,11 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
     public var backgroundImageUrl: String?
     public var backgroundVideoUrl: String?
     public var backgroundConfig: JSONValue?
+    public var motion: PagesThemeRequestThemeMotion?
+    public var responsive: PagesThemeRequestThemeResponsive?
+    public var components: PagesThemeRequestThemeComponents?
 
-    public init(backgroundColor: String, textColor: String, buttonColor: String, accentColor: String, secondaryColor: String, fontFamily: String, fontSource: FontSource, layout: Layout, buttonStyle: ButtonStyle, buttonRadius: Int, backgroundType: BackgroundType, backgroundImageUrl: String? = nil, backgroundVideoUrl: String? = nil, backgroundConfig: JSONValue? = nil) {
+    public init(backgroundColor: String, textColor: String, buttonColor: String, accentColor: String, secondaryColor: String, fontFamily: String, fontSource: FontSource, typography: PagesThemeRequestThemeTypography? = nil, layout: Layout, buttonStyle: ButtonStyle, buttonRadius: Int, backgroundType: BackgroundType, backgroundImageUrl: String? = nil, backgroundVideoUrl: String? = nil, backgroundConfig: JSONValue? = nil, motion: PagesThemeRequestThemeMotion? = nil, responsive: PagesThemeRequestThemeResponsive? = nil, components: PagesThemeRequestThemeComponents? = nil) {
         self.backgroundColor = backgroundColor
         self.textColor = textColor
         self.buttonColor = buttonColor
@@ -64,6 +69,7 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
         self.secondaryColor = secondaryColor
         self.fontFamily = fontFamily
         self.fontSource = fontSource
+        self.typography = typography
         self.layout = layout
         self.buttonStyle = buttonStyle
         self.buttonRadius = buttonRadius
@@ -71,6 +77,9 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
         self.backgroundImageUrl = backgroundImageUrl
         self.backgroundVideoUrl = backgroundVideoUrl
         self.backgroundConfig = backgroundConfig
+        self.motion = motion
+        self.responsive = responsive
+        self.components = components
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -81,6 +90,7 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
         case secondaryColor
         case fontFamily
         case fontSource
+        case typography
         case layout
         case buttonStyle
         case buttonRadius
@@ -88,6 +98,9 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
         case backgroundImageUrl
         case backgroundVideoUrl
         case backgroundConfig
+        case motion
+        case responsive
+        case components
     }
 
     // Encodable protocol methods
@@ -101,6 +114,7 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
         try container.encode(secondaryColor, forKey: .secondaryColor)
         try container.encode(fontFamily, forKey: .fontFamily)
         try container.encode(fontSource, forKey: .fontSource)
+        try container.encodeIfPresent(typography, forKey: .typography)
         try container.encode(layout, forKey: .layout)
         try container.encode(buttonStyle, forKey: .buttonStyle)
         try container.encode(buttonRadius, forKey: .buttonRadius)
@@ -108,6 +122,9 @@ public struct PagesThemeRequestTheme: Sendable, Codable, ParameterConvertible, H
         try container.encodeIfPresent(backgroundImageUrl, forKey: .backgroundImageUrl)
         try container.encodeIfPresent(backgroundVideoUrl, forKey: .backgroundVideoUrl)
         try container.encodeIfPresent(backgroundConfig, forKey: .backgroundConfig)
+        try container.encodeIfPresent(motion, forKey: .motion)
+        try container.encodeIfPresent(responsive, forKey: .responsive)
+        try container.encodeIfPresent(components, forKey: .components)
     }
 }
 

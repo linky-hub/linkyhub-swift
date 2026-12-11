@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **importApply**
 ```swift
-    open class func importApply(importApplyRequest: ImportApplyRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func importApply(importApplyRequest: ImportApplyRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
@@ -21,9 +21,10 @@ Add reviewed links to the page as link blocks; replaceExisting first deletes eve
 import LinkyHub
 
 let importApplyRequest = import_apply_request(links: [import_apply_request_links_inner(title: "title_example", url: "url_example")], replaceExisting: false) // ImportApplyRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
-ImportAPI.importApply(importApplyRequest: importApplyRequest) { (response, error) in
+ImportAPI.importApply(importApplyRequest: importApplyRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,6 +41,7 @@ ImportAPI.importApply(importApplyRequest: importApplyRequest) { (response, error
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **importApplyRequest** | [**ImportApplyRequest**](ImportApplyRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -58,7 +60,7 @@ Name | Type | Description  | Notes
 
 # **importPreview**
 ```swift
-    open class func importPreview(importPreviewRequest: ImportPreviewRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func importPreview(importPreviewRequest: ImportPreviewRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
@@ -69,9 +71,10 @@ Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 import LinkyHub
 
 let importPreviewRequest = import_preview_request(url: "url_example") // ImportPreviewRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
-ImportAPI.importPreview(importPreviewRequest: importPreviewRequest) { (response, error) in
+ImportAPI.importPreview(importPreviewRequest: importPreviewRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -88,6 +91,7 @@ ImportAPI.importPreview(importPreviewRequest: importPreviewRequest) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **importPreviewRequest** | [**ImportPreviewRequest**](ImportPreviewRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

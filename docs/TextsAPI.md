@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **textsCreate**
 ```swift
-    open class func textsCreate(textsCreateRequest: TextsCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func textsCreate(textsCreateRequest: TextsCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Draft a text broadcast to the text list.
@@ -27,9 +27,10 @@ Draft a text broadcast to the text list.
 import LinkyHub
 
 let textsCreateRequest = texts_create_request(body: "body_example") // TextsCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Draft a text broadcast to the text list.
-TextsAPI.textsCreate(textsCreateRequest: textsCreateRequest) { (response, error) in
+TextsAPI.textsCreate(textsCreateRequest: textsCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -46,6 +47,7 @@ TextsAPI.textsCreate(textsCreateRequest: textsCreateRequest) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsCreateRequest** | [**TextsCreateRequest**](TextsCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -64,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **textsDelete**
 ```swift
-    open class func textsDelete(textId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func textsDelete(textId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
@@ -75,9 +77,10 @@ Delete a text broadcast that has not been sent. Sent ones stay as a record.
 import LinkyHub
 
 let textId = "textId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Delete a text broadcast that has not been sent. Sent ones stay as a record.
-TextsAPI.textsDelete(textId: textId) { (response, error) in
+TextsAPI.textsDelete(textId: textId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -94,6 +97,7 @@ TextsAPI.textsDelete(textId: textId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -156,7 +160,7 @@ This endpoint does not need any parameter.
 
 # **textsMeasure**
 ```swift
-    open class func textsMeasure(textsMeasureRequest: TextsMeasureRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func textsMeasure(textsMeasureRequest: TextsMeasureRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 How many SMS segments a message takes, before anything is saved.
@@ -167,9 +171,10 @@ How many SMS segments a message takes, before anything is saved.
 import LinkyHub
 
 let textsMeasureRequest = texts_measure_request(body: "body_example") // TextsMeasureRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // How many SMS segments a message takes, before anything is saved.
-TextsAPI.textsMeasure(textsMeasureRequest: textsMeasureRequest) { (response, error) in
+TextsAPI.textsMeasure(textsMeasureRequest: textsMeasureRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -186,6 +191,7 @@ TextsAPI.textsMeasure(textsMeasureRequest: textsMeasureRequest) { (response, err
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsMeasureRequest** | [**TextsMeasureRequest**](TextsMeasureRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -204,7 +210,7 @@ Name | Type | Description  | Notes
 
 # **textsSend**
 ```swift
-    open class func textsSend(textId: String, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func textsSend(textId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Send a drafted text broadcast through Hermetica.
@@ -215,9 +221,10 @@ Send a drafted text broadcast through Hermetica.
 import LinkyHub
 
 let textId = "textId_example" // String | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Send a drafted text broadcast through Hermetica.
-TextsAPI.textsSend(textId: textId) { (response, error) in
+TextsAPI.textsSend(textId: textId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -234,6 +241,7 @@ TextsAPI.textsSend(textId: textId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textId** | **String** |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -252,7 +260,7 @@ Name | Type | Description  | Notes
 
 # **textsSubscribersCreate**
 ```swift
-    open class func textsSubscribersCreate(textsSubscribersCreateRequest: TextsSubscribersCreateRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func textsSubscribersCreate(textsSubscribersCreateRequest: TextsSubscribersCreateRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
@@ -263,9 +271,10 @@ Add a phone number to the text list, recording the consent wording the person ag
 import LinkyHub
 
 let textsSubscribersCreateRequest = texts_subscribers_create_request(phone: "phone_example", consentText: "consentText_example") // TextsSubscribersCreateRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add a phone number to the text list, recording the consent wording the person agreed to.
-TextsAPI.textsSubscribersCreate(textsSubscribersCreateRequest: textsSubscribersCreateRequest) { (response, error) in
+TextsAPI.textsSubscribersCreate(textsSubscribersCreateRequest: textsSubscribersCreateRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -282,6 +291,7 @@ TextsAPI.textsSubscribersCreate(textsSubscribersCreateRequest: textsSubscribersC
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsSubscribersCreateRequest** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -344,7 +354,7 @@ This endpoint does not need any parameter.
 
 # **textsSubscribersOptOut**
 ```swift
-    open class func textsSubscribersOptOut(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func textsSubscribersOptOut(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Stop texting a number. Idempotent; the consent record is kept.
@@ -355,9 +365,10 @@ Stop texting a number. Idempotent; the consent record is kept.
 import LinkyHub
 
 let textsSubscribersOptOutRequest = texts_subscribers_optOut_request(phone: "phone_example") // TextsSubscribersOptOutRequest | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Stop texting a number. Idempotent; the consent record is kept.
-TextsAPI.textsSubscribersOptOut(textsSubscribersOptOutRequest: textsSubscribersOptOutRequest) { (response, error) in
+TextsAPI.textsSubscribersOptOut(textsSubscribersOptOutRequest: textsSubscribersOptOutRequest, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -374,6 +385,7 @@ TextsAPI.textsSubscribersOptOut(textsSubscribersOptOutRequest: textsSubscribersO
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsSubscribersOptOutRequest** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md) |  | 
+ **idempotencyKey** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

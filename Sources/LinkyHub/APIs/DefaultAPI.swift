@@ -87,6 +87,43 @@ open class DefaultAPI {
     }
 
     /**
+     Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+     
+     - parameter webhookOrderPaidRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func webhookLinkClicked(webhookOrderPaidRequest: WebhookOrderPaidRequest? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await webhookLinkClickedWithRequestBuilder(webhookOrderPaidRequest: webhookOrderPaidRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+     - POST /link.clicked
+     - parameter webhookOrderPaidRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func webhookLinkClickedWithRequestBuilder(webhookOrderPaidRequest: WebhookOrderPaidRequest? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<Void> {
+        let localVariablePath = "/link.clicked"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: webhookOrderPaidRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Delivered by Atlas as `order.fulfilled` to apps granted orders:read.
      
      - parameter webhookOrderPaidRequest: (body)  (optional)
