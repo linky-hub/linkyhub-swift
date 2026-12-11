@@ -56,7 +56,9 @@ public final class RetryInterceptor: OpenAPIInterceptor, @unchecked Sendable {
     private let maxRetries: Int
     private let lock = NSLock()
     // Attempts per in-flight request builder; weak keys drop entries when the request is done.
-    private let attempts = NSMapTable<AnyObject, NSNumber>.weakToStrongObjects()
+    // NSMapTable is Apple-only, so weak boxes keyed by identity; dead entries are pruned on each call.
+    private struct Entry { weak var builder: AnyObject?; var count: Int }
+    private var attempts: [ObjectIdentifier: Entry] = [:]
 
     public init(maxRetries: Int) {
         self.maxRetries = maxRetries
@@ -69,8 +71,10 @@ public final class RetryInterceptor: OpenAPIInterceptor, @unchecked Sendable {
     public func retry<T>(urlRequest: URLRequest, urlSession: URLSessionProtocol, requestBuilder: RequestBuilder<T>, data: Data?, response: URLResponse?, error: Error, completion: @escaping (OpenAPIInterceptorRetry) -> Void) {
         guard let http = response as? HTTPURLResponse else { return completion(.dontRetry) }
         lock.lock()
-        let attempt = attempts.object(forKey: requestBuilder)?.intValue ?? 0
-        attempts.setObject(NSNumber(value: attempt + 1), forKey: requestBuilder)
+        attempts = attempts.filter { $0.value.builder != nil }
+        let key = ObjectIdentifier(requestBuilder)
+        let attempt = attempts[key].flatMap { $0.builder === requestBuilder ? $0.count : nil } ?? 0
+        attempts[key] = Entry(builder: requestBuilder, count: attempt + 1)
         lock.unlock()
         guard let wait = LinkyHub.retryDelay(
             status: http.statusCode,

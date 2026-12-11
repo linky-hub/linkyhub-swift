@@ -17,3 +17,5 @@ rm -rf docs && cp -R "$tmp/out/docs" docs
 perl -0pi -e 's/#if !os\(macOS\)\nimport MobileCoreServices/#if canImport(MobileCoreServices)\nimport MobileCoreServices/' Sources/LinkyHub/Infrastructure/URLSessionImplementations.swift
 # Linux: URLSession and URLRequest live in FoundationNetworking.
 find Sources -name "*.swift" -exec grep -L "canImport(FoundationNetworking)" {} + | xargs grep -l "^import Foundation$" | xargs perl -0pi -e 's/^import Foundation\n/import Foundation\n#if canImport(FoundationNetworking)\nimport FoundationNetworking\n#endif\n/m'
+# Linux: the pre-UTType MIME lookup is CoreServices-only; fall back to octet-stream where it is missing.
+perl -0pi -e 's/(\} else \{\n)(\s*if let uti = UTTypeCreatePreferredIdentifierForTag.*?\n\s*return "application\/octet-stream"\n)/$1            #if canImport(CoreServices) || canImport(MobileCoreServices)\n$2            #else\n            return "application\/octet-stream"\n            #endif\n/s' Sources/LinkyHub/Infrastructure/URLSessionImplementations.swift
