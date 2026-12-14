@@ -17,31 +17,73 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSpacing: Sendable,
         case center = "center"
         case _right = "right"
     }
+    public enum ContentAlignV: String, Sendable, Codable, CaseIterable {
+        case top = "top"
+        case center = "center"
+    }
+    public enum CornerAnchor: String, Sendable, Codable, CaseIterable {
+        case viewport = "viewport"
+        case column = "column"
+    }
     public static let blockGapRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 96, exclusiveMaximum: false, multipleOf: nil)
     public static let sectionPaddingRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 128, exclusiveMaximum: false, multipleOf: nil)
     public static let cardPaddingRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
     public static let innerGapRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
     public static let maxWidthRule = NumericRule<Int>(minimum: 320, exclusiveMinimum: false, maximum: 1600, exclusiveMaximum: false, multipleOf: nil)
-    /** Gap between blocks (px) */
+    public static let pagePaddingXRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
+    public static let pagePaddingTopRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 200, exclusiveMaximum: false, multipleOf: nil)
+    public static let pagePaddingBottomRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 200, exclusiveMaximum: false, multipleOf: nil)
+    public static let bottomZoneGapRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 160, exclusiveMaximum: false, multipleOf: nil)
+    public static let bottomZoneItemGapRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
+    public static let cornerInsetRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
+    public static let cornerGapRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    /** Gap between blocks (px, 0 to 96) */
     public var blockGap: Int?
-    /** Section padding (px) */
+    /** Section padding (px, 0 to 128) */
     public var sectionPadding: Int?
-    /** Card padding (px) */
+    /** Card padding (px, 0 to 64) */
     public var cardPadding: Int?
-    /** Gap inside blocks (px) */
+    /** Gap inside blocks (px, 0 to 48) */
     public var innerGap: Int?
-    /** Content max width (px) */
+    /** Content max width (px, 320 to 1600) */
     public var maxWidth: Int?
     /** Default alignment */
     public var align: Align?
+    /** Page side padding (px, 0 to 64) */
+    public var pagePaddingX: Int?
+    /** Page top padding (px, 0 to 200) */
+    public var pagePaddingTop: Int?
+    /** Page bottom padding (px, 0 to 200) */
+    public var pagePaddingBottom: Int?
+    /** Short pages sit */
+    public var contentAlignV: ContentAlignV?
+    /** Space above the bottom blocks (px, 0 to 160) */
+    public var bottomZoneGap: Int?
+    /** Gap between the bottom blocks (px, 0 to 48) */
+    public var bottomZoneItemGap: Int?
+    /** Corner blocks: distance from the edge (px, 0 to 48) */
+    public var cornerInset: Int?
+    /** Corner blocks: gap between them (px, 0 to 24) */
+    public var cornerGap: Int?
+    /** Corner blocks line up with */
+    public var cornerAnchor: CornerAnchor?
 
-    public init(blockGap: Int? = nil, sectionPadding: Int? = nil, cardPadding: Int? = nil, innerGap: Int? = nil, maxWidth: Int? = nil, align: Align? = nil) {
+    public init(blockGap: Int? = nil, sectionPadding: Int? = nil, cardPadding: Int? = nil, innerGap: Int? = nil, maxWidth: Int? = nil, align: Align? = nil, pagePaddingX: Int? = nil, pagePaddingTop: Int? = nil, pagePaddingBottom: Int? = nil, contentAlignV: ContentAlignV? = nil, bottomZoneGap: Int? = nil, bottomZoneItemGap: Int? = nil, cornerInset: Int? = nil, cornerGap: Int? = nil, cornerAnchor: CornerAnchor? = nil) {
         self.blockGap = blockGap
         self.sectionPadding = sectionPadding
         self.cardPadding = cardPadding
         self.innerGap = innerGap
         self.maxWidth = maxWidth
         self.align = align
+        self.pagePaddingX = pagePaddingX
+        self.pagePaddingTop = pagePaddingTop
+        self.pagePaddingBottom = pagePaddingBottom
+        self.contentAlignV = contentAlignV
+        self.bottomZoneGap = bottomZoneGap
+        self.bottomZoneItemGap = bottomZoneItemGap
+        self.cornerInset = cornerInset
+        self.cornerGap = cornerGap
+        self.cornerAnchor = cornerAnchor
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -51,6 +93,15 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSpacing: Sendable,
         case innerGap
         case maxWidth
         case align
+        case pagePaddingX
+        case pagePaddingTop
+        case pagePaddingBottom
+        case contentAlignV
+        case bottomZoneGap
+        case bottomZoneItemGap
+        case cornerInset
+        case cornerGap
+        case cornerAnchor
     }
 
     // Encodable protocol methods
@@ -63,6 +114,15 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSpacing: Sendable,
         try container.encodeIfPresent(innerGap, forKey: .innerGap)
         try container.encodeIfPresent(maxWidth, forKey: .maxWidth)
         try container.encodeIfPresent(align, forKey: .align)
+        try container.encodeIfPresent(pagePaddingX, forKey: .pagePaddingX)
+        try container.encodeIfPresent(pagePaddingTop, forKey: .pagePaddingTop)
+        try container.encodeIfPresent(pagePaddingBottom, forKey: .pagePaddingBottom)
+        try container.encodeIfPresent(contentAlignV, forKey: .contentAlignV)
+        try container.encodeIfPresent(bottomZoneGap, forKey: .bottomZoneGap)
+        try container.encodeIfPresent(bottomZoneItemGap, forKey: .bottomZoneItemGap)
+        try container.encodeIfPresent(cornerInset, forKey: .cornerInset)
+        try container.encodeIfPresent(cornerGap, forKey: .cornerGap)
+        try container.encodeIfPresent(cornerAnchor, forKey: .cornerAnchor)
     }
 }
 

@@ -12,16 +12,23 @@ import FoundationNetworking
 
 public struct PagesApplyTemplateRequest: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public enum Mode: String, Sendable, Codable, CaseIterable {
+        case full = "full"
+        case themeonly = "themeOnly"
+    }
     public static let templateIdRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
     /** The template id. */
     public var templateId: String
+    public var mode: Mode?
 
-    public init(templateId: String) {
+    public init(templateId: String, mode: Mode? = nil) {
         self.templateId = templateId
+        self.mode = mode
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case templateId
+        case mode
     }
 
     // Encodable protocol methods
@@ -29,6 +36,7 @@ public struct PagesApplyTemplateRequest: Sendable, Codable, ParameterConvertible
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(templateId, forKey: .templateId)
+        try container.encodeIfPresent(mode, forKey: .mode)
     }
 }
 

@@ -60,7 +60,7 @@ Name | Type | Description  | Notes
 
 # **siteGet**
 ```swift
-    open class func siteGet(path: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func siteGet(path: String? = nil, subpages: Bool? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
@@ -71,9 +71,10 @@ Serving the page on your own site: its address there (the canonical) and ready-m
 import LinkyHub
 
 let path = "path_example" // String |  (optional)
+let subpages = true // Bool |  (optional)
 
 // Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
-SiteAPI.siteGet(path: path) { (response, error) in
+SiteAPI.siteGet(path: path, subpages: subpages) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +91,7 @@ SiteAPI.siteGet(path: path) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **path** | **String** |  | [optional] 
+ **subpages** | **Bool** |  | [optional] 
 
 ### Return type
 
@@ -108,7 +110,7 @@ Name | Type | Description  | Notes
 
 # **siteProxySnippet**
 ```swift
-    open class func siteProxySnippet(platform: Platform_siteProxySnippet, path: String? = nil, host: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func siteProxySnippet(platform: Platform_siteProxySnippet, path: String? = nil, host: String? = nil, subpages: Bool? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
@@ -121,9 +123,10 @@ import LinkyHub
 let platform = "platform_example" // String | 
 let path = "path_example" // String |  (optional)
 let host = "host_example" // String |  (optional)
+let subpages = true // Bool |  (optional)
 
 // One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
-SiteAPI.siteProxySnippet(platform: platform, path: path, host: host) { (response, error) in
+SiteAPI.siteProxySnippet(platform: platform, path: path, host: host, subpages: subpages) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -142,6 +145,7 @@ Name | Type | Description  | Notes
  **platform** | **String** |  | 
  **path** | **String** |  | [optional] 
  **host** | **String** |  | [optional] 
+ **subpages** | **Bool** |  | [optional] 
 
 ### Return type
 

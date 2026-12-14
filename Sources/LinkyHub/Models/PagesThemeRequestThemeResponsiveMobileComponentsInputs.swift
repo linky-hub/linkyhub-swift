@@ -30,13 +30,23 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsInputs: Sendable, 
         case light = "light"
         case dark = "dark"
     }
+    public static let bgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let textRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let placeholderRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let borderColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let borderWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 8, exclusiveMaximum: false, multipleOf: nil)
     public static let radiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
     public static let paddingYRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
     public static let paddingXRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
+    public static let focusColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let focusWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 8, exclusiveMaximum: false, multipleOf: nil)
     public static let focusOffsetRule = NumericRule<Int>(minimum: -4, exclusiveMinimum: false, maximum: 8, exclusiveMaximum: false, multipleOf: nil)
     public static let blurRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
+    public static let errorColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let fontSizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 20, exclusiveMaximum: false, multipleOf: nil)
+    public static let hoverBorderColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let labelColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let labelSizeRule = NumericRule<Int>(minimum: 10, exclusiveMinimum: false, maximum: 18, exclusiveMaximum: false, multipleOf: nil)
     /** Background */
     public var bg: String?
     /** Text */
@@ -45,32 +55,40 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsInputs: Sendable, 
     public var placeholder: String?
     /** Border colour */
     public var borderColor: String?
-    /** Border width (px) */
+    /** Border width (px, 0 to 8) */
     public var borderWidth: Int?
     /** Border style */
     public var borderStyle: BorderStyle?
-    /** Radius (px) */
+    /** Radius (px, 0 to 40) */
     public var radius: Int?
-    /** Padding (vertical) (px) */
+    /** Padding (vertical) (px, 0 to 32) */
     public var paddingY: Int?
-    /** Padding (horizontal) (px) */
+    /** Padding (horizontal) (px, 0 to 40) */
     public var paddingX: Int?
     /** Focus ring colour */
     public var focusColor: String?
-    /** Focus ring width (px) */
+    /** Focus ring width (px, 0 to 8) */
     public var focusWidth: Int?
-    /** Focus ring offset (px) */
+    /** Focus ring offset (px, -4 to 8) */
     public var focusOffset: Int?
     /** Shadow */
     public var shadow: Shadow?
-    /** Glass blur (px) */
+    /** Glass blur (px, 0 to 40) */
     public var blur: Int?
     /** Error colour */
     public var errorColor: String?
     /** Date/time picker scheme */
     public var scheme: Scheme?
+    /** Text size (px, 12 to 20) */
+    public var fontSize: Int?
+    /** Border colour on hover */
+    public var hoverBorderColor: String?
+    /** Label colour */
+    public var labelColor: String?
+    /** Label size (px, 10 to 18) */
+    public var labelSize: Int?
 
-    public init(bg: String? = nil, text: String? = nil, placeholder: String? = nil, borderColor: String? = nil, borderWidth: Int? = nil, borderStyle: BorderStyle? = nil, radius: Int? = nil, paddingY: Int? = nil, paddingX: Int? = nil, focusColor: String? = nil, focusWidth: Int? = nil, focusOffset: Int? = nil, shadow: Shadow? = nil, blur: Int? = nil, errorColor: String? = nil, scheme: Scheme? = nil) {
+    public init(bg: String? = nil, text: String? = nil, placeholder: String? = nil, borderColor: String? = nil, borderWidth: Int? = nil, borderStyle: BorderStyle? = nil, radius: Int? = nil, paddingY: Int? = nil, paddingX: Int? = nil, focusColor: String? = nil, focusWidth: Int? = nil, focusOffset: Int? = nil, shadow: Shadow? = nil, blur: Int? = nil, errorColor: String? = nil, scheme: Scheme? = nil, fontSize: Int? = nil, hoverBorderColor: String? = nil, labelColor: String? = nil, labelSize: Int? = nil) {
         self.bg = bg
         self.text = text
         self.placeholder = placeholder
@@ -87,6 +105,10 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsInputs: Sendable, 
         self.blur = blur
         self.errorColor = errorColor
         self.scheme = scheme
+        self.fontSize = fontSize
+        self.hoverBorderColor = hoverBorderColor
+        self.labelColor = labelColor
+        self.labelSize = labelSize
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -106,6 +128,10 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsInputs: Sendable, 
         case blur
         case errorColor
         case scheme
+        case fontSize
+        case hoverBorderColor
+        case labelColor
+        case labelSize
     }
 
     // Encodable protocol methods
@@ -128,6 +154,10 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsInputs: Sendable, 
         try container.encodeIfPresent(blur, forKey: .blur)
         try container.encodeIfPresent(errorColor, forKey: .errorColor)
         try container.encodeIfPresent(scheme, forKey: .scheme)
+        try container.encodeIfPresent(fontSize, forKey: .fontSize)
+        try container.encodeIfPresent(hoverBorderColor, forKey: .hoverBorderColor)
+        try container.encodeIfPresent(labelColor, forKey: .labelColor)
+        try container.encodeIfPresent(labelSize, forKey: .labelSize)
     }
 }
 

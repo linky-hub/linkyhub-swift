@@ -39,15 +39,25 @@ public struct PagesPlanRequestTheme: Sendable, Codable, ParameterConvertible, Ha
         case video = "VIDEO"
         case animated = "ANIMATED"
     }
+    public static let backgroundColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let textColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let buttonColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let accentColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let secondaryColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let fontFamilyRule = StringRule(minLength: nil, maxLength: 40, pattern: nil)
     public static let buttonRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
     public static let backgroundImageUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     public static let backgroundVideoUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
-    public var backgroundColor: String
-    public var textColor: String
-    public var buttonColor: String
-    public var accentColor: String
-    public var secondaryColor: String
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
+    public var backgroundColor: String?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
+    public var textColor: String?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
+    public var buttonColor: String?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
+    public var accentColor: String?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
+    public var secondaryColor: String?
     public var fontFamily: String
     public var fontSource: FontSource
     public var typography: PagesThemeRequestThemeTypography?
@@ -62,7 +72,7 @@ public struct PagesPlanRequestTheme: Sendable, Codable, ParameterConvertible, Ha
     public var responsive: PagesThemeRequestThemeResponsive?
     public var components: PagesThemeRequestThemeComponents?
 
-    public init(backgroundColor: String, textColor: String, buttonColor: String, accentColor: String, secondaryColor: String, fontFamily: String, fontSource: FontSource, typography: PagesThemeRequestThemeTypography? = nil, layout: Layout, buttonStyle: ButtonStyle, buttonRadius: Int, backgroundType: BackgroundType, backgroundImageUrl: String? = nil, backgroundVideoUrl: String? = nil, backgroundConfig: JSONValue? = nil, motion: PagesThemeRequestThemeMotion? = nil, responsive: PagesThemeRequestThemeResponsive? = nil, components: PagesThemeRequestThemeComponents? = nil) {
+    public init(backgroundColor: String?, textColor: String?, buttonColor: String?, accentColor: String?, secondaryColor: String?, fontFamily: String, fontSource: FontSource, typography: PagesThemeRequestThemeTypography? = nil, layout: Layout, buttonStyle: ButtonStyle, buttonRadius: Int, backgroundType: BackgroundType, backgroundImageUrl: String? = nil, backgroundVideoUrl: String? = nil, backgroundConfig: JSONValue? = nil, motion: PagesThemeRequestThemeMotion? = nil, responsive: PagesThemeRequestThemeResponsive? = nil, components: PagesThemeRequestThemeComponents? = nil) {
         self.backgroundColor = backgroundColor
         self.textColor = textColor
         self.buttonColor = buttonColor

@@ -14,17 +14,30 @@ public struct TranslationsSaveRequestProfileOverrides: Sendable, Codable, Parame
 
     public static let displayNameRule = StringRule(minLength: nil, maxLength: 80, pattern: nil)
     public static let bioRule = StringRule(minLength: nil, maxLength: 500, pattern: nil)
+    public static let ogImageUrlRule = StringRule(minLength: nil, maxLength: 2000, pattern: nil)
+    public static let ogImageAltRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
     public var displayName: String?
     public var bio: String?
+    public var labels: TranslationsSaveRequestProfileOverridesLabels?
+    /** This language’s own share image (http(s)). Unset = the page’s. */
+    public var ogImageUrl: String?
+    /** This language’s share image alt text. */
+    public var ogImageAlt: String?
 
-    public init(displayName: String? = nil, bio: String? = nil) {
+    public init(displayName: String? = nil, bio: String? = nil, labels: TranslationsSaveRequestProfileOverridesLabels? = nil, ogImageUrl: String? = nil, ogImageAlt: String? = nil) {
         self.displayName = displayName
         self.bio = bio
+        self.labels = labels
+        self.ogImageUrl = ogImageUrl
+        self.ogImageAlt = ogImageAlt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case displayName
         case bio
+        case labels
+        case ogImageUrl
+        case ogImageAlt
     }
 
     // Encodable protocol methods
@@ -33,6 +46,9 @@ public struct TranslationsSaveRequestProfileOverrides: Sendable, Codable, Parame
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(displayName, forKey: .displayName)
         try container.encodeIfPresent(bio, forKey: .bio)
+        try container.encodeIfPresent(labels, forKey: .labels)
+        try container.encodeIfPresent(ogImageUrl, forKey: .ogImageUrl)
+        try container.encodeIfPresent(ogImageAlt, forKey: .ogImageAlt)
     }
 }
 

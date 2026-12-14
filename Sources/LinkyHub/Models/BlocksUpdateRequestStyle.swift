@@ -13,88 +13,6 @@ import FoundationNetworking
 /** Look overrides for any block type; null clears them. */
 public struct BlocksUpdateRequestStyle: Sendable, Codable, ParameterConvertible, Hashable {
 
-    public enum FontFamily: String, Sendable, Codable, CaseIterable {
-        case system = "System"
-        case georgia = "Georgia"
-        case timesNewRoman = "Times New Roman"
-        case courierNew = "Courier New"
-        case inter = "Inter"
-        case roboto = "Roboto"
-        case openSans = "Open Sans"
-        case lato = "Lato"
-        case montserrat = "Montserrat"
-        case poppins = "Poppins"
-        case raleway = "Raleway"
-        case nunito = "Nunito"
-        case spaceGrotesk = "Space Grotesk"
-        case dmSans = "DM Sans"
-        case workSans = "Work Sans"
-        case outfit = "Outfit"
-        case manrope = "Manrope"
-        case plusJakartaSans = "Plus Jakarta Sans"
-        case sora = "Sora"
-        case figtree = "Figtree"
-        case rubik = "Rubik"
-        case karla = "Karla"
-        case mulish = "Mulish"
-        case urbanist = "Urbanist"
-        case lexend = "Lexend"
-        case barlow = "Barlow"
-        case ibmPlexSans = "IBM Plex Sans"
-        case sourceSans3 = "Source Sans 3"
-        case notoSans = "Noto Sans"
-        case quicksand = "Quicksand"
-        case josefinSans = "Josefin Sans"
-        case archivo = "Archivo"
-        case redHatDisplay = "Red Hat Display"
-        case epilogue = "Epilogue"
-        case albertSans = "Albert Sans"
-        case onest = "Onest"
-        case instrumentSans = "Instrument Sans"
-        case bricolageGrotesque = "Bricolage Grotesque"
-        case schibstedGrotesk = "Schibsted Grotesk"
-        case playfairDisplay = "Playfair Display"
-        case merriweather = "Merriweather"
-        case lora = "Lora"
-        case libreBaskerville = "Libre Baskerville"
-        case cormorantGaramond = "Cormorant Garamond"
-        case ebGaramond = "EB Garamond"
-        case crimsonPro = "Crimson Pro"
-        case dmSerifDisplay = "DM Serif Display"
-        case fraunces = "Fraunces"
-        case instrumentSerif = "Instrument Serif"
-        case sourceSerif4 = "Source Serif 4"
-        case notoSerif = "Noto Serif"
-        case bodoniModa = "Bodoni Moda"
-        case youngSerif = "Young Serif"
-        case bebasNeue = "Bebas Neue"
-        case oswald = "Oswald"
-        case anton = "Anton"
-        case archivoBlack = "Archivo Black"
-        case abrilFatface = "Abril Fatface"
-        case righteous = "Righteous"
-        case unbounded = "Unbounded"
-        case syne = "Syne"
-        case lobster = "Lobster"
-        case bungee = "Bungee"
-        case monoton = "Monoton"
-        case rubikMonoOne = "Rubik Mono One"
-        case delaGothicOne = "Dela Gothic One"
-        case pacifico = "Pacifico"
-        case caveat = "Caveat"
-        case dancingScript = "Dancing Script"
-        case satisfy = "Satisfy"
-        case greatVibes = "Great Vibes"
-        case permanentMarker = "Permanent Marker"
-        case shadowsIntoLight = "Shadows Into Light"
-        case kalam = "Kalam"
-        case jetbrainsMono = "JetBrains Mono"
-        case spaceMono = "Space Mono"
-        case ibmPlexMono = "IBM Plex Mono"
-        case firaCode = "Fira Code"
-        case dmMono = "DM Mono"
-        case robotoMono = "Roboto Mono"
-    }
     public enum Align: String, Sendable, Codable, CaseIterable {
         case _left = "left"
         case center = "center"
@@ -110,32 +28,70 @@ public struct BlocksUpdateRequestStyle: Sendable, Codable, ParameterConvertible,
         case bounce = "bounce"
         case glow = "glow"
     }
+    public enum Reveal: String, Sendable, Codable, CaseIterable {
+        case fade = "fade"
+        case up = "up"
+        case down = "down"
+        case _left = "left"
+        case _right = "right"
+        case zoom = "zoom"
+        case blur = "blur"
+        case _none = "none"
+    }
     public enum Device: String, Sendable, Codable, CaseIterable {
         case mobile = "mobile"
         case desktop = "desktop"
     }
+    public static let textColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let backgroundColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let buttonColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let accentColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let borderColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let radiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
     public static let paddingRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
+    public static let spaceAboveRule = NumericRule<Int>(minimum: -32, exclusiveMinimum: false, maximum: 160, exclusiveMaximum: false, multipleOf: nil)
+    public static let spaceBelowRule = NumericRule<Int>(minimum: -32, exclusiveMinimum: false, maximum: 160, exclusiveMaximum: false, multipleOf: nil)
+    public static let itemStaggerRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 400, exclusiveMaximum: false, multipleOf: nil)
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     public var textColor: String?
     /** Fills the block wrapper. */
     public var backgroundColor: String?
     /** Overrides the theme button colour inside this block. */
     public var buttonColor: String?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     public var accentColor: String?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     public var borderColor: String?
-    /** Corner radius in px, for the wrapper and the buttons in it. */
+    /** Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners. */
     public var radius: Int?
     /** Inner padding in px. */
     public var padding: Int?
-    public var fontFamily: FontFamily?
+    /** Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap. */
+    public var spaceAbove: Int?
+    /** Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap. */
+    public var spaceBelow: Int?
+    public var fontFamily: BlocksCreateRequestStyleFontFamily?
     /** Content alignment; overrides the theme default (components.spacing.align). */
     public var align: Align?
+    public var look: BlocksCreateRequestStyleLook?
+    public var mediaLoad: BlocksCreateRequestStyleMediaLoad?
+    public var surface: BlocksUpdateRequestStyleSurface?
     public var animation: Animation?
+    public var animationOptions: BlocksCreateRequestStyleAnimationOptions?
+    /** How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style. */
+    public var reveal: Reveal?
+    /** Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together. */
+    public var itemStagger: Int?
+    public var effects: BlocksCreateRequestStyleEffects?
+    /** Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above. */
+    public var itemEffects: [BlocksCreateRequestStyleItemEffectsInner]?
     /** Show the block only on this device (CSS, breakpoint 768px). Absent = both. */
     public var device: Device?
     public var responsive: BlocksCreateRequestStyleResponsive?
+    public var responsiveStyle: BlocksCreateRequestStyleResponsiveStyle?
+    public var order: BlocksCreateRequestStyleOrder?
 
-    public init(textColor: String? = nil, backgroundColor: String? = nil, buttonColor: String? = nil, accentColor: String? = nil, borderColor: String? = nil, radius: Int? = nil, padding: Int? = nil, fontFamily: FontFamily? = nil, align: Align? = nil, animation: Animation? = nil, device: Device? = nil, responsive: BlocksCreateRequestStyleResponsive? = nil) {
+    public init(textColor: String? = nil, backgroundColor: String? = nil, buttonColor: String? = nil, accentColor: String? = nil, borderColor: String? = nil, radius: Int? = nil, padding: Int? = nil, spaceAbove: Int? = nil, spaceBelow: Int? = nil, fontFamily: BlocksCreateRequestStyleFontFamily? = nil, align: Align? = nil, look: BlocksCreateRequestStyleLook? = nil, mediaLoad: BlocksCreateRequestStyleMediaLoad? = nil, surface: BlocksUpdateRequestStyleSurface? = nil, animation: Animation? = nil, animationOptions: BlocksCreateRequestStyleAnimationOptions? = nil, reveal: Reveal? = nil, itemStagger: Int? = nil, effects: BlocksCreateRequestStyleEffects? = nil, itemEffects: [BlocksCreateRequestStyleItemEffectsInner]? = nil, device: Device? = nil, responsive: BlocksCreateRequestStyleResponsive? = nil, responsiveStyle: BlocksCreateRequestStyleResponsiveStyle? = nil, order: BlocksCreateRequestStyleOrder? = nil) {
         self.textColor = textColor
         self.backgroundColor = backgroundColor
         self.buttonColor = buttonColor
@@ -143,11 +99,23 @@ public struct BlocksUpdateRequestStyle: Sendable, Codable, ParameterConvertible,
         self.borderColor = borderColor
         self.radius = radius
         self.padding = padding
+        self.spaceAbove = spaceAbove
+        self.spaceBelow = spaceBelow
         self.fontFamily = fontFamily
         self.align = align
+        self.look = look
+        self.mediaLoad = mediaLoad
+        self.surface = surface
         self.animation = animation
+        self.animationOptions = animationOptions
+        self.reveal = reveal
+        self.itemStagger = itemStagger
+        self.effects = effects
+        self.itemEffects = itemEffects
         self.device = device
         self.responsive = responsive
+        self.responsiveStyle = responsiveStyle
+        self.order = order
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -158,11 +126,23 @@ public struct BlocksUpdateRequestStyle: Sendable, Codable, ParameterConvertible,
         case borderColor
         case radius
         case padding
+        case spaceAbove
+        case spaceBelow
         case fontFamily
         case align
+        case look
+        case mediaLoad
+        case surface
         case animation
+        case animationOptions
+        case reveal
+        case itemStagger
+        case effects
+        case itemEffects
         case device
         case responsive
+        case responsiveStyle
+        case order
     }
 
     // Encodable protocol methods
@@ -176,11 +156,23 @@ public struct BlocksUpdateRequestStyle: Sendable, Codable, ParameterConvertible,
         try container.encodeIfPresent(borderColor, forKey: .borderColor)
         try container.encodeIfPresent(radius, forKey: .radius)
         try container.encodeIfPresent(padding, forKey: .padding)
+        try container.encodeIfPresent(spaceAbove, forKey: .spaceAbove)
+        try container.encodeIfPresent(spaceBelow, forKey: .spaceBelow)
         try container.encodeIfPresent(fontFamily, forKey: .fontFamily)
         try container.encodeIfPresent(align, forKey: .align)
+        try container.encodeIfPresent(look, forKey: .look)
+        try container.encodeIfPresent(mediaLoad, forKey: .mediaLoad)
+        try container.encodeIfPresent(surface, forKey: .surface)
         try container.encodeIfPresent(animation, forKey: .animation)
+        try container.encodeIfPresent(animationOptions, forKey: .animationOptions)
+        try container.encodeIfPresent(reveal, forKey: .reveal)
+        try container.encodeIfPresent(itemStagger, forKey: .itemStagger)
+        try container.encodeIfPresent(effects, forKey: .effects)
+        try container.encodeIfPresent(itemEffects, forKey: .itemEffects)
         try container.encodeIfPresent(device, forKey: .device)
         try container.encodeIfPresent(responsive, forKey: .responsive)
+        try container.encodeIfPresent(responsiveStyle, forKey: .responsiveStyle)
+        try container.encodeIfPresent(order, forKey: .order)
     }
 }
 

@@ -19,10 +19,12 @@ public struct PagesThemeRequestThemeResponsiveMobile: Sendable, Codable, Paramet
         case video = "VIDEO"
         case animated = "ANIMATED"
     }
+    public static let backgroundColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let backgroundImageUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     public static let backgroundVideoUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     public static let maxWidthRule = NumericRule<Int>(minimum: 320, exclusiveMinimum: false, maximum: 1600, exclusiveMaximum: false, multipleOf: nil)
     public var backgroundType: BackgroundType?
+    /** Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     public var backgroundColor: String?
     public var backgroundImageUrl: String?
     public var backgroundVideoUrl: String?

@@ -12,18 +12,31 @@ import FoundationNetworking
 
 public struct PagesThemeRequestThemeTypographyCustomFontsInner: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public enum Style: String, Sendable, Codable, CaseIterable {
+        case normal = "normal"
+        case italic = "italic"
+    }
     public static let urlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
+    public static let weightRule = NumericRule<Int>(minimum: 100, exclusiveMinimum: false, maximum: 900, exclusiveMaximum: false, multipleOf: nil)
     public var family: String
     public var url: String
+    /** The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400. */
+    public var weight: Int?
+    /** Absent = normal. */
+    public var style: Style?
 
-    public init(family: String, url: String) {
+    public init(family: String, url: String, weight: Int? = nil, style: Style? = nil) {
         self.family = family
         self.url = url
+        self.weight = weight
+        self.style = style
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case family
         case url
+        case weight
+        case style
     }
 
     // Encodable protocol methods
@@ -32,6 +45,8 @@ public struct PagesThemeRequestThemeTypographyCustomFontsInner: Sendable, Codabl
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(family, forKey: .family)
         try container.encode(url, forKey: .url)
+        try container.encodeIfPresent(weight, forKey: .weight)
+        try container.encodeIfPresent(style, forKey: .style)
     }
 }
 

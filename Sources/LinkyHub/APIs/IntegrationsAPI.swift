@@ -20,6 +20,9 @@ open class IntegrationsAPI {
         case convertkit = "CONVERTKIT"
         case beehiiv = "BEEHIIV"
         case webhook = "WEBHOOK"
+        case klaviyo = "KLAVIYO"
+        case mailerlite = "MAILERLITE"
+        case flodesk = "FLODESK"
     }
 
     /**
@@ -121,6 +124,9 @@ open class IntegrationsAPI {
         case convertkit = "CONVERTKIT"
         case beehiiv = "BEEHIIV"
         case webhook = "WEBHOOK"
+        case klaviyo = "KLAVIYO"
+        case mailerlite = "MAILERLITE"
+        case flodesk = "FLODESK"
     }
 
     /**

@@ -116,7 +116,7 @@ Add or change a provider’s pixel id (paid plans). An empty id removes it.
 import LinkyHub
 
 let provider = "provider_example" // String | 
-let pixelsSetRequest = pixels_set_request(pixelId: "pixelId_example") // PixelsSetRequest | 
+let pixelsSetRequest = pixels_set_request(pixelId: "pixelId_example", extra: "TODO") // PixelsSetRequest | 
 let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add or change a provider’s pixel id (paid plans). An empty id removes it.

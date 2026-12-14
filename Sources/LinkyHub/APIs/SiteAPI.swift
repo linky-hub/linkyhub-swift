@@ -63,12 +63,13 @@ open class SiteAPI {
      Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
      
      - parameter path: (query)  (optional)
+     - parameter subpages: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func siteGet(path: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await siteGetWithRequestBuilder(path: path, apiConfiguration: apiConfiguration).execute().body
+    open class func siteGet(path: String? = nil, subpages: Bool? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await siteGetWithRequestBuilder(path: path, subpages: subpages, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -82,10 +83,11 @@ open class SiteAPI {
        - name: atlas
      - responseHeaders: [RateLimit-Limit(Int), RateLimit-Remaining(Int), RateLimit-Reset(Int)]
      - parameter path: (query)  (optional)
+     - parameter subpages: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func siteGetWithRequestBuilder(path: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func siteGetWithRequestBuilder(path: String? = nil, subpages: Bool? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/site"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -93,6 +95,7 @@ open class SiteAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "path": (wrappedValue: path?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "subpages": (wrappedValue: subpages?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
@@ -124,12 +127,13 @@ open class SiteAPI {
      - parameter platform: (query)  
      - parameter path: (query)  (optional)
      - parameter host: (query)  (optional)
+     - parameter subpages: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func siteProxySnippet(platform: Platform_siteProxySnippet, path: String? = nil, host: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await siteProxySnippetWithRequestBuilder(platform: platform, path: path, host: host, apiConfiguration: apiConfiguration).execute().body
+    open class func siteProxySnippet(platform: Platform_siteProxySnippet, path: String? = nil, host: String? = nil, subpages: Bool? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await siteProxySnippetWithRequestBuilder(platform: platform, path: path, host: host, subpages: subpages, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -145,10 +149,11 @@ open class SiteAPI {
      - parameter platform: (query)  
      - parameter path: (query)  (optional)
      - parameter host: (query)  (optional)
+     - parameter subpages: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func siteProxySnippetWithRequestBuilder(platform: Platform_siteProxySnippet, path: String? = nil, host: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func siteProxySnippetWithRequestBuilder(platform: Platform_siteProxySnippet, path: String? = nil, host: String? = nil, subpages: Bool? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/site/proxy-snippet"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -158,6 +163,7 @@ open class SiteAPI {
             "platform": (wrappedValue: platform.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "path": (wrappedValue: path?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "host": (wrappedValue: host?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "subpages": (wrappedValue: subpages?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

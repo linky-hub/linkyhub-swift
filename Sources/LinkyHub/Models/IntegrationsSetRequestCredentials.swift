@@ -17,20 +17,23 @@ public struct IntegrationsSetRequestCredentials: Sendable, Codable, ParameterCon
     public static let publicationIdRule = StringRule(minLength: nil, maxLength: 120, pattern: nil)
     public static let webhookUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     public static let webhookSecretRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
+    public static let tagApiKeyRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
     public var apiKey: String?
     public var listId: String?
     public var serverPrefix: String?
     public var publicationId: String?
     public var webhookUrl: String?
     public var webhookSecret: String?
+    public var tagApiKey: String?
 
-    public init(apiKey: String? = nil, listId: String? = nil, serverPrefix: String? = nil, publicationId: String? = nil, webhookUrl: String? = nil, webhookSecret: String? = nil) {
+    public init(apiKey: String? = nil, listId: String? = nil, serverPrefix: String? = nil, publicationId: String? = nil, webhookUrl: String? = nil, webhookSecret: String? = nil, tagApiKey: String? = nil) {
         self.apiKey = apiKey
         self.listId = listId
         self.serverPrefix = serverPrefix
         self.publicationId = publicationId
         self.webhookUrl = webhookUrl
         self.webhookSecret = webhookSecret
+        self.tagApiKey = tagApiKey
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -40,6 +43,7 @@ public struct IntegrationsSetRequestCredentials: Sendable, Codable, ParameterCon
         case publicationId
         case webhookUrl
         case webhookSecret
+        case tagApiKey
     }
 
     // Encodable protocol methods
@@ -52,6 +56,7 @@ public struct IntegrationsSetRequestCredentials: Sendable, Codable, ParameterCon
         try container.encodeIfPresent(publicationId, forKey: .publicationId)
         try container.encodeIfPresent(webhookUrl, forKey: .webhookUrl)
         try container.encodeIfPresent(webhookSecret, forKey: .webhookSecret)
+        try container.encodeIfPresent(tagApiKey, forKey: .tagApiKey)
     }
 }
 

@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 # **qrGet**
 ```swift
-    open class func qrGet(foreground: String? = nil, background: String? = nil, size: Int? = nil, logo: Bool? = nil, margin: Int? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
+    open class func qrGet(foreground: String? = nil, background: String? = nil, size: Int? = nil, logo: Bool? = nil, margin: Int? = nil, track: Bool? = nil, utmMedium: String? = nil, shortLinkId: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
@@ -24,9 +24,12 @@ let background = "background_example" // String |  (optional)
 let size = 987 // Int |  (optional)
 let logo = true // Bool |  (optional)
 let margin = 987 // Int |  (optional)
+let track = true // Bool |  (optional)
+let utmMedium = "utmMedium_example" // String |  (optional)
+let shortLinkId = "shortLinkId_example" // String |  (optional)
 
 // An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
-QrAPI.qrGet(foreground: foreground, background: background, size: size, logo: logo, margin: margin) { (response, error) in
+QrAPI.qrGet(foreground: foreground, background: background, size: size, logo: logo, margin: margin, track: track, utmMedium: utmMedium, shortLinkId: shortLinkId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -47,6 +50,9 @@ Name | Type | Description  | Notes
  **size** | **Int** |  | [optional] 
  **logo** | **Bool** |  | [optional] 
  **margin** | **Int** |  | [optional] 
+ **track** | **Bool** |  | [optional] 
+ **utmMedium** | **String** |  | [optional] 
+ **shortLinkId** | **String** |  | [optional] 
 
 ### Return type
 

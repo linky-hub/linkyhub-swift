@@ -12,7 +12,41 @@ import FoundationNetworking
 
 public struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public enum Corners: String, Sendable, Codable, CaseIterable {
+        case matchButtons = "match-buttons"
+        case custom = "custom"
+    }
     public enum CardShadow: String, Sendable, Codable, CaseIterable {
+        case _none = "none"
+        case sm = "sm"
+        case md = "md"
+        case lg = "lg"
+        case hard = "hard"
+        case glow = "glow"
+    }
+    public enum OutlineStrength: String, Sendable, Codable, CaseIterable {
+        case _0 = "0"
+        case _25 = "25"
+        case _50 = "50"
+        case _75 = "75"
+        case _100 = "100"
+        case _125 = "125"
+        case _150 = "150"
+        case _200 = "200"
+        case _300 = "300"
+    }
+    public enum TintStrength: String, Sendable, Codable, CaseIterable {
+        case _0 = "0"
+        case _25 = "25"
+        case _50 = "50"
+        case _75 = "75"
+        case _100 = "100"
+        case _125 = "125"
+        case _150 = "150"
+        case _200 = "200"
+        case _300 = "300"
+    }
+    public enum FloatShadow: String, Sendable, Codable, CaseIterable {
         case _none = "none"
         case sm = "sm"
         case md = "md"
@@ -31,31 +65,105 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces: Sendable
         case zoom = "zoom"
         case _none = "none"
     }
+    public enum ToastPosition: String, Sendable, Codable, CaseIterable {
+        case bottom = "bottom"
+        case top = "top"
+        case bottomLeft = "bottom-left"
+        case bottomRight = "bottom-right"
+        case topRight = "top-right"
+    }
+    public enum SkeletonStyle: String, Sendable, Codable, CaseIterable {
+        case shimmer = "shimmer"
+        case pulse = "pulse"
+        case _static = "static"
+    }
+    public enum CardHover: String, Sendable, Codable, CaseIterable {
+        case ring = "ring"
+        case lift = "lift"
+        case shadow = "shadow"
+        case _none = "none"
+    }
+    public static let roundnessRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
+    public static let cardBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let cardBorderRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let cardBorderWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 8, exclusiveMaximum: false, multipleOf: nil)
     public static let cardRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
     public static let cardBlurRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
+    public static let outlineColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let tintBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let shadowColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let shadowStrengthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 200, exclusiveMaximum: false, multipleOf: nil)
+    public static let scrimBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let scrimTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let mediaBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let dividerColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let dividerWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 8, exclusiveMaximum: false, multipleOf: nil)
+    public static let chipBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let chipTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let chipActiveBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let chipActiveTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let chipRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
+    public static let tooltipBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let tooltipTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let tooltipRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    public static let overlayRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let overlayBlurRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
+    public static let lightboxBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let lightboxBlurRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    public static let modalBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let modalTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let modalRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
+    public static let modalMsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 800, exclusiveMaximum: false, multipleOf: nil)
+    public static let toastBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let toastTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let toastRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
+    public static let toastOffsetRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 96, exclusiveMaximum: false, multipleOf: nil)
+    public static let toastDurationMsRule = NumericRule<Int>(minimum: 1000, exclusiveMinimum: false, maximum: 15000, exclusiveMaximum: false, multipleOf: nil)
+    public static let toastErrorBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let toastErrorTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let skeletonBaseRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let skeletonShineRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let skeletonRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
+    public static let skeletonMsRule = NumericRule<Int>(minimum: 600, exclusiveMinimum: false, maximum: 4000, exclusiveMaximum: false, multipleOf: nil)
+    /** Corners */
+    public var corners: Corners?
+    /** Corner roundness (px, 0 to 48) */
+    public var roundness: Int?
     /** Card background */
     public var cardBg: String?
     /** Card border */
     public var cardBorder: String?
-    /** Card border width (px) */
+    /** Card border width (px, 0 to 8) */
     public var cardBorderWidth: Int?
-    /** Card radius (px) */
+    /** Card radius (px, 0 to 48) */
     public var cardRadius: Int?
     /** Card shadow */
     public var cardShadow: CardShadow?
-    /** Card glass blur (px) */
+    /** Card glass blur (px, 0 to 40) */
     public var cardBlur: Int?
+    /** Outline base colour (cards, tiles, chips; default the text colour) */
+    public var outlineColor: String?
+    /** Outline strength (% of built-in; keeps weak/normal/hover steps) */
+    public var outlineStrength: OutlineStrength?
+    /** Tint base colour (tiles, rows, placeholders; default the text colour) */
+    public var tintBg: String?
+    /** Tint strength (% of built-in; keeps the steps) */
+    public var tintStrength: TintStrength?
+    /** Floating element shadow (buttons, popovers) */
+    public var floatShadow: FloatShadow?
+    /** Shadow colour (every shadow preset) */
+    public var shadowColor: String?
+    /** Shadow strength (%, 0 to 200) */
+    public var shadowStrength: Int?
+    /** Scrim on media (labels, overlays) */
+    public var scrimBg: String?
+    /** Text on scrim */
+    public var scrimText: String?
+    /** Media letterbox background */
+    public var mediaBg: String?
     /** Divider colour */
     public var dividerColor: String?
-    /** Divider width (px) */
+    /** Divider width (px, 0 to 8) */
     public var dividerWidth: Int?
     /** Divider style */
     public var dividerStyle: DividerStyle?
@@ -67,44 +175,80 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces: Sendable
     public var chipActiveBg: String?
     /** Selected chip text */
     public var chipActiveText: String?
-    /** Chip radius (px) */
+    /** Chip radius (px, 0 to 40) */
     public var chipRadius: Int?
     /** Tooltip background */
     public var tooltipBg: String?
     /** Tooltip text */
     public var tooltipText: String?
-    /** Tooltip radius (px) */
+    /** Tooltip radius (px, 0 to 24) */
     public var tooltipRadius: Int?
     /** Modal overlay */
     public var overlay: String?
-    /** Modal overlay blur (px) */
+    /** Modal overlay blur (px, 0 to 40) */
     public var overlayBlur: Int?
+    /** Full-screen image backdrop (unset = modal overlay) */
+    public var lightboxBg: String?
+    /** Full-screen image backdrop blur (px, 0 to 24) */
+    public var lightboxBlur: Int?
     /** Modal background */
     public var modalBg: String?
-    /** Modal radius (px) */
+    /** Modal text */
+    public var modalText: String?
+    /** Modal radius (px, 0 to 48) */
     public var modalRadius: Int?
     /** Modal entrance */
     public var modalAnimation: ModalAnimation?
+    /** Modal entrance duration (ms, 0 to 800) */
+    public var modalMs: Int?
     /** Toast background */
     public var toastBg: String?
     /** Toast text */
     public var toastText: String?
-    /** Toast radius (px) */
+    /** Toast radius (px, 0 to 32) */
     public var toastRadius: Int?
+    /** Toast position */
+    public var toastPosition: ToastPosition?
+    /** Toast distance from the screen edge (px, 0 to 96) */
+    public var toastOffset: Int?
+    /** Toast shows for (ms, 1000 to 15000) */
+    public var toastDurationMs: Int?
+    /** Error toast background (unset = the error colour) */
+    public var toastErrorBg: String?
+    /** Error toast text */
+    public var toastErrorText: String?
     /** Loading shimmer base */
     public var skeletonBase: String?
     /** Loading shimmer shine */
     public var skeletonShine: String?
-    /** Loading shimmer radius (px) */
+    /** Loading shimmer radius (px, 0 to 32) */
     public var skeletonRadius: Int?
+    /** Loading placeholder animation */
+    public var skeletonStyle: SkeletonStyle?
+    /** Loading placeholder cycle (ms, 600 to 4000) */
+    public var skeletonMs: Int?
+    /** Card hover */
+    public var cardHover: CardHover?
 
-    public init(cardBg: String? = nil, cardBorder: String? = nil, cardBorderWidth: Int? = nil, cardRadius: Int? = nil, cardShadow: CardShadow? = nil, cardBlur: Int? = nil, dividerColor: String? = nil, dividerWidth: Int? = nil, dividerStyle: DividerStyle? = nil, chipBg: String? = nil, chipText: String? = nil, chipActiveBg: String? = nil, chipActiveText: String? = nil, chipRadius: Int? = nil, tooltipBg: String? = nil, tooltipText: String? = nil, tooltipRadius: Int? = nil, overlay: String? = nil, overlayBlur: Int? = nil, modalBg: String? = nil, modalRadius: Int? = nil, modalAnimation: ModalAnimation? = nil, toastBg: String? = nil, toastText: String? = nil, toastRadius: Int? = nil, skeletonBase: String? = nil, skeletonShine: String? = nil, skeletonRadius: Int? = nil) {
+    public init(corners: Corners? = nil, roundness: Int? = nil, cardBg: String? = nil, cardBorder: String? = nil, cardBorderWidth: Int? = nil, cardRadius: Int? = nil, cardShadow: CardShadow? = nil, cardBlur: Int? = nil, outlineColor: String? = nil, outlineStrength: OutlineStrength? = nil, tintBg: String? = nil, tintStrength: TintStrength? = nil, floatShadow: FloatShadow? = nil, shadowColor: String? = nil, shadowStrength: Int? = nil, scrimBg: String? = nil, scrimText: String? = nil, mediaBg: String? = nil, dividerColor: String? = nil, dividerWidth: Int? = nil, dividerStyle: DividerStyle? = nil, chipBg: String? = nil, chipText: String? = nil, chipActiveBg: String? = nil, chipActiveText: String? = nil, chipRadius: Int? = nil, tooltipBg: String? = nil, tooltipText: String? = nil, tooltipRadius: Int? = nil, overlay: String? = nil, overlayBlur: Int? = nil, lightboxBg: String? = nil, lightboxBlur: Int? = nil, modalBg: String? = nil, modalText: String? = nil, modalRadius: Int? = nil, modalAnimation: ModalAnimation? = nil, modalMs: Int? = nil, toastBg: String? = nil, toastText: String? = nil, toastRadius: Int? = nil, toastPosition: ToastPosition? = nil, toastOffset: Int? = nil, toastDurationMs: Int? = nil, toastErrorBg: String? = nil, toastErrorText: String? = nil, skeletonBase: String? = nil, skeletonShine: String? = nil, skeletonRadius: Int? = nil, skeletonStyle: SkeletonStyle? = nil, skeletonMs: Int? = nil, cardHover: CardHover? = nil) {
+        self.corners = corners
+        self.roundness = roundness
         self.cardBg = cardBg
         self.cardBorder = cardBorder
         self.cardBorderWidth = cardBorderWidth
         self.cardRadius = cardRadius
         self.cardShadow = cardShadow
         self.cardBlur = cardBlur
+        self.outlineColor = outlineColor
+        self.outlineStrength = outlineStrength
+        self.tintBg = tintBg
+        self.tintStrength = tintStrength
+        self.floatShadow = floatShadow
+        self.shadowColor = shadowColor
+        self.shadowStrength = shadowStrength
+        self.scrimBg = scrimBg
+        self.scrimText = scrimText
+        self.mediaBg = mediaBg
         self.dividerColor = dividerColor
         self.dividerWidth = dividerWidth
         self.dividerStyle = dividerStyle
@@ -118,24 +262,48 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces: Sendable
         self.tooltipRadius = tooltipRadius
         self.overlay = overlay
         self.overlayBlur = overlayBlur
+        self.lightboxBg = lightboxBg
+        self.lightboxBlur = lightboxBlur
         self.modalBg = modalBg
+        self.modalText = modalText
         self.modalRadius = modalRadius
         self.modalAnimation = modalAnimation
+        self.modalMs = modalMs
         self.toastBg = toastBg
         self.toastText = toastText
         self.toastRadius = toastRadius
+        self.toastPosition = toastPosition
+        self.toastOffset = toastOffset
+        self.toastDurationMs = toastDurationMs
+        self.toastErrorBg = toastErrorBg
+        self.toastErrorText = toastErrorText
         self.skeletonBase = skeletonBase
         self.skeletonShine = skeletonShine
         self.skeletonRadius = skeletonRadius
+        self.skeletonStyle = skeletonStyle
+        self.skeletonMs = skeletonMs
+        self.cardHover = cardHover
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case corners
+        case roundness
         case cardBg
         case cardBorder
         case cardBorderWidth
         case cardRadius
         case cardShadow
         case cardBlur
+        case outlineColor
+        case outlineStrength
+        case tintBg
+        case tintStrength
+        case floatShadow
+        case shadowColor
+        case shadowStrength
+        case scrimBg
+        case scrimText
+        case mediaBg
         case dividerColor
         case dividerWidth
         case dividerStyle
@@ -149,27 +317,51 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces: Sendable
         case tooltipRadius
         case overlay
         case overlayBlur
+        case lightboxBg
+        case lightboxBlur
         case modalBg
+        case modalText
         case modalRadius
         case modalAnimation
+        case modalMs
         case toastBg
         case toastText
         case toastRadius
+        case toastPosition
+        case toastOffset
+        case toastDurationMs
+        case toastErrorBg
+        case toastErrorText
         case skeletonBase
         case skeletonShine
         case skeletonRadius
+        case skeletonStyle
+        case skeletonMs
+        case cardHover
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(corners, forKey: .corners)
+        try container.encodeIfPresent(roundness, forKey: .roundness)
         try container.encodeIfPresent(cardBg, forKey: .cardBg)
         try container.encodeIfPresent(cardBorder, forKey: .cardBorder)
         try container.encodeIfPresent(cardBorderWidth, forKey: .cardBorderWidth)
         try container.encodeIfPresent(cardRadius, forKey: .cardRadius)
         try container.encodeIfPresent(cardShadow, forKey: .cardShadow)
         try container.encodeIfPresent(cardBlur, forKey: .cardBlur)
+        try container.encodeIfPresent(outlineColor, forKey: .outlineColor)
+        try container.encodeIfPresent(outlineStrength, forKey: .outlineStrength)
+        try container.encodeIfPresent(tintBg, forKey: .tintBg)
+        try container.encodeIfPresent(tintStrength, forKey: .tintStrength)
+        try container.encodeIfPresent(floatShadow, forKey: .floatShadow)
+        try container.encodeIfPresent(shadowColor, forKey: .shadowColor)
+        try container.encodeIfPresent(shadowStrength, forKey: .shadowStrength)
+        try container.encodeIfPresent(scrimBg, forKey: .scrimBg)
+        try container.encodeIfPresent(scrimText, forKey: .scrimText)
+        try container.encodeIfPresent(mediaBg, forKey: .mediaBg)
         try container.encodeIfPresent(dividerColor, forKey: .dividerColor)
         try container.encodeIfPresent(dividerWidth, forKey: .dividerWidth)
         try container.encodeIfPresent(dividerStyle, forKey: .dividerStyle)
@@ -183,15 +375,27 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces: Sendable
         try container.encodeIfPresent(tooltipRadius, forKey: .tooltipRadius)
         try container.encodeIfPresent(overlay, forKey: .overlay)
         try container.encodeIfPresent(overlayBlur, forKey: .overlayBlur)
+        try container.encodeIfPresent(lightboxBg, forKey: .lightboxBg)
+        try container.encodeIfPresent(lightboxBlur, forKey: .lightboxBlur)
         try container.encodeIfPresent(modalBg, forKey: .modalBg)
+        try container.encodeIfPresent(modalText, forKey: .modalText)
         try container.encodeIfPresent(modalRadius, forKey: .modalRadius)
         try container.encodeIfPresent(modalAnimation, forKey: .modalAnimation)
+        try container.encodeIfPresent(modalMs, forKey: .modalMs)
         try container.encodeIfPresent(toastBg, forKey: .toastBg)
         try container.encodeIfPresent(toastText, forKey: .toastText)
         try container.encodeIfPresent(toastRadius, forKey: .toastRadius)
+        try container.encodeIfPresent(toastPosition, forKey: .toastPosition)
+        try container.encodeIfPresent(toastOffset, forKey: .toastOffset)
+        try container.encodeIfPresent(toastDurationMs, forKey: .toastDurationMs)
+        try container.encodeIfPresent(toastErrorBg, forKey: .toastErrorBg)
+        try container.encodeIfPresent(toastErrorText, forKey: .toastErrorText)
         try container.encodeIfPresent(skeletonBase, forKey: .skeletonBase)
         try container.encodeIfPresent(skeletonShine, forKey: .skeletonShine)
         try container.encodeIfPresent(skeletonRadius, forKey: .skeletonRadius)
+        try container.encodeIfPresent(skeletonStyle, forKey: .skeletonStyle)
+        try container.encodeIfPresent(skeletonMs, forKey: .skeletonMs)
+        try container.encodeIfPresent(cardHover, forKey: .cardHover)
     }
 }
 

@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**productsCreate**](ProductsAPI.md#productscreate) | **POST** /products | Create a product, and the block that sells it, with optional images and variants. Live immediately. An optional Idempotency-Key header makes a retry return the first product (kept 24 hours).
 [**productsDelete**](ProductsAPI.md#productsdelete) | **DELETE** /products/{productId} | Delete a product that has never sold, and its block. Sold products can only be deactivated.
-[**productsFilesAdd**](ProductsAPI.md#productsfilesadd) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+[**productsFilesAdd**](ProductsAPI.md#productsfilesadd) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
 [**productsFilesDelete**](ProductsAPI.md#productsfilesdelete) | **DELETE** /products/{productId}/files/{assetId} | Remove a delivered file. Buyers who already downloaded it keep their copy.
 [**productsGet**](ProductsAPI.md#productsget) | **GET** /products/{productId} | One product in full, with its images and variants.
 [**productsList**](ProductsAPI.md#productslist) | **GET** /products | Products, newest first, with prices, images, variants, stock and sales. Paginated.
@@ -119,7 +119,7 @@ Name | Type | Description  | Notes
     open class func productsFilesAdd(productId: String, file: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
-Attach a file buyers receive after paying (multipart, part \"file\").
+Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 ### Example
 ```swift
@@ -130,7 +130,7 @@ let productId = "productId_example" // String |
 let file = "file_example" // String | 
 let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
-// Attach a file buyers receive after paying (multipart, part \"file\").
+// Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 ProductsAPI.productsFilesAdd(productId: productId, file: file, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)

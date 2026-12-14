@@ -18,6 +18,16 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         case half = "half"
         case _none = "none"
     }
+    public enum PlayButtonSize: String, Sendable, Codable, CaseIterable {
+        case sm = "sm"
+        case md = "md"
+        case lg = "lg"
+    }
+    public enum PlayButtonShape: String, Sendable, Codable, CaseIterable {
+        case circle = "circle"
+        case rounded = "rounded"
+        case square = "square"
+    }
     public enum AvatarShape: String, Sendable, Codable, CaseIterable {
         case circle = "circle"
         case rounded = "rounded"
@@ -30,10 +40,26 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         case _15 = "1.5"
         case _25 = "2.5"
     }
+    public static let arrowBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let arrowTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let arrowBorderRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let arrowRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
+    public static let arrowSizeRule = NumericRule<Int>(minimum: 24, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
+    public static let dotRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let dotActiveRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let dotSizeRule = NumericRule<Int>(minimum: 4, exclusiveMinimum: false, maximum: 16, exclusiveMaximum: false, multipleOf: nil)
+    public static let tabActiveTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let starRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let starOffRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let progressTrackRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let progressFillRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let progressHeightRule = NumericRule<Int>(minimum: 2, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
     public static let progressRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    public static let handleBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let handleTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let liveBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let liveTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let deviceFrameRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let iconSizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
     /** Carousel arrow background */
     public var arrowBg: String?
@@ -41,13 +67,15 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
     public var arrowText: String?
     /** Carousel arrow border */
     public var arrowBorder: String?
-    /** Carousel arrow radius (px) */
+    /** Carousel arrow radius (px, 0 to 32) */
     public var arrowRadius: Int?
+    /** Carousel arrow size (px, 24 to 64) */
+    public var arrowSize: Int?
     /** Carousel dot */
     public var dot: String?
     /** Carousel active dot */
     public var dotActive: String?
-    /** Carousel dot size (px) */
+    /** Carousel dot size (px, 4 to 16) */
     public var dotSize: Int?
     /** Active tab text */
     public var tabActiveText: String?
@@ -61,22 +89,37 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
     public var progressTrack: String?
     /** Progress fill */
     public var progressFill: String?
-    /** Progress height (px) */
+    /** Progress height (px, 2 to 24) */
     public var progressHeight: Int?
-    /** Progress radius (px) */
+    /** Progress radius (px, 0 to 24) */
     public var progressRadius: Int?
+    /** Slider handle background */
+    public var handleBg: String?
+    /** Slider handle icon */
+    public var handleText: String?
+    /** Live badge background */
+    public var liveBg: String?
+    /** Live badge text */
+    public var liveText: String?
+    /** Device mockup frame */
+    public var deviceFrame: String?
+    /** Video play button size (unset = each player's own) */
+    public var playButtonSize: PlayButtonSize?
+    /** Video play button shape */
+    public var playButtonShape: PlayButtonShape?
     /** Testimonial avatar */
     public var avatarShape: AvatarShape?
-    /** Icon size (px) */
+    /** Icon size (px, 12 to 48) */
     public var iconSize: Int?
     /** Icon stroke */
     public var iconStroke: IconStroke?
 
-    public init(arrowBg: String? = nil, arrowText: String? = nil, arrowBorder: String? = nil, arrowRadius: Int? = nil, dot: String? = nil, dotActive: String? = nil, dotSize: Int? = nil, tabActiveText: String? = nil, chevronTurn: ChevronTurn? = nil, star: String? = nil, starOff: String? = nil, progressTrack: String? = nil, progressFill: String? = nil, progressHeight: Int? = nil, progressRadius: Int? = nil, avatarShape: AvatarShape? = nil, iconSize: Int? = nil, iconStroke: IconStroke? = nil) {
+    public init(arrowBg: String? = nil, arrowText: String? = nil, arrowBorder: String? = nil, arrowRadius: Int? = nil, arrowSize: Int? = nil, dot: String? = nil, dotActive: String? = nil, dotSize: Int? = nil, tabActiveText: String? = nil, chevronTurn: ChevronTurn? = nil, star: String? = nil, starOff: String? = nil, progressTrack: String? = nil, progressFill: String? = nil, progressHeight: Int? = nil, progressRadius: Int? = nil, handleBg: String? = nil, handleText: String? = nil, liveBg: String? = nil, liveText: String? = nil, deviceFrame: String? = nil, playButtonSize: PlayButtonSize? = nil, playButtonShape: PlayButtonShape? = nil, avatarShape: AvatarShape? = nil, iconSize: Int? = nil, iconStroke: IconStroke? = nil) {
         self.arrowBg = arrowBg
         self.arrowText = arrowText
         self.arrowBorder = arrowBorder
         self.arrowRadius = arrowRadius
+        self.arrowSize = arrowSize
         self.dot = dot
         self.dotActive = dotActive
         self.dotSize = dotSize
@@ -88,6 +131,13 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         self.progressFill = progressFill
         self.progressHeight = progressHeight
         self.progressRadius = progressRadius
+        self.handleBg = handleBg
+        self.handleText = handleText
+        self.liveBg = liveBg
+        self.liveText = liveText
+        self.deviceFrame = deviceFrame
+        self.playButtonSize = playButtonSize
+        self.playButtonShape = playButtonShape
         self.avatarShape = avatarShape
         self.iconSize = iconSize
         self.iconStroke = iconStroke
@@ -98,6 +148,7 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         case arrowText
         case arrowBorder
         case arrowRadius
+        case arrowSize
         case dot
         case dotActive
         case dotSize
@@ -109,6 +160,13 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         case progressFill
         case progressHeight
         case progressRadius
+        case handleBg
+        case handleText
+        case liveBg
+        case liveText
+        case deviceFrame
+        case playButtonSize
+        case playButtonShape
         case avatarShape
         case iconSize
         case iconStroke
@@ -122,6 +180,7 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         try container.encodeIfPresent(arrowText, forKey: .arrowText)
         try container.encodeIfPresent(arrowBorder, forKey: .arrowBorder)
         try container.encodeIfPresent(arrowRadius, forKey: .arrowRadius)
+        try container.encodeIfPresent(arrowSize, forKey: .arrowSize)
         try container.encodeIfPresent(dot, forKey: .dot)
         try container.encodeIfPresent(dotActive, forKey: .dotActive)
         try container.encodeIfPresent(dotSize, forKey: .dotSize)
@@ -133,6 +192,13 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets: Sendable,
         try container.encodeIfPresent(progressFill, forKey: .progressFill)
         try container.encodeIfPresent(progressHeight, forKey: .progressHeight)
         try container.encodeIfPresent(progressRadius, forKey: .progressRadius)
+        try container.encodeIfPresent(handleBg, forKey: .handleBg)
+        try container.encodeIfPresent(handleText, forKey: .handleText)
+        try container.encodeIfPresent(liveBg, forKey: .liveBg)
+        try container.encodeIfPresent(liveText, forKey: .liveText)
+        try container.encodeIfPresent(deviceFrame, forKey: .deviceFrame)
+        try container.encodeIfPresent(playButtonSize, forKey: .playButtonSize)
+        try container.encodeIfPresent(playButtonShape, forKey: .playButtonShape)
         try container.encodeIfPresent(avatarShape, forKey: .avatarShape)
         try container.encodeIfPresent(iconSize, forKey: .iconSize)
         try container.encodeIfPresent(iconStroke, forKey: .iconStroke)

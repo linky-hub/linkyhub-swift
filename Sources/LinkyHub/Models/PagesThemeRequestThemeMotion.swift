@@ -43,15 +43,24 @@ public struct PagesThemeRequestThemeMotion: Sendable, Codable, ParameterConverti
         case glow = "glow"
         case emoji = "emoji"
     }
+    public enum EffectsPreset: String, Sendable, Codable, CaseIterable {
+        case _none = "none"
+        case playful = "playful"
+        case premium = "premium"
+        case neon = "neon"
+        case calm = "calm"
+    }
     public static let introSkipLabelRule = StringRule(minLength: 1, maxLength: 24, pattern: nil)
     public static let introDurationMsRule = NumericRule<Int>(minimum: 800, exclusiveMinimum: false, maximum: 6000, exclusiveMaximum: false, multipleOf: nil)
     public static let cursorEmojiRule = StringRule(minLength: nil, maxLength: 16, pattern: nil)
+    public static let effectsIntensityRule = NumericRule<Double>(minimum: 0, exclusiveMinimum: false, maximum: 2, exclusiveMaximum: false, multipleOf: nil)
+    public static let effectsSpeedRule = NumericRule<Double>(minimum: 0.25, exclusiveMinimum: false, maximum: 3, exclusiveMaximum: false, multipleOf: nil)
     /** none turns every effect off; visitors who prefer reduced motion always get none. */
     public var level: Level?
-    /** Blocks fade in as they scroll into view. */
-    public var reveal: Bool?
+    public var reveal: PagesThemeRequestThemeMotionReveal?
     /** A thin bar at the top that fills as the visitor scrolls. */
     public var progressBar: Bool?
+    public var progress: PagesThemeRequestThemeMotionProgress?
     /** A skippable opening: the avatar (logo) or the display name, once per visit. */
     public var intro: Intro?
     /** The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips). */
@@ -62,44 +71,77 @@ public struct PagesThemeRequestThemeMotion: Sendable, Codable, ParameterConverti
     public var introDurationMs: Int?
     /** session: once per visit; always: on every page load. */
     public var introRepeat: IntroRepeat?
+    public var introStyle: PagesThemeRequestThemeMotionIntroStyle?
     /** Desktop only; the system cursor stays usable. */
     public var cursor: Cursor?
     public var cursorEmoji: String?
+    public var cursorStyle: PagesThemeRequestThemeMotionCursorStyle?
     /** Fading dots behind the pointer; full level only. */
     public var cursorTrail: Bool?
-    /** Shows a light/dark switch that sets data-lh-scheme on the page. */
+    public var trail: PagesThemeRequestThemeMotionTrail?
+    /** Global switch for effects (page defaults and every block style.effects); false turns them all off. */
+    public var effects: Bool?
+    /** A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there. */
+    public var effectsPreset: EffectsPreset?
+    public var effectsDefaults: PagesThemeRequestThemeMotionEffectsDefaults?
+    /** Multiplies every effect's intensity; 0 turns them off. */
+    public var effectsIntensity: Double?
+    /** Speeds every effect up (2 = twice as fast) or down (0.5 = half speed). */
+    public var effectsSpeed: Double?
+    /** Legacy: same as scheme.toggle.enabled. */
     public var colorSchemeToggle: Bool?
+    public var scheme: PagesThemeRequestThemeMotionScheme?
 
-    public init(level: Level? = nil, reveal: Bool? = nil, progressBar: Bool? = nil, intro: Intro? = nil, introSkip: IntroSkip? = nil, introSkipLabel: String? = nil, introSkipPosition: IntroSkipPosition? = nil, introDurationMs: Int? = nil, introRepeat: IntroRepeat? = nil, cursor: Cursor? = nil, cursorEmoji: String? = nil, cursorTrail: Bool? = nil, colorSchemeToggle: Bool? = nil) {
+    public init(level: Level? = nil, reveal: PagesThemeRequestThemeMotionReveal? = nil, progressBar: Bool? = nil, progress: PagesThemeRequestThemeMotionProgress? = nil, intro: Intro? = nil, introSkip: IntroSkip? = nil, introSkipLabel: String? = nil, introSkipPosition: IntroSkipPosition? = nil, introDurationMs: Int? = nil, introRepeat: IntroRepeat? = nil, introStyle: PagesThemeRequestThemeMotionIntroStyle? = nil, cursor: Cursor? = nil, cursorEmoji: String? = nil, cursorStyle: PagesThemeRequestThemeMotionCursorStyle? = nil, cursorTrail: Bool? = nil, trail: PagesThemeRequestThemeMotionTrail? = nil, effects: Bool? = nil, effectsPreset: EffectsPreset? = nil, effectsDefaults: PagesThemeRequestThemeMotionEffectsDefaults? = nil, effectsIntensity: Double? = nil, effectsSpeed: Double? = nil, colorSchemeToggle: Bool? = nil, scheme: PagesThemeRequestThemeMotionScheme? = nil) {
         self.level = level
         self.reveal = reveal
         self.progressBar = progressBar
+        self.progress = progress
         self.intro = intro
         self.introSkip = introSkip
         self.introSkipLabel = introSkipLabel
         self.introSkipPosition = introSkipPosition
         self.introDurationMs = introDurationMs
         self.introRepeat = introRepeat
+        self.introStyle = introStyle
         self.cursor = cursor
         self.cursorEmoji = cursorEmoji
+        self.cursorStyle = cursorStyle
         self.cursorTrail = cursorTrail
+        self.trail = trail
+        self.effects = effects
+        self.effectsPreset = effectsPreset
+        self.effectsDefaults = effectsDefaults
+        self.effectsIntensity = effectsIntensity
+        self.effectsSpeed = effectsSpeed
         self.colorSchemeToggle = colorSchemeToggle
+        self.scheme = scheme
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case level
         case reveal
         case progressBar
+        case progress
         case intro
         case introSkip
         case introSkipLabel
         case introSkipPosition
         case introDurationMs
         case introRepeat
+        case introStyle
         case cursor
         case cursorEmoji
+        case cursorStyle
         case cursorTrail
+        case trail
+        case effects
+        case effectsPreset
+        case effectsDefaults
+        case effectsIntensity
+        case effectsSpeed
         case colorSchemeToggle
+        case scheme
     }
 
     // Encodable protocol methods
@@ -109,16 +151,26 @@ public struct PagesThemeRequestThemeMotion: Sendable, Codable, ParameterConverti
         try container.encodeIfPresent(level, forKey: .level)
         try container.encodeIfPresent(reveal, forKey: .reveal)
         try container.encodeIfPresent(progressBar, forKey: .progressBar)
+        try container.encodeIfPresent(progress, forKey: .progress)
         try container.encodeIfPresent(intro, forKey: .intro)
         try container.encodeIfPresent(introSkip, forKey: .introSkip)
         try container.encodeIfPresent(introSkipLabel, forKey: .introSkipLabel)
         try container.encodeIfPresent(introSkipPosition, forKey: .introSkipPosition)
         try container.encodeIfPresent(introDurationMs, forKey: .introDurationMs)
         try container.encodeIfPresent(introRepeat, forKey: .introRepeat)
+        try container.encodeIfPresent(introStyle, forKey: .introStyle)
         try container.encodeIfPresent(cursor, forKey: .cursor)
         try container.encodeIfPresent(cursorEmoji, forKey: .cursorEmoji)
+        try container.encodeIfPresent(cursorStyle, forKey: .cursorStyle)
         try container.encodeIfPresent(cursorTrail, forKey: .cursorTrail)
+        try container.encodeIfPresent(trail, forKey: .trail)
+        try container.encodeIfPresent(effects, forKey: .effects)
+        try container.encodeIfPresent(effectsPreset, forKey: .effectsPreset)
+        try container.encodeIfPresent(effectsDefaults, forKey: .effectsDefaults)
+        try container.encodeIfPresent(effectsIntensity, forKey: .effectsIntensity)
+        try container.encodeIfPresent(effectsSpeed, forKey: .effectsSpeed)
         try container.encodeIfPresent(colorSchemeToggle, forKey: .colorSchemeToggle)
+        try container.encodeIfPresent(scheme, forKey: .scheme)
     }
 }
 

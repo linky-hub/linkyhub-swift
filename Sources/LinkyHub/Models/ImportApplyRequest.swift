@@ -14,15 +14,30 @@ public struct ImportApplyRequest: Sendable, Codable, ParameterConvertible, Hasha
 
     public var links: [ImportApplyRequestLinksInner]
     public var replaceExisting: Bool
+    public var includeSocials: Bool?
+    public var socials: [ImportApplyRequestSocialsInner]?
+    public var includeTheme: Bool?
+    public var theme: ImportApplyRequestTheme?
+    public var hideImportedLinks: Bool?
 
-    public init(links: [ImportApplyRequestLinksInner], replaceExisting: Bool) {
+    public init(links: [ImportApplyRequestLinksInner], replaceExisting: Bool, includeSocials: Bool? = nil, socials: [ImportApplyRequestSocialsInner]? = nil, includeTheme: Bool? = nil, theme: ImportApplyRequestTheme? = nil, hideImportedLinks: Bool? = nil) {
         self.links = links
         self.replaceExisting = replaceExisting
+        self.includeSocials = includeSocials
+        self.socials = socials
+        self.includeTheme = includeTheme
+        self.theme = theme
+        self.hideImportedLinks = hideImportedLinks
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case links
         case replaceExisting
+        case includeSocials
+        case socials
+        case includeTheme
+        case theme
+        case hideImportedLinks
     }
 
     // Encodable protocol methods
@@ -31,6 +46,11 @@ public struct ImportApplyRequest: Sendable, Codable, ParameterConvertible, Hasha
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(links, forKey: .links)
         try container.encode(replaceExisting, forKey: .replaceExisting)
+        try container.encodeIfPresent(includeSocials, forKey: .includeSocials)
+        try container.encodeIfPresent(socials, forKey: .socials)
+        try container.encodeIfPresent(includeTheme, forKey: .includeTheme)
+        try container.encodeIfPresent(theme, forKey: .theme)
+        try container.encodeIfPresent(hideImportedLinks, forKey: .hideImportedLinks)
     }
 }
 

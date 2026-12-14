@@ -20,7 +20,7 @@ Add reviewed links to the page as link blocks; replaceExisting first deletes eve
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import LinkyHub
 
-let importApplyRequest = import_apply_request(links: [import_apply_request_links_inner(title: "title_example", url: "url_example")], replaceExisting: false) // ImportApplyRequest | 
+let importApplyRequest = import_apply_request(links: [import_apply_request_links_inner(title: "title_example", url: "url_example")], replaceExisting: false, includeSocials: false, socials: [import_apply_request_socials_inner(platform: "platform_example", url: "url_example")], includeTheme: false, theme: import_apply_request_theme(backgroundColor: "backgroundColor_example", accentColor: "accentColor_example", textColor: "textColor_example"), hideImportedLinks: false) // ImportApplyRequest | 
 let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.

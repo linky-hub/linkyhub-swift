@@ -116,7 +116,7 @@ Connect or replace a newsletter integration (paid plans). Webhooks must be https
 import LinkyHub
 
 let provider = "provider_example" // String | 
-let integrationsSetRequest = integrations_set_request(credentials: integrations_set_request_credentials(apiKey: "apiKey_example", listId: "listId_example", serverPrefix: "serverPrefix_example", publicationId: "publicationId_example", webhookUrl: "webhookUrl_example", webhookSecret: "webhookSecret_example")) // IntegrationsSetRequest | 
+let integrationsSetRequest = integrations_set_request(credentials: integrations_set_request_credentials(apiKey: "apiKey_example", listId: "listId_example", serverPrefix: "serverPrefix_example", publicationId: "publicationId_example", webhookUrl: "webhookUrl_example", webhookSecret: "webhookSecret_example", tagApiKey: "tagApiKey_example")) // IntegrationsSetRequest | 
 let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 // Connect or replace a newsletter integration (paid plans). Webhooks must be https on a public host.

@@ -5,7 +5,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**profileAvatarDelete**](ProfileAPI.md#profileavatardelete) | **DELETE** /me/avatar | Remove the avatar.
-[**profileAvatarUpload**](ProfileAPI.md#profileavatarupload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;).
+[**profileAvatarUpload**](ProfileAPI.md#profileavatarupload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
 [**profileGet**](ProfileAPI.md#profileget) | **GET** /me | The creator this token acts for: id, username, display name, avatar and public URL. Never their email.
 [**profileSettingsGet**](ProfileAPI.md#profilesettingsget) | **GET** /me/settings | Everything on the settings screen except sign-in: profile, social links, timezone, language and plan.
 [**profileSettingsUpdate**](ProfileAPI.md#profilesettingsupdate) | **PATCH** /me/settings | Change the timezone or language. Name, bio and social links are PATCH /me.
@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
     open class func profileAvatarUpload(file: String, idempotencyKey: String? = nil, completion: @escaping (_ data: JSONValue?, _ error: Error?) -> Void)
 ```
 
-Replace the avatar (multipart, part \"file\").
+Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 ### Example
 ```swift
@@ -77,7 +77,7 @@ import LinkyHub
 let file = "file_example" // String | 
 let idempotencyKey = "idempotencyKey_example" // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
-// Replace the avatar (multipart, part \"file\").
+// Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 ProfileAPI.profileAvatarUpload(file: file, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)

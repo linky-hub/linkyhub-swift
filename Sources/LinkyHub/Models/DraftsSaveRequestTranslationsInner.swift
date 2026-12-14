@@ -16,12 +16,12 @@ public struct DraftsSaveRequestTranslationsInner: Sendable, Codable, ParameterCo
     public static let seoTitleRule = StringRule(minLength: nil, maxLength: 120, pattern: nil)
     public static let seoDescriptionRule = StringRule(minLength: nil, maxLength: 300, pattern: nil)
     public var locale: String
-    public var profileOverrides: TranslationsSaveRequestProfileOverrides?
+    public var profileOverrides: DraftsSaveRequestTranslationsInnerProfileOverrides?
     public var seoTitle: String?
     public var seoDescription: String?
     public var isPublished: Bool?
 
-    public init(locale: String, profileOverrides: TranslationsSaveRequestProfileOverrides? = nil, seoTitle: String? = nil, seoDescription: String? = nil, isPublished: Bool? = nil) {
+    public init(locale: String, profileOverrides: DraftsSaveRequestTranslationsInnerProfileOverrides? = nil, seoTitle: String? = nil, seoDescription: String? = nil, isPublished: Bool? = nil) {
         self.locale = locale
         self.profileOverrides = profileOverrides
         self.seoTitle = seoTitle
