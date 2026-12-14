@@ -12,6 +12,16 @@ import FoundationNetworking
 
 public struct PagesThemeRequestThemeResponsiveMobileComponentsPage: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public enum FocusStyle: String, Sendable, Codable, CaseIterable {
+        case app = "app"
+        case accent = "accent"
+        case ring = "ring"
+        case glow = "glow"
+    }
+    public enum FocusOnClick: String, Sendable, Codable, CaseIterable {
+        case off = "off"
+        case on = "on"
+    }
     public enum Scrollbar: String, Sendable, Codable, CaseIterable {
         case auto = "auto"
         case thin = "thin"
@@ -31,31 +41,43 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsPage: Sendable, Co
         case crosshair = "crosshair"
         case cell = "cell"
     }
+    public static let focusColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let focusWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 6, exclusiveMaximum: false, multipleOf: nil)
     public static let focusOffsetRule = NumericRule<Int>(minimum: -2, exclusiveMinimum: false, maximum: 8, exclusiveMaximum: false, multipleOf: nil)
+    public static let selectionBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let selectionTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let caretRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let scrollbarWidthRule = NumericRule<Int>(minimum: 2, exclusiveMinimum: false, maximum: 20, exclusiveMaximum: false, multipleOf: nil)
+    public static let scrollbarTrackRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let scrollbarThumbRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let scrollbarRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 12, exclusiveMaximum: false, multipleOf: nil)
+    public static let linkColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let linkHoverColorRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     /** Focus ring colour */
     public var focusColor: String?
-    /** Focus ring width (px) */
+    /** Focus ring width (px, 0 to 6) */
     public var focusWidth: Int?
-    /** Focus ring offset (px) */
+    /** Focus ring offset (px, -2 to 8) */
     public var focusOffset: Int?
+    /** Focus ring style (app = the built-in indigo) */
+    public var focusStyle: FocusStyle?
+    /** Show the focus ring on click too (not only keyboard) */
+    public var focusOnClick: FocusOnClick?
     /** Selection background */
     public var selectionBg: String?
     /** Selection text */
     public var selectionText: String?
     /** Caret */
     public var caret: String?
-    /** Scrollbar */
+    /** Page scrollbar */
     public var scrollbar: Scrollbar?
-    /** Scrollbar width (px) */
+    /** Page scrollbar width (px, 2 to 20) */
     public var scrollbarWidth: Int?
-    /** Scrollbar track */
+    /** Page scrollbar track */
     public var scrollbarTrack: String?
-    /** Scrollbar thumb */
+    /** Page scrollbar thumb */
     public var scrollbarThumb: String?
-    /** Scrollbar radius (px) */
+    /** Page scrollbar radius (px, 0 to 12) */
     public var scrollbarRadius: Int?
     /** Link colour */
     public var linkColor: String?
@@ -66,10 +88,12 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsPage: Sendable, Co
     /** Cursor */
     public var cursor: Cursor?
 
-    public init(focusColor: String? = nil, focusWidth: Int? = nil, focusOffset: Int? = nil, selectionBg: String? = nil, selectionText: String? = nil, caret: String? = nil, scrollbar: Scrollbar? = nil, scrollbarWidth: Int? = nil, scrollbarTrack: String? = nil, scrollbarThumb: String? = nil, scrollbarRadius: Int? = nil, linkColor: String? = nil, linkHoverColor: String? = nil, linkUnderline: LinkUnderline? = nil, cursor: Cursor? = nil) {
+    public init(focusColor: String? = nil, focusWidth: Int? = nil, focusOffset: Int? = nil, focusStyle: FocusStyle? = nil, focusOnClick: FocusOnClick? = nil, selectionBg: String? = nil, selectionText: String? = nil, caret: String? = nil, scrollbar: Scrollbar? = nil, scrollbarWidth: Int? = nil, scrollbarTrack: String? = nil, scrollbarThumb: String? = nil, scrollbarRadius: Int? = nil, linkColor: String? = nil, linkHoverColor: String? = nil, linkUnderline: LinkUnderline? = nil, cursor: Cursor? = nil) {
         self.focusColor = focusColor
         self.focusWidth = focusWidth
         self.focusOffset = focusOffset
+        self.focusStyle = focusStyle
+        self.focusOnClick = focusOnClick
         self.selectionBg = selectionBg
         self.selectionText = selectionText
         self.caret = caret
@@ -88,6 +112,8 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsPage: Sendable, Co
         case focusColor
         case focusWidth
         case focusOffset
+        case focusStyle
+        case focusOnClick
         case selectionBg
         case selectionText
         case caret
@@ -109,6 +135,8 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsPage: Sendable, Co
         try container.encodeIfPresent(focusColor, forKey: .focusColor)
         try container.encodeIfPresent(focusWidth, forKey: .focusWidth)
         try container.encodeIfPresent(focusOffset, forKey: .focusOffset)
+        try container.encodeIfPresent(focusStyle, forKey: .focusStyle)
+        try container.encodeIfPresent(focusOnClick, forKey: .focusOnClick)
         try container.encodeIfPresent(selectionBg, forKey: .selectionBg)
         try container.encodeIfPresent(selectionText, forKey: .selectionText)
         try container.encodeIfPresent(caret, forKey: .caret)

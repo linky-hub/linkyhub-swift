@@ -21,10 +21,16 @@ public struct PagesUpdateRequestLinkSettings: Sendable, Codable, ParameterConver
         case nofollow = "nofollow"
         case follow = "follow"
     }
+    public enum DefaultGate: String, Sendable, Codable, CaseIterable {
+        case _none = "none"
+        case sensitive = "sensitive"
+        case age = "age"
+    }
     public static let utmSourceRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public static let utmMediumRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public static let utmCampaignRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public static let utmContentRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
+    public static let attributionDaysRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 90, exclusiveMaximum: false, multipleOf: nil)
     public var linkRouting: LinkRouting?
     public var utmSource: String?
     public var utmMedium: String?
@@ -35,8 +41,12 @@ public struct PagesUpdateRequestLinkSettings: Sendable, Codable, ParameterConver
     public var sponsoredDomains: [String]?
     public var followDomains: [String]?
     public var nofollowDomains: [String]?
+    /** Mark every link on the page as sensitive or age-restricted (links can override). */
+    public var defaultGate: DefaultGate?
+    /** Credit a sale to the last link clicked within this many days (0 = off). */
+    public var attributionDays: Int?
 
-    public init(linkRouting: LinkRouting? = nil, utmSource: String? = nil, utmMedium: String? = nil, utmCampaign: String? = nil, utmContent: String? = nil, defaultFollow: DefaultFollow? = nil, autoSponsored: Bool? = nil, sponsoredDomains: [String]? = nil, followDomains: [String]? = nil, nofollowDomains: [String]? = nil) {
+    public init(linkRouting: LinkRouting? = nil, utmSource: String? = nil, utmMedium: String? = nil, utmCampaign: String? = nil, utmContent: String? = nil, defaultFollow: DefaultFollow? = nil, autoSponsored: Bool? = nil, sponsoredDomains: [String]? = nil, followDomains: [String]? = nil, nofollowDomains: [String]? = nil, defaultGate: DefaultGate? = nil, attributionDays: Int? = nil) {
         self.linkRouting = linkRouting
         self.utmSource = utmSource
         self.utmMedium = utmMedium
@@ -47,6 +57,8 @@ public struct PagesUpdateRequestLinkSettings: Sendable, Codable, ParameterConver
         self.sponsoredDomains = sponsoredDomains
         self.followDomains = followDomains
         self.nofollowDomains = nofollowDomains
+        self.defaultGate = defaultGate
+        self.attributionDays = attributionDays
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -60,6 +72,8 @@ public struct PagesUpdateRequestLinkSettings: Sendable, Codable, ParameterConver
         case sponsoredDomains
         case followDomains
         case nofollowDomains
+        case defaultGate
+        case attributionDays
     }
 
     // Encodable protocol methods
@@ -76,6 +90,8 @@ public struct PagesUpdateRequestLinkSettings: Sendable, Codable, ParameterConver
         try container.encodeIfPresent(sponsoredDomains, forKey: .sponsoredDomains)
         try container.encodeIfPresent(followDomains, forKey: .followDomains)
         try container.encodeIfPresent(nofollowDomains, forKey: .nofollowDomains)
+        try container.encodeIfPresent(defaultGate, forKey: .defaultGate)
+        try container.encodeIfPresent(attributionDays, forKey: .attributionDays)
     }
 }
 

@@ -12,15 +12,19 @@ import FoundationNetworking
 
 public struct PixelsSetRequest: Sendable, Codable, ParameterConvertible, Hashable {
 
-    public static let pixelIdRule = StringRule(minLength: nil, maxLength: 64, pattern: nil)
+    public static let pixelIdRule = StringRule(minLength: nil, maxLength: 96, pattern: nil)
     public var pixelId: String
+    /** Provider fields (see pixels.list `fields`) and `category`: analytics | marketing. */
+    public var extra: [String: String]?
 
-    public init(pixelId: String) {
+    public init(pixelId: String, extra: [String: String]? = nil) {
         self.pixelId = pixelId
+        self.extra = extra
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case pixelId
+        case extra
     }
 
     // Encodable protocol methods
@@ -28,6 +32,7 @@ public struct PixelsSetRequest: Sendable, Codable, ParameterConvertible, Hashabl
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(pixelId, forKey: .pixelId)
+        try container.encodeIfPresent(extra, forKey: .extra)
     }
 }
 

@@ -20,12 +20,15 @@ open class QrAPI {
      - parameter size: (query)  (optional)
      - parameter logo: (query)  (optional)
      - parameter margin: (query)  (optional)
+     - parameter track: (query)  (optional)
+     - parameter utmMedium: (query)  (optional)
+     - parameter shortLinkId: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: JSONValue
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func qrGet(foreground: String? = nil, background: String? = nil, size: Int? = nil, logo: Bool? = nil, margin: Int? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
-        return try await qrGetWithRequestBuilder(foreground: foreground, background: background, size: size, logo: logo, margin: margin, apiConfiguration: apiConfiguration).execute().body
+    open class func qrGet(foreground: String? = nil, background: String? = nil, size: Int? = nil, logo: Bool? = nil, margin: Int? = nil, track: Bool? = nil, utmMedium: String? = nil, shortLinkId: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
+        return try await qrGetWithRequestBuilder(foreground: foreground, background: background, size: size, logo: logo, margin: margin, track: track, utmMedium: utmMedium, shortLinkId: shortLinkId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -43,10 +46,13 @@ open class QrAPI {
      - parameter size: (query)  (optional)
      - parameter logo: (query)  (optional)
      - parameter margin: (query)  (optional)
+     - parameter track: (query)  (optional)
+     - parameter utmMedium: (query)  (optional)
+     - parameter shortLinkId: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<JSONValue> 
      */
-    open class func qrGetWithRequestBuilder(foreground: String? = nil, background: String? = nil, size: Int? = nil, logo: Bool? = nil, margin: Int? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
+    open class func qrGetWithRequestBuilder(foreground: String? = nil, background: String? = nil, size: Int? = nil, logo: Bool? = nil, margin: Int? = nil, track: Bool? = nil, utmMedium: String? = nil, shortLinkId: String? = nil, apiConfiguration: LinkyHubAPIConfiguration = LinkyHubAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         let localVariablePath = "/qr"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -58,6 +64,9 @@ open class QrAPI {
             "size": (wrappedValue: size?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "logo": (wrappedValue: logo?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "margin": (wrappedValue: margin?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "track": (wrappedValue: track?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "utmMedium": (wrappedValue: utmMedium?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "shortLinkId": (wrappedValue: shortLinkId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

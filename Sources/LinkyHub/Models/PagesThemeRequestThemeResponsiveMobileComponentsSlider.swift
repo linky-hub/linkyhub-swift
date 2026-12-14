@@ -12,6 +12,9 @@ import FoundationNetworking
 
 public struct PagesThemeRequestThemeResponsiveMobileComponentsSlider: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public static let trackRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let fillRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let thumbRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let trackHeightRule = NumericRule<Int>(minimum: 2, exclusiveMinimum: false, maximum: 16, exclusiveMaximum: false, multipleOf: nil)
     public static let thumbSizeRule = NumericRule<Int>(minimum: 8, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
     public static let thumbRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 16, exclusiveMaximum: false, multipleOf: nil)
@@ -21,11 +24,11 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsSlider: Sendable, 
     public var fill: String?
     /** Thumb */
     public var thumb: String?
-    /** Track height (px) */
+    /** Track height (px, 2 to 16) */
     public var trackHeight: Int?
-    /** Thumb size (px) */
+    /** Thumb size (px, 8 to 32) */
     public var thumbSize: Int?
-    /** Thumb radius (px) */
+    /** Thumb radius (px, 0 to 16) */
     public var thumbRadius: Int?
 
     public init(track: String? = nil, fill: String? = nil, thumb: String? = nil, trackHeight: Int? = nil, thumbSize: Int? = nil, thumbRadius: Int? = nil) {

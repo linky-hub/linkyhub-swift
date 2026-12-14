@@ -20,32 +20,109 @@ public struct PagesThemeRequestThemeTypography: Sendable, Codable, ParameterConv
         case _800 = "800"
         case _900 = "900"
     }
+    public enum BodyWeight: String, Sendable, Codable, CaseIterable {
+        case _300 = "300"
+        case _400 = "400"
+        case _500 = "500"
+        case _600 = "600"
+        case _700 = "700"
+        case _800 = "800"
+        case _900 = "900"
+    }
+    public enum NameWeight: String, Sendable, Codable, CaseIterable {
+        case _300 = "300"
+        case _400 = "400"
+        case _500 = "500"
+        case _600 = "600"
+        case _700 = "700"
+        case _800 = "800"
+        case _900 = "900"
+    }
+    public enum ButtonWeight: String, Sendable, Codable, CaseIterable {
+        case _300 = "300"
+        case _400 = "400"
+        case _500 = "500"
+        case _600 = "600"
+        case _700 = "700"
+        case _800 = "800"
+        case _900 = "900"
+    }
+    public enum NameCase: String, Sendable, Codable, CaseIterable {
+        case _none = "none"
+        case uppercase = "uppercase"
+        case lowercase = "lowercase"
+        case capitalize = "capitalize"
+    }
+    public enum HeadingCase: String, Sendable, Codable, CaseIterable {
+        case _none = "none"
+        case uppercase = "uppercase"
+        case lowercase = "lowercase"
+        case capitalize = "capitalize"
+    }
+    public enum TextWrap: String, Sendable, Codable, CaseIterable {
+        case auto = "auto"
+        case balance = "balance"
+        case pretty = "pretty"
+    }
     public static let headingFontRule = StringRule(minLength: nil, maxLength: 40, pattern: nil)
     public static let buttonFontRule = StringRule(minLength: nil, maxLength: 40, pattern: nil)
     public static let nameSizeRule = NumericRule<Int>(minimum: 14, exclusiveMinimum: false, maximum: 72, exclusiveMaximum: false, multipleOf: nil)
     public static let bodySizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 22, exclusiveMaximum: false, multipleOf: nil)
     public static let buttonSizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 22, exclusiveMaximum: false, multipleOf: nil)
+    public static let headingSizeRule = NumericRule<Int>(minimum: 14, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
+    public static let bioSizeRule = NumericRule<Int>(minimum: 11, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    public static let captionSizeRule = NumericRule<Int>(minimum: 10, exclusiveMinimum: false, maximum: 18, exclusiveMaximum: false, multipleOf: nil)
     public static let lineHeightRule = NumericRule<Double>(minimum: 1, exclusiveMinimum: false, maximum: 2.2, exclusiveMaximum: false, multipleOf: nil)
     public static let letterSpacingRule = NumericRule<Double>(minimum: -0.05, exclusiveMinimum: false, maximum: 0.3, exclusiveMaximum: false, multipleOf: nil)
     public static let headingLetterSpacingRule = NumericRule<Double>(minimum: -0.05, exclusiveMinimum: false, maximum: 0.3, exclusiveMaximum: false, multipleOf: nil)
     public var headingFont: String?
     public var buttonFont: String?
+    /** Number in px, 14 to 72. */
     public var nameSize: Int?
+    /** Number in px, 12 to 22. */
     public var bodySize: Int?
+    /** Number in px, 12 to 22. */
     public var buttonSize: Int?
+    /** Block titles and section headings (h2, h3). Absent = each one's built-in size. */
+    public var headingSize: Int?
+    /** Number in px, 11 to 24. */
+    public var bioSize: Int?
+    /** Image and media captions. */
+    public var captionSize: Int?
     public var headingWeight: HeadingWeight?
+    public var bodyWeight: BodyWeight?
+    public var nameWeight: NameWeight?
+    /** Link buttons. */
+    public var buttonWeight: ButtonWeight?
+    public var nameCase: NameCase?
+    public var headingCase: HeadingCase?
+    /** balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto. */
+    public var textWrap: TextWrap?
+    /** Number in × the font size (unitless), 1 to 2.2. */
     public var lineHeight: Double?
+    /** Number in em, -0.05 to 0.3. */
     public var letterSpacing: Double?
+    /** Number in em, -0.05 to 0.3. */
     public var headingLetterSpacing: Double?
+    /** Uploaded fonts; several files may share a family (one per weight/style). */
     public var customFonts: [PagesThemeRequestThemeTypographyCustomFontsInner]?
 
-    public init(headingFont: String? = nil, buttonFont: String? = nil, nameSize: Int? = nil, bodySize: Int? = nil, buttonSize: Int? = nil, headingWeight: HeadingWeight? = nil, lineHeight: Double? = nil, letterSpacing: Double? = nil, headingLetterSpacing: Double? = nil, customFonts: [PagesThemeRequestThemeTypographyCustomFontsInner]? = nil) {
+    public init(headingFont: String? = nil, buttonFont: String? = nil, nameSize: Int? = nil, bodySize: Int? = nil, buttonSize: Int? = nil, headingSize: Int? = nil, bioSize: Int? = nil, captionSize: Int? = nil, headingWeight: HeadingWeight? = nil, bodyWeight: BodyWeight? = nil, nameWeight: NameWeight? = nil, buttonWeight: ButtonWeight? = nil, nameCase: NameCase? = nil, headingCase: HeadingCase? = nil, textWrap: TextWrap? = nil, lineHeight: Double? = nil, letterSpacing: Double? = nil, headingLetterSpacing: Double? = nil, customFonts: [PagesThemeRequestThemeTypographyCustomFontsInner]? = nil) {
         self.headingFont = headingFont
         self.buttonFont = buttonFont
         self.nameSize = nameSize
         self.bodySize = bodySize
         self.buttonSize = buttonSize
+        self.headingSize = headingSize
+        self.bioSize = bioSize
+        self.captionSize = captionSize
         self.headingWeight = headingWeight
+        self.bodyWeight = bodyWeight
+        self.nameWeight = nameWeight
+        self.buttonWeight = buttonWeight
+        self.nameCase = nameCase
+        self.headingCase = headingCase
+        self.textWrap = textWrap
         self.lineHeight = lineHeight
         self.letterSpacing = letterSpacing
         self.headingLetterSpacing = headingLetterSpacing
@@ -58,7 +135,16 @@ public struct PagesThemeRequestThemeTypography: Sendable, Codable, ParameterConv
         case nameSize
         case bodySize
         case buttonSize
+        case headingSize
+        case bioSize
+        case captionSize
         case headingWeight
+        case bodyWeight
+        case nameWeight
+        case buttonWeight
+        case nameCase
+        case headingCase
+        case textWrap
         case lineHeight
         case letterSpacing
         case headingLetterSpacing
@@ -74,7 +160,16 @@ public struct PagesThemeRequestThemeTypography: Sendable, Codable, ParameterConv
         try container.encodeIfPresent(nameSize, forKey: .nameSize)
         try container.encodeIfPresent(bodySize, forKey: .bodySize)
         try container.encodeIfPresent(buttonSize, forKey: .buttonSize)
+        try container.encodeIfPresent(headingSize, forKey: .headingSize)
+        try container.encodeIfPresent(bioSize, forKey: .bioSize)
+        try container.encodeIfPresent(captionSize, forKey: .captionSize)
         try container.encodeIfPresent(headingWeight, forKey: .headingWeight)
+        try container.encodeIfPresent(bodyWeight, forKey: .bodyWeight)
+        try container.encodeIfPresent(nameWeight, forKey: .nameWeight)
+        try container.encodeIfPresent(buttonWeight, forKey: .buttonWeight)
+        try container.encodeIfPresent(nameCase, forKey: .nameCase)
+        try container.encodeIfPresent(headingCase, forKey: .headingCase)
+        try container.encodeIfPresent(textWrap, forKey: .textWrap)
         try container.encodeIfPresent(lineHeight, forKey: .lineHeight)
         try container.encodeIfPresent(letterSpacing, forKey: .letterSpacing)
         try container.encodeIfPresent(headingLetterSpacing, forKey: .headingLetterSpacing)

@@ -18,6 +18,10 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsControls: Sendable
         case dot = "dot"
         case fill = "fill"
     }
+    public static let accentRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let markRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let borderRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let bgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let sizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
     public static let checkboxRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 16, exclusiveMaximum: false, multipleOf: nil)
     public static let switchRadiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 16, exclusiveMaximum: false, multipleOf: nil)
@@ -29,13 +33,13 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsControls: Sendable
     public var border: String?
     /** Unchecked fill */
     public var bg: String?
-    /** Size (px) */
+    /** Size (px, 12 to 32) */
     public var size: Int?
-    /** Checkbox radius (px) */
+    /** Checkbox radius (px, 0 to 16) */
     public var checkboxRadius: Int?
     /** Check style */
     public var checkStyle: CheckStyle?
-    /** Switch radius (px) */
+    /** Switch radius (px, 0 to 16) */
     public var switchRadius: Int?
 
     public init(accent: String? = nil, mark: String? = nil, border: String? = nil, bg: String? = nil, size: Int? = nil, checkboxRadius: Int? = nil, checkStyle: CheckStyle? = nil, switchRadius: Int? = nil) {

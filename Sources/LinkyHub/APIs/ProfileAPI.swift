@@ -57,7 +57,7 @@ open class ProfileAPI {
     }
 
     /**
-     Replace the avatar (multipart, part \"file\").
+     Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
      
      - parameter file: (form)  
      - parameter idempotencyKey: (header) A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
@@ -70,7 +70,7 @@ open class ProfileAPI {
     }
 
     /**
-     Replace the avatar (multipart, part \"file\").
+     Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
      - POST /me/avatar
      - Bearer Token:
        - type: http

@@ -13,49 +13,105 @@ import FoundationNetworking
 /** Component look overrides for this device (same shape as Theme.components). */
 public struct PagesThemeRequestThemeResponsiveMobileComponents: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public var text: PagesThemeRequestThemeResponsiveMobileComponentsText?
     public var inputs: PagesThemeRequestThemeResponsiveMobileComponentsInputs?
     public var controls: PagesThemeRequestThemeResponsiveMobileComponentsControls?
     public var slider: PagesThemeRequestThemeResponsiveMobileComponentsSlider?
     public var buttons: PagesThemeRequestThemeResponsiveMobileComponentsButtons?
     public var page: PagesThemeRequestThemeResponsiveMobileComponentsPage?
+    public var scrollers: PagesThemeRequestThemeResponsiveMobileComponentsScrollers?
     public var surfaces: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces?
     public var widgets: PagesThemeRequestThemeResponsiveMobileComponentsWidgets?
+    public var commerce: PagesThemeRequestThemeResponsiveMobileComponentsCommerce?
+    public var sheet: PagesThemeRequestThemeResponsiveMobileComponentsSheet?
+    public var behaviour: PagesThemeRequestThemeResponsiveMobileComponentsBehaviour?
+    public var overlay: PagesThemeRequestThemeResponsiveMobileComponentsOverlay?
+    public var disclosure: PagesThemeRequestThemeResponsiveMobileComponentsDisclosure?
+    public var motion: PagesThemeRequestThemeResponsiveMobileComponentsMotion?
+    public var feedback: PagesThemeRequestThemeResponsiveMobileComponentsFeedback?
     public var spacing: PagesThemeRequestThemeResponsiveMobileComponentsSpacing?
+    public var jumpNav: PagesThemeRequestThemeResponsiveMobileComponentsJumpNav?
+    public var look: PagesThemeRequestThemeResponsiveMobileComponentsLook?
+    public var media: PagesThemeRequestThemeResponsiveMobileComponentsMedia?
+    public var labels: PagesThemeRequestThemeResponsiveMobileComponentsLabels?
+    public var pageSettings: PagesThemeRequestThemeResponsiveMobileComponentsPageSettings?
 
-    public init(inputs: PagesThemeRequestThemeResponsiveMobileComponentsInputs? = nil, controls: PagesThemeRequestThemeResponsiveMobileComponentsControls? = nil, slider: PagesThemeRequestThemeResponsiveMobileComponentsSlider? = nil, buttons: PagesThemeRequestThemeResponsiveMobileComponentsButtons? = nil, page: PagesThemeRequestThemeResponsiveMobileComponentsPage? = nil, surfaces: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces? = nil, widgets: PagesThemeRequestThemeResponsiveMobileComponentsWidgets? = nil, spacing: PagesThemeRequestThemeResponsiveMobileComponentsSpacing? = nil) {
+    public init(text: PagesThemeRequestThemeResponsiveMobileComponentsText? = nil, inputs: PagesThemeRequestThemeResponsiveMobileComponentsInputs? = nil, controls: PagesThemeRequestThemeResponsiveMobileComponentsControls? = nil, slider: PagesThemeRequestThemeResponsiveMobileComponentsSlider? = nil, buttons: PagesThemeRequestThemeResponsiveMobileComponentsButtons? = nil, page: PagesThemeRequestThemeResponsiveMobileComponentsPage? = nil, scrollers: PagesThemeRequestThemeResponsiveMobileComponentsScrollers? = nil, surfaces: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces? = nil, widgets: PagesThemeRequestThemeResponsiveMobileComponentsWidgets? = nil, commerce: PagesThemeRequestThemeResponsiveMobileComponentsCommerce? = nil, sheet: PagesThemeRequestThemeResponsiveMobileComponentsSheet? = nil, behaviour: PagesThemeRequestThemeResponsiveMobileComponentsBehaviour? = nil, overlay: PagesThemeRequestThemeResponsiveMobileComponentsOverlay? = nil, disclosure: PagesThemeRequestThemeResponsiveMobileComponentsDisclosure? = nil, motion: PagesThemeRequestThemeResponsiveMobileComponentsMotion? = nil, feedback: PagesThemeRequestThemeResponsiveMobileComponentsFeedback? = nil, spacing: PagesThemeRequestThemeResponsiveMobileComponentsSpacing? = nil, jumpNav: PagesThemeRequestThemeResponsiveMobileComponentsJumpNav? = nil, look: PagesThemeRequestThemeResponsiveMobileComponentsLook? = nil, media: PagesThemeRequestThemeResponsiveMobileComponentsMedia? = nil, labels: PagesThemeRequestThemeResponsiveMobileComponentsLabels? = nil, pageSettings: PagesThemeRequestThemeResponsiveMobileComponentsPageSettings? = nil) {
+        self.text = text
         self.inputs = inputs
         self.controls = controls
         self.slider = slider
         self.buttons = buttons
         self.page = page
+        self.scrollers = scrollers
         self.surfaces = surfaces
         self.widgets = widgets
+        self.commerce = commerce
+        self.sheet = sheet
+        self.behaviour = behaviour
+        self.overlay = overlay
+        self.disclosure = disclosure
+        self.motion = motion
+        self.feedback = feedback
         self.spacing = spacing
+        self.jumpNav = jumpNav
+        self.look = look
+        self.media = media
+        self.labels = labels
+        self.pageSettings = pageSettings
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case text
         case inputs
         case controls
         case slider
         case buttons
         case page
+        case scrollers
         case surfaces
         case widgets
+        case commerce
+        case sheet
+        case behaviour
+        case overlay
+        case disclosure
+        case motion
+        case feedback
         case spacing
+        case jumpNav
+        case look
+        case media
+        case labels
+        case pageSettings
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(text, forKey: .text)
         try container.encodeIfPresent(inputs, forKey: .inputs)
         try container.encodeIfPresent(controls, forKey: .controls)
         try container.encodeIfPresent(slider, forKey: .slider)
         try container.encodeIfPresent(buttons, forKey: .buttons)
         try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(scrollers, forKey: .scrollers)
         try container.encodeIfPresent(surfaces, forKey: .surfaces)
         try container.encodeIfPresent(widgets, forKey: .widgets)
+        try container.encodeIfPresent(commerce, forKey: .commerce)
+        try container.encodeIfPresent(sheet, forKey: .sheet)
+        try container.encodeIfPresent(behaviour, forKey: .behaviour)
+        try container.encodeIfPresent(overlay, forKey: .overlay)
+        try container.encodeIfPresent(disclosure, forKey: .disclosure)
+        try container.encodeIfPresent(motion, forKey: .motion)
+        try container.encodeIfPresent(feedback, forKey: .feedback)
         try container.encodeIfPresent(spacing, forKey: .spacing)
+        try container.encodeIfPresent(jumpNav, forKey: .jumpNav)
+        try container.encodeIfPresent(look, forKey: .look)
+        try container.encodeIfPresent(media, forKey: .media)
+        try container.encodeIfPresent(labels, forKey: .labels)
+        try container.encodeIfPresent(pageSettings, forKey: .pageSettings)
     }
 }
 

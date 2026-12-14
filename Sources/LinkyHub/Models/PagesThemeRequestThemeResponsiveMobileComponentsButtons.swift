@@ -12,6 +12,10 @@ import FoundationNetworking
 
 public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public enum LinkPadding: String, Sendable, Codable, CaseIterable {
+        case preset = "preset"
+        case theme = "theme"
+    }
     public enum Shadow: String, Sendable, Codable, CaseIterable {
         case _none = "none"
         case sm = "sm"
@@ -31,24 +35,74 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         case _none = "none"
         case uppercase = "uppercase"
     }
+    public enum AutoText: String, Sendable, Codable, CaseIterable {
+        case on = "on"
+        case off = "off"
+    }
+    public enum Hover: String, Sendable, Codable, CaseIterable {
+        case brighten = "brighten"
+        case darken = "darken"
+        case lift = "lift"
+        case scale = "scale"
+        case _none = "none"
+    }
+    public enum LinkHover: String, Sendable, Codable, CaseIterable {
+        case off = "off"
+        case on = "on"
+    }
+    public enum FeedbackStyle: String, Sendable, Codable, CaseIterable {
+        case overlay = "overlay"
+        case replacetext = "replaceText"
+        case toast = "toast"
+    }
+    public enum TransitionEase: String, Sendable, Codable, CaseIterable {
+        case ease = "ease"
+        case easeOut = "ease-out"
+        case easeInOut = "ease-in-out"
+        case linear = "linear"
+        case spring = "spring"
+    }
+    public enum LoadingStyle: String, Sendable, Codable, CaseIterable {
+        case text = "text"
+        case spinner = "spinner"
+        case spinnerPlusText = "spinner+text"
+    }
+    public static let primaryBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let primaryTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let primaryBorderRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
     public static let borderWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 6, exclusiveMaximum: false, multipleOf: nil)
     public static let radiusRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 40, exclusiveMaximum: false, multipleOf: nil)
     public static let paddingYRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 32, exclusiveMaximum: false, multipleOf: nil)
     public static let paddingXRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 48, exclusiveMaximum: false, multipleOf: nil)
+    public static let secondaryBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let secondaryTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let secondaryBorderRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let ghostTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let hoverAmountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 30, exclusiveMaximum: false, multipleOf: nil)
+    public static let hoverBgRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let hoverTextRule = StringRule(minLength: nil, maxLength: 120, pattern: "/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/")
+    public static let pressScaleRule = NumericRule<Int>(minimum: 90, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
+    public static let transitionMsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 600, exclusiveMaximum: false, multipleOf: nil)
+    public static let fontSizeRule = NumericRule<Int>(minimum: 11, exclusiveMinimum: false, maximum: 22, exclusiveMaximum: false, multipleOf: nil)
+    public static let gapRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    public static let secondaryBorderWidthRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 6, exclusiveMaximum: false, multipleOf: nil)
+    public static let ghostHoverTintRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 30, exclusiveMaximum: false, multipleOf: nil)
     /** Primary background */
     public var primaryBg: String?
     /** Primary text */
     public var primaryText: String?
     /** Primary border */
     public var primaryBorder: String?
-    /** Border width (px) */
+    /** Border width (px, 0 to 6) */
     public var borderWidth: Int?
-    /** Radius (px) */
+    /** Radius (px, 0 to 40) */
     public var radius: Int?
-    /** Padding (vertical) (px) */
+    /** Padding (vertical) (px, 0 to 32) */
     public var paddingY: Int?
-    /** Padding (horizontal) (px) */
+    /** Padding (horizontal) (px, 0 to 48) */
     public var paddingX: Int?
+    /** Link blocks use this padding */
+    public var linkPadding: LinkPadding?
     /** Shadow */
     public var shadow: Shadow?
     /** Weight */
@@ -63,8 +117,38 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
     public var secondaryBorder: String?
     /** Ghost text */
     public var ghostText: String?
+    /** Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text) */
+    public var autoText: AutoText?
+    /** Hover */
+    public var hover: Hover?
+    /** Hover amount (%, 0 to 30) */
+    public var hoverAmount: Int?
+    /** Primary background on hover */
+    public var hoverBg: String?
+    /** Primary text on hover */
+    public var hoverText: String?
+    /** Link blocks use this hover/press too */
+    public var linkHover: LinkHover?
+    /** Link \"Copied\" feedback */
+    public var feedbackStyle: FeedbackStyle?
+    /** Size while pressed (%, 90 to 100) */
+    public var pressScale: Int?
+    /** Hover/press transition (ms, 0 to 600) */
+    public var transitionMs: Int?
+    /** Hover/press easing */
+    public var transitionEase: TransitionEase?
+    /** While submitting */
+    public var loadingStyle: LoadingStyle?
+    /** Text size (px, 11 to 22) */
+    public var fontSize: Int?
+    /** Gap between icon and text (px, 0 to 24) */
+    public var gap: Int?
+    /** Secondary border width (px, 0 to 6) */
+    public var secondaryBorderWidth: Int?
+    /** Ghost hover tint (%, 0 to 30) */
+    public var ghostHoverTint: Int?
 
-    public init(primaryBg: String? = nil, primaryText: String? = nil, primaryBorder: String? = nil, borderWidth: Int? = nil, radius: Int? = nil, paddingY: Int? = nil, paddingX: Int? = nil, shadow: Shadow? = nil, weight: Weight? = nil, textCase: TextCase? = nil, secondaryBg: String? = nil, secondaryText: String? = nil, secondaryBorder: String? = nil, ghostText: String? = nil) {
+    public init(primaryBg: String? = nil, primaryText: String? = nil, primaryBorder: String? = nil, borderWidth: Int? = nil, radius: Int? = nil, paddingY: Int? = nil, paddingX: Int? = nil, linkPadding: LinkPadding? = nil, shadow: Shadow? = nil, weight: Weight? = nil, textCase: TextCase? = nil, secondaryBg: String? = nil, secondaryText: String? = nil, secondaryBorder: String? = nil, ghostText: String? = nil, autoText: AutoText? = nil, hover: Hover? = nil, hoverAmount: Int? = nil, hoverBg: String? = nil, hoverText: String? = nil, linkHover: LinkHover? = nil, feedbackStyle: FeedbackStyle? = nil, pressScale: Int? = nil, transitionMs: Int? = nil, transitionEase: TransitionEase? = nil, loadingStyle: LoadingStyle? = nil, fontSize: Int? = nil, gap: Int? = nil, secondaryBorderWidth: Int? = nil, ghostHoverTint: Int? = nil) {
         self.primaryBg = primaryBg
         self.primaryText = primaryText
         self.primaryBorder = primaryBorder
@@ -72,6 +156,7 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         self.radius = radius
         self.paddingY = paddingY
         self.paddingX = paddingX
+        self.linkPadding = linkPadding
         self.shadow = shadow
         self.weight = weight
         self.textCase = textCase
@@ -79,6 +164,21 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         self.secondaryText = secondaryText
         self.secondaryBorder = secondaryBorder
         self.ghostText = ghostText
+        self.autoText = autoText
+        self.hover = hover
+        self.hoverAmount = hoverAmount
+        self.hoverBg = hoverBg
+        self.hoverText = hoverText
+        self.linkHover = linkHover
+        self.feedbackStyle = feedbackStyle
+        self.pressScale = pressScale
+        self.transitionMs = transitionMs
+        self.transitionEase = transitionEase
+        self.loadingStyle = loadingStyle
+        self.fontSize = fontSize
+        self.gap = gap
+        self.secondaryBorderWidth = secondaryBorderWidth
+        self.ghostHoverTint = ghostHoverTint
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -89,6 +189,7 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         case radius
         case paddingY
         case paddingX
+        case linkPadding
         case shadow
         case weight
         case textCase
@@ -96,6 +197,21 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         case secondaryText
         case secondaryBorder
         case ghostText
+        case autoText
+        case hover
+        case hoverAmount
+        case hoverBg
+        case hoverText
+        case linkHover
+        case feedbackStyle
+        case pressScale
+        case transitionMs
+        case transitionEase
+        case loadingStyle
+        case fontSize
+        case gap
+        case secondaryBorderWidth
+        case ghostHoverTint
     }
 
     // Encodable protocol methods
@@ -109,6 +225,7 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         try container.encodeIfPresent(radius, forKey: .radius)
         try container.encodeIfPresent(paddingY, forKey: .paddingY)
         try container.encodeIfPresent(paddingX, forKey: .paddingX)
+        try container.encodeIfPresent(linkPadding, forKey: .linkPadding)
         try container.encodeIfPresent(shadow, forKey: .shadow)
         try container.encodeIfPresent(weight, forKey: .weight)
         try container.encodeIfPresent(textCase, forKey: .textCase)
@@ -116,6 +233,21 @@ public struct PagesThemeRequestThemeResponsiveMobileComponentsButtons: Sendable,
         try container.encodeIfPresent(secondaryText, forKey: .secondaryText)
         try container.encodeIfPresent(secondaryBorder, forKey: .secondaryBorder)
         try container.encodeIfPresent(ghostText, forKey: .ghostText)
+        try container.encodeIfPresent(autoText, forKey: .autoText)
+        try container.encodeIfPresent(hover, forKey: .hover)
+        try container.encodeIfPresent(hoverAmount, forKey: .hoverAmount)
+        try container.encodeIfPresent(hoverBg, forKey: .hoverBg)
+        try container.encodeIfPresent(hoverText, forKey: .hoverText)
+        try container.encodeIfPresent(linkHover, forKey: .linkHover)
+        try container.encodeIfPresent(feedbackStyle, forKey: .feedbackStyle)
+        try container.encodeIfPresent(pressScale, forKey: .pressScale)
+        try container.encodeIfPresent(transitionMs, forKey: .transitionMs)
+        try container.encodeIfPresent(transitionEase, forKey: .transitionEase)
+        try container.encodeIfPresent(loadingStyle, forKey: .loadingStyle)
+        try container.encodeIfPresent(fontSize, forKey: .fontSize)
+        try container.encodeIfPresent(gap, forKey: .gap)
+        try container.encodeIfPresent(secondaryBorderWidth, forKey: .secondaryBorderWidth)
+        try container.encodeIfPresent(ghostHoverTint, forKey: .ghostHoverTint)
     }
 }
 

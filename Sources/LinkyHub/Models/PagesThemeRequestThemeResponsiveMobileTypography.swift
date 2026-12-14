@@ -12,23 +12,54 @@ import FoundationNetworking
 
 public struct PagesThemeRequestThemeResponsiveMobileTypography: Sendable, Codable, ParameterConvertible, Hashable {
 
+    public enum HeadingWeight: String, Sendable, Codable, CaseIterable {
+        case _400 = "400"
+        case _500 = "500"
+        case _600 = "600"
+        case _700 = "700"
+        case _800 = "800"
+        case _900 = "900"
+    }
     public static let nameSizeRule = NumericRule<Int>(minimum: 14, exclusiveMinimum: false, maximum: 72, exclusiveMaximum: false, multipleOf: nil)
     public static let bodySizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 22, exclusiveMaximum: false, multipleOf: nil)
     public static let buttonSizeRule = NumericRule<Int>(minimum: 12, exclusiveMinimum: false, maximum: 22, exclusiveMaximum: false, multipleOf: nil)
     public static let lineHeightRule = NumericRule<Double>(minimum: 1, exclusiveMinimum: false, maximum: 2.2, exclusiveMaximum: false, multipleOf: nil)
     public static let letterSpacingRule = NumericRule<Double>(minimum: -0.05, exclusiveMinimum: false, maximum: 0.3, exclusiveMaximum: false, multipleOf: nil)
+    public static let headingSizeRule = NumericRule<Int>(minimum: 14, exclusiveMinimum: false, maximum: 64, exclusiveMaximum: false, multipleOf: nil)
+    public static let bioSizeRule = NumericRule<Int>(minimum: 11, exclusiveMinimum: false, maximum: 24, exclusiveMaximum: false, multipleOf: nil)
+    public static let captionSizeRule = NumericRule<Int>(minimum: 10, exclusiveMinimum: false, maximum: 18, exclusiveMaximum: false, multipleOf: nil)
+    public static let headingLetterSpacingRule = NumericRule<Double>(minimum: -0.05, exclusiveMinimum: false, maximum: 0.3, exclusiveMaximum: false, multipleOf: nil)
+    /** Number in px, 14 to 72. */
     public var nameSize: Int?
+    /** Number in px, 12 to 22. */
     public var bodySize: Int?
+    /** Number in px, 12 to 22. */
     public var buttonSize: Int?
+    /** Number in × the font size (unitless), 1 to 2.2. */
     public var lineHeight: Double?
+    /** Number in em, -0.05 to 0.3. */
     public var letterSpacing: Double?
+    /** Block titles and section headings (h2, h3). Absent = each one's built-in size. */
+    public var headingSize: Int?
+    /** Number in px, 11 to 24. */
+    public var bioSize: Int?
+    /** Image and media captions. */
+    public var captionSize: Int?
+    public var headingWeight: HeadingWeight?
+    /** Number in em, -0.05 to 0.3. */
+    public var headingLetterSpacing: Double?
 
-    public init(nameSize: Int? = nil, bodySize: Int? = nil, buttonSize: Int? = nil, lineHeight: Double? = nil, letterSpacing: Double? = nil) {
+    public init(nameSize: Int? = nil, bodySize: Int? = nil, buttonSize: Int? = nil, lineHeight: Double? = nil, letterSpacing: Double? = nil, headingSize: Int? = nil, bioSize: Int? = nil, captionSize: Int? = nil, headingWeight: HeadingWeight? = nil, headingLetterSpacing: Double? = nil) {
         self.nameSize = nameSize
         self.bodySize = bodySize
         self.buttonSize = buttonSize
         self.lineHeight = lineHeight
         self.letterSpacing = letterSpacing
+        self.headingSize = headingSize
+        self.bioSize = bioSize
+        self.captionSize = captionSize
+        self.headingWeight = headingWeight
+        self.headingLetterSpacing = headingLetterSpacing
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -37,6 +68,11 @@ public struct PagesThemeRequestThemeResponsiveMobileTypography: Sendable, Codabl
         case buttonSize
         case lineHeight
         case letterSpacing
+        case headingSize
+        case bioSize
+        case captionSize
+        case headingWeight
+        case headingLetterSpacing
     }
 
     // Encodable protocol methods
@@ -48,6 +84,11 @@ public struct PagesThemeRequestThemeResponsiveMobileTypography: Sendable, Codabl
         try container.encodeIfPresent(buttonSize, forKey: .buttonSize)
         try container.encodeIfPresent(lineHeight, forKey: .lineHeight)
         try container.encodeIfPresent(letterSpacing, forKey: .letterSpacing)
+        try container.encodeIfPresent(headingSize, forKey: .headingSize)
+        try container.encodeIfPresent(bioSize, forKey: .bioSize)
+        try container.encodeIfPresent(captionSize, forKey: .captionSize)
+        try container.encodeIfPresent(headingWeight, forKey: .headingWeight)
+        try container.encodeIfPresent(headingLetterSpacing, forKey: .headingLetterSpacing)
     }
 }
 

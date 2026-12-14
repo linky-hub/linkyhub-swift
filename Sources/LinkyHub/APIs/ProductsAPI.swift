@@ -109,7 +109,7 @@ open class ProductsAPI {
     }
 
     /**
-     Attach a file buyers receive after paying (multipart, part \"file\").
+     Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
      
      - parameter productId: (path)  
      - parameter file: (form)  
@@ -123,7 +123,7 @@ open class ProductsAPI {
     }
 
     /**
-     Attach a file buyers receive after paying (multipart, part \"file\").
+     Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
      - POST /products/{productId}/files
      - Bearer Token:
        - type: http
